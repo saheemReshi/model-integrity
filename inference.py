@@ -1,0 +1,221 @@
+"""Local, revision-pinned reference inference for Qwen3-0.6B."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+import torch
+from huggingface_hub import snapshot_download
+from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
+
+
+@dataclass
+class ReferenceModel:
+    model: PreTrainedModel
+    tokenizer: PreTrainedTokenizerBase
+    device: torch.device
+    dtype: torch.dtype
+    revision: str
+
+
+@dataclass
+class GenerationResult:
+    text: str
+    token_ids: list[int]
+    finish_reason: str
+
+
+def verify_environment(device: str = "cuda", dtype: torch.dtype = torch.bfloat16) -> dict:
+    """Check the requested execution device and precision without falling back."""
+    target = torch.device(device)
+    info = {
+        "device": str(target),
+        "requested_precision": str(dtype),
+        "torch_version": torch.__version__,
+        "cuda_build": torch.version.cuda,
+        "cuda_available": torch.cuda.is_available(),
+    }
+    if target.type == "cuda":
+        if not info["cuda_available"]:
+            raise RuntimeError("CUDA is unavailable. Use --device cpu explicitly if needed.")
+        with torch.cuda.device(target):
+            free, total = torch.cuda.mem_get_info()
+            info.update(
+                gpu_name=torch.cuda.get_device_name(),
+                compute_capability=list(torch.cuda.get_device_capability()),
+                gpu_free_bytes=free,
+                gpu_total_bytes=total,
+                native_bf16_supported=torch.cuda.is_bf16_supported(including_emulation=False),
+            )
+        if dtype == torch.bfloat16 and not info["native_bf16_supported"]:
+            raise RuntimeError("Native CUDA BF16 is unsupported. Choose an explicit alternative precision.")
+    elif target.type == "cpu":
+        info.update(
+            cpu_capability=torch.backends.cpu.get_cpu_capability(),
+            native_bf16_supported=None,
+            precision_note="CPU BF16 may be emulated; FP32 can be explicitly selected.",
+        )
+    else:
+        raise ValueError("Supported devices are cuda and cpu.")
+    return info
+
+
+def load_reference(device: str = "cuda", dtype: torch.dtype = torch.bfloat16) -> ReferenceModel:
+    """Load exclusively from the verified local snapshot, preserving requested dtype."""
+    verify_environment(device, dtype)
+    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
+    snapshot = snapshot_download(
+        manifest["model"], revision=manifest["model_revision"], local_files_only=True
+    )
+    target = torch.device(device)
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        snapshot, dtype=dtype, device_map={"": str(target)},
+        local_files_only=True, attn_implementation="sdpa", use_kernels=False,
+    )
+    model.eval()
+    actual_dtypes = {parameter.dtype for parameter in model.parameters()}
+    if actual_dtypes != {dtype}:
+        raise RuntimeError(f"Requested {dtype}, but model parameter dtypes are {actual_dtypes}")
+    return ReferenceModel(model, tokenizer, target, dtype, manifest["model_revision"])
+
+
+def format_chat(reference: ReferenceModel, messages: Sequence[dict[str, str]]) -> str:
+    """Render Qwen's official chat template with its empty thinking block."""
+    return reference.tokenizer.apply_chat_template(
+        list(messages), tokenize=False, add_generation_prompt=True, enable_thinking=False
+    )
+
+
+def encode_raw(reference: ReferenceModel, text: str) -> list[int]:
+    """Encode literal text without a chat template or added special tokens."""
+    return reference.tokenizer.encode(text, add_special_tokens=False)
+
+
+def encode_chat(reference: ReferenceModel, messages: Sequence[dict[str, str]]) -> list[int]:
+    """Encode a conversational prompt, including its assistant generation prefix."""
+    return encode_raw(reference, format_chat(reference, messages))
+
+
+def _input_ids(reference: ReferenceModel, token_ids: Sequence[int]) -> torch.Tensor:
+    if not token_ids:
+        raise ValueError("A prompt must contain at least one token.")
+    return torch.tensor([list(token_ids)], dtype=torch.long, device=reference.device)
+
+
+@torch.inference_mode()
+def generate_greedy(
+    reference: ReferenceModel, prompt_ids: Sequence[int], max_new_tokens: int = 32
+) -> GenerationResult:
+    """Greedy continuation of explicitly prepared raw or chat token IDs."""
+    return _generate(reference, prompt_ids, max_new_tokens, False, 1.0, 1.0)
+
+
+@torch.inference_mode()
+def generate_stochastic(
+    reference: ReferenceModel,
+    prompt_ids: Sequence[int],
+    max_new_tokens: int = 32,
+    *,
+    temperature: float = 0.7,
+    top_p: float = 0.95,
+    seed: int = 0,
+) -> GenerationResult:
+    """Sample with temperature and nucleus sampling, restoring the caller's RNG state."""
+    if temperature <= 0 or not 0 < top_p <= 1:
+        raise ValueError("temperature must be positive and top_p must be in (0, 1].")
+    devices = []
+    if reference.device.type == "cuda":
+        devices = [reference.device.index if reference.device.index is not None else torch.cuda.current_device()]
+    with torch.random.fork_rng(devices=devices):
+        torch.random.default_generator.manual_seed(seed)
+        if devices:
+            with torch.cuda.device(devices[0]):
+                torch.cuda.manual_seed(seed)
+        return _generate(reference, prompt_ids, max_new_tokens, True, temperature, top_p)
+
+
+def _generate(
+    reference: ReferenceModel,
+    prompt_ids: Sequence[int],
+    max_new_tokens: int,
+    do_sample: bool,
+    temperature: float,
+    top_p: float,
+) -> GenerationResult:
+    if max_new_tokens < 1:
+        raise ValueError("max_new_tokens must be positive.")
+    inputs = _input_ids(reference, prompt_ids)
+    output = reference.model.generate(
+        input_ids=inputs,
+        attention_mask=torch.ones_like(inputs),
+        max_new_tokens=max_new_tokens,
+        do_sample=do_sample,
+        temperature=temperature,
+        top_p=top_p,
+        top_k=0 if do_sample else None,
+        use_cache=True,
+    )
+    continuation = output[0, inputs.shape[1]:].tolist()
+    text = reference.tokenizer.decode(continuation, skip_special_tokens=True)
+    eos_ids = reference.model.generation_config.eos_token_id
+    if isinstance(eos_ids, int):
+        eos_ids = [eos_ids]
+    finish_reason = "eos" if continuation and continuation[-1] in (eos_ids or []) else "length"
+    return GenerationResult(text, continuation, finish_reason)
+
+
+def _normalized_log_probs(logits: torch.Tensor) -> torch.Tensor:
+    log_probs = torch.log_softmax(logits.float(), dim=-1)
+    # Correct residual FP32 normalization error, including the CPU AVX2 kernel.
+    return log_probs - torch.logsumexp(log_probs, dim=-1, keepdim=True)
+
+
+@torch.inference_mode()
+def next_token_log_probs(reference: ReferenceModel, prompt_ids: Sequence[int]) -> torch.Tensor:
+    """Return an FP32 CPU vector of log P(token | prompt) over the model vocabulary."""
+    inputs = _input_ids(reference, prompt_ids)
+    logits = reference.model(input_ids=inputs, use_cache=False, logits_to_keep=1).logits
+    return _normalized_log_probs(logits[0, -1]).cpu()
+
+
+def top_k_tokens(reference: ReferenceModel, log_probs: torch.Tensor, k: int = 5) -> list[dict]:
+    """Decode top-k entries from the original, untruncated distribution."""
+    if log_probs.ndim != 1 or not 1 <= k <= log_probs.numel():
+        raise ValueError("Expected a one-dimensional vocabulary vector and valid k.")
+    values, ids = log_probs.topk(k)
+    return [
+        {
+            "token_id": token_id,
+            "token": reference.tokenizer.convert_ids_to_tokens(token_id),
+            "text": reference.tokenizer.decode([token_id], skip_special_tokens=False),
+            "probability": value.exp().item(),
+            "log_probability": value.item(),
+        }
+        for value, token_id in zip(values, ids.tolist())
+    ]
+
+
+@torch.inference_mode()
+def continuation_log_probs(
+    reference: ReferenceModel, prompt_ids: Sequence[int], continuation_ids: Sequence[int]
+) -> torch.Tensor:
+    """Return FP32 [continuation length, vocab] log probabilities via teacher forcing.
+
+    Row i predicts continuation_ids[i] conditioned on the prompt and preceding
+    continuation tokens. Call encode_raw for a text continuation, or supply
+    exact token IDs when controlling token boundaries.
+    """
+    if not continuation_ids:
+        raise ValueError("A continuation must contain at least one token.")
+    if not prompt_ids:
+        raise ValueError("A prompt must contain at least one token.")
+    inputs = _input_ids(reference, [*prompt_ids, *continuation_ids[:-1]])
+    positions = torch.arange(
+        len(prompt_ids) - 1, inputs.shape[1], device=reference.device
+    )
+    logits = reference.model(
+        input_ids=inputs, use_cache=False, logits_to_keep=positions
+    ).logits[0]
+    return _normalized_log_probs(logits).cpu()
