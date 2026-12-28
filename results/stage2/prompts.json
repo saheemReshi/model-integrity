@@ -1,0 +1,302 @@
+[
+  {
+    "prompt_id": "mathematics_01",
+    "category": "mathematics",
+    "prompt": "What is 23 + 47? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_01",
+    "category": "programming",
+    "prompt": "What does Python's len('hello') return? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_01",
+    "category": "factual knowledge",
+    "prompt": "What is the capital of Australia? Answer briefly."
+  },
+  {
+    "prompt_id": "science_01",
+    "category": "science",
+    "prompt": "Which planet is closest to the Sun? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_01",
+    "category": "cooking",
+    "prompt": "What ingredient makes bread dough rise? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_01",
+    "category": "everyday questions",
+    "prompt": "Why should you wear a seatbelt in a car? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_02",
+    "category": "mathematics",
+    "prompt": "What is 15 percent of 80? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_02",
+    "category": "programming",
+    "prompt": "What does a Python dictionary store? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_02",
+    "category": "factual knowledge",
+    "prompt": "Who wrote Hamlet? Answer briefly."
+  },
+  {
+    "prompt_id": "science_02",
+    "category": "science",
+    "prompt": "What is the chemical symbol for oxygen? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_02",
+    "category": "cooking",
+    "prompt": "How can you keep cut apple slices from browning? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_02",
+    "category": "everyday questions",
+    "prompt": "What is a simple way to organize a busy day? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_03",
+    "category": "mathematics",
+    "prompt": "Solve 3x + 5 = 20 for x. Answer briefly."
+  },
+  {
+    "prompt_id": "programming_03",
+    "category": "programming",
+    "prompt": "How do you check whether a number n is even in Python? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_03",
+    "category": "factual knowledge",
+    "prompt": "Which continent is Brazil in? Answer briefly."
+  },
+  {
+    "prompt_id": "science_03",
+    "category": "science",
+    "prompt": "What force keeps planets in orbit around the Sun? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_03",
+    "category": "cooking",
+    "prompt": "What is the purpose of whisking eggs? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_03",
+    "category": "everyday questions",
+    "prompt": "Why is it useful to back up important files? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_04",
+    "category": "mathematics",
+    "prompt": "What is the area of a circle with radius 3? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_04",
+    "category": "programming",
+    "prompt": "What is the purpose of a return statement? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_04",
+    "category": "factual knowledge",
+    "prompt": "What is the largest ocean on Earth? Answer briefly."
+  },
+  {
+    "prompt_id": "science_04",
+    "category": "science",
+    "prompt": "What is the main gas in Earth's atmosphere? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_04",
+    "category": "cooking",
+    "prompt": "What kitchen tool is used to drain cooked pasta? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_04",
+    "category": "everyday questions",
+    "prompt": "What can you use to check the time? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_05",
+    "category": "mathematics",
+    "prompt": "Simplify the fraction 24/36. Answer briefly."
+  },
+  {
+    "prompt_id": "programming_05",
+    "category": "programming",
+    "prompt": "What does git status display? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_05",
+    "category": "factual knowledge",
+    "prompt": "Who painted the Mona Lisa? Answer briefly."
+  },
+  {
+    "prompt_id": "science_05",
+    "category": "science",
+    "prompt": "What organ pumps blood around the body? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_05",
+    "category": "cooking",
+    "prompt": "Why should pasta water be salted? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_05",
+    "category": "everyday questions",
+    "prompt": "Why should you separate recyclable paper from food waste? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_06",
+    "category": "mathematics",
+    "prompt": "What is the next term in 2, 4, 8, 16? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_06",
+    "category": "programming",
+    "prompt": "What does a SQL WHERE clause do? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_06",
+    "category": "factual knowledge",
+    "prompt": "Which country is the Taj Mahal located in? Answer briefly."
+  },
+  {
+    "prompt_id": "science_06",
+    "category": "science",
+    "prompt": "What unit is used to measure electric current? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_06",
+    "category": "cooking",
+    "prompt": "What is the difference between simmering and boiling? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_06",
+    "category": "everyday questions",
+    "prompt": "What should you bring when rain is forecast? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_07",
+    "category": "mathematics",
+    "prompt": "What is the mean of 4, 8, and 12? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_07",
+    "category": "programming",
+    "prompt": "What is the difference between a list and a tuple in Python? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_07",
+    "category": "factual knowledge",
+    "prompt": "What currency is used in Japan? Answer briefly."
+  },
+  {
+    "prompt_id": "science_07",
+    "category": "science",
+    "prompt": "Why does ice float on water? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_07",
+    "category": "cooking",
+    "prompt": "What can replace butter in a basic salad dressing? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_07",
+    "category": "everyday questions",
+    "prompt": "How can you keep a small room tidy? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_08",
+    "category": "mathematics",
+    "prompt": "Convert 0.375 to a fraction. Answer briefly."
+  },
+  {
+    "prompt_id": "programming_08",
+    "category": "programming",
+    "prompt": "What does HTTP status code 404 mean? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_08",
+    "category": "factual knowledge",
+    "prompt": "Who was the first person to walk on the Moon? Answer briefly."
+  },
+  {
+    "prompt_id": "science_08",
+    "category": "science",
+    "prompt": "What type of energy is stored in a battery? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_08",
+    "category": "cooking",
+    "prompt": "What is the purpose of sifting flour? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_08",
+    "category": "everyday questions",
+    "prompt": "Why is it helpful to label storage boxes? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_09",
+    "category": "mathematics",
+    "prompt": "What is the derivative of x squared? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_09",
+    "category": "programming",
+    "prompt": "What is the output of print(2 ** 3) in Python? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_09",
+    "category": "factual knowledge",
+    "prompt": "Which language is most widely spoken in Mexico? Answer briefly."
+  },
+  {
+    "prompt_id": "science_09",
+    "category": "science",
+    "prompt": "What is the process by which liquid water becomes vapor? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_09",
+    "category": "cooking",
+    "prompt": "How do you thicken a thin soup using cornstarch? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_09",
+    "category": "everyday questions",
+    "prompt": "What is a simple way to conserve electricity at home? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_10",
+    "category": "mathematics",
+    "prompt": "How many degrees are in the interior angles of a triangle? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_10",
+    "category": "programming",
+    "prompt": "What does a for loop do? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_10",
+    "category": "factual knowledge",
+    "prompt": "What is the longest river in India? Answer briefly."
+  },
+  {
+    "prompt_id": "science_10",
+    "category": "science",
+    "prompt": "What is the pH of pure water at room temperature? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_10",
+    "category": "cooking",
+    "prompt": "Why should you let bread cool before slicing it? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_10",
+    "category": "everyday questions",
+    "prompt": "Why should you check a shopping list before leaving home? Answer briefly."
+  }
+]

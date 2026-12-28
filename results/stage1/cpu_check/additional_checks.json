@@ -1,0 +1,57 @@
+{
+  "raw_prompt": "The capital of France is",
+  "raw_prompt_token_ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374
+  ],
+  "fixed_continuation": " Paris, France.",
+  "fixed_continuation_token_ids": [
+    12095,
+    11,
+    9625,
+    13
+  ],
+  "fixed_token_log_probabilities": [
+    -0.4115946292877197,
+    -0.8285528421401978,
+    -2.995969533920288,
+    -0.570831298828125
+  ],
+  "fixed_distribution_shape": [
+    4,
+    151936
+  ],
+  "fixed_distribution_checks": {
+    "all_finite": true,
+    "max_probability_sum_error": 1.1920928955078125e-07,
+    "normalized": true
+  },
+  "fixed_selected_log_probability_max_abs_difference_vs_sequential": 0.04339867830276489,
+  "fixed_alignment_checks": {
+    "shape_correct": true,
+    "position_scoring_consistent": true
+  },
+  "stochastic_settings": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "seed": 42
+  },
+  "stochastic_response": {
+    "text": " Paris, and it is also the capital",
+    "token_ids": [
+      12095,
+      11,
+      323,
+      432,
+      374,
+      1083,
+      279,
+      6722
+    ],
+    "finish_reason": "length"
+  },
+  "stochastic_repeat_equal": true
+}

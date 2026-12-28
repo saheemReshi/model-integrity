@@ -10,6 +10,7 @@ external/
 models/
 checkpoints/
 data/
+# Generated results are ignored by default; published snapshots are explicitly tracked.
 results/
 outputs/
 runs/

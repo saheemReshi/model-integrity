@@ -1,0 +1,52 @@
+[
+  {
+    "prompt_id": "mathematics_01",
+    "category": "mathematics",
+    "prompt": "What is 23 + 47? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_01",
+    "category": "programming",
+    "prompt": "What does Python's len('hello') return? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_01",
+    "category": "factual knowledge",
+    "prompt": "What is the capital of Australia? Answer briefly."
+  },
+  {
+    "prompt_id": "science_01",
+    "category": "science",
+    "prompt": "Which planet is closest to the Sun? Answer briefly."
+  },
+  {
+    "prompt_id": "cooking_01",
+    "category": "cooking",
+    "prompt": "What ingredient makes bread dough rise? Answer briefly."
+  },
+  {
+    "prompt_id": "everyday_questions_01",
+    "category": "everyday questions",
+    "prompt": "Why should you wear a seatbelt in a car? Answer briefly."
+  },
+  {
+    "prompt_id": "mathematics_02",
+    "category": "mathematics",
+    "prompt": "What is 15 percent of 80? Answer briefly."
+  },
+  {
+    "prompt_id": "programming_02",
+    "category": "programming",
+    "prompt": "What does a Python dictionary store? Answer briefly."
+  },
+  {
+    "prompt_id": "factual_knowledge_02",
+    "category": "factual knowledge",
+    "prompt": "Who wrote Hamlet? Answer briefly."
+  },
+  {
+    "prompt_id": "science_02",
+    "category": "science",
+    "prompt": "What is the chemical symbol for oxygen? Answer briefly."
+  }
+]

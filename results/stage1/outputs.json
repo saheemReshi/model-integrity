@@ -1,0 +1,1171 @@
+[
+  {
+    "category": "mathematics",
+    "prompt": "What is 17 + 25? Answer briefly.",
+    "formatted_prompt": "<|im_start|>user\nWhat is 17 + 25? Answer briefly.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      374,
+      220,
+      16,
+      22,
+      488,
+      220,
+      17,
+      20,
+      30,
+      21806,
+      26753,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "17 + 25 = 42.",
+      "token_ids": [
+        16,
+        22,
+        488,
+        220,
+        17,
+        20,
+        284,
+        220,
+        19,
+        17,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 16,
+        "token": "1",
+        "text": "1",
+        "probability": 0.9980987906455994,
+        "log_probability": -0.0019030333496630192
+      },
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.0008032030309550464,
+        "log_probability": -7.126903057098389
+      },
+      {
+        "token_id": 3,
+        "token": "$",
+        "text": "$",
+        "probability": 0.0006255351472645998,
+        "log_probability": -7.376903057098389
+      },
+      {
+        "token_id": 17,
+        "token": "2",
+        "text": "2",
+        "probability": 0.00015816012455616146,
+        "log_probability": -8.75190258026123
+      },
+      {
+        "token_id": 1249,
+        "token": "To",
+        "text": "To",
+        "probability": 0.00013957581541035324,
+        "log_probability": -8.87690258026123
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.5007378279999557,
+      "greedy_generation": 0.3913978160001079,
+      "total_inference": 0.8921356440000636
+    },
+    "probability_sum": 1.000000238418579,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 2.384185791015625e-07,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "mathematics",
+    "prompt": "What is the square root of 81? Answer briefly.",
+    "formatted_prompt": "<|im_start|>user\nWhat is the square root of 81? Answer briefly.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      374,
+      279,
+      9334,
+      3704,
+      315,
+      220,
+      23,
+      16,
+      30,
+      21806,
+      26753,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "The square root of 81 is 9.",
+      "token_ids": [
+        785,
+        9334,
+        3704,
+        315,
+        220,
+        23,
+        16,
+        374,
+        220,
+        24,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.9997984766960144,
+        "log_probability": -0.0002015625941567123
+      },
+      {
+        "token_id": 58736,
+        "token": "$\\",
+        "text": "$\\",
+        "probability": 0.00010888685937970877,
+        "log_probability": -9.125201225280762
+      },
+      {
+        "token_id": 144336,
+        "token": "âĪļ",
+        "text": "√",
+        "probability": 4.5390796003630385e-05,
+        "log_probability": -10.000201225280762
+      },
+      {
+        "token_id": 33271,
+        "token": "Square",
+        "text": "Square",
+        "probability": 2.1441093849716708e-05,
+        "log_probability": -10.750201225280762
+      },
+      {
+        "token_id": 14085,
+        "token": "$$",
+        "text": "$$",
+        "probability": 6.960904102015775e-06,
+        "log_probability": -11.875201225280762
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.07626866300006441,
+      "greedy_generation": 0.3575312820000818,
+      "total_inference": 0.4337999450001462
+    },
+    "probability_sum": 1.0,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 0.0,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "programming",
+    "prompt": "What does len([1, 2, 3]) return in Python?",
+    "formatted_prompt": "<|im_start|>user\nWhat does len([1, 2, 3]) return in Python?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      1558,
+      2422,
+      2561,
+      16,
+      11,
+      220,
+      17,
+      11,
+      220,
+      18,
+      2467,
+      470,
+      304,
+      13027,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "In Python, the expression `len([1, 2, 3])` returns the number of elements in the list `[1, 2, 3]`. \n\nSo, the result is:\n\n**`3`**.",
+      "token_ids": [
+        641,
+        13027,
+        11,
+        279,
+        7493,
+        1565,
+        2892,
+        2561,
+        16,
+        11,
+        220,
+        17,
+        11,
+        220,
+        18,
+        2467,
+        63,
+        4675,
+        279,
+        1372,
+        315,
+        5424,
+        304,
+        279,
+        1140,
+        77644,
+        16,
+        11,
+        220,
+        17,
+        11,
+        220,
+        18,
+        60,
+        28587,
+        4710,
+        4416,
+        11,
+        279,
+        1102,
+        374,
+        1447,
+        334,
+        63,
+        18,
+        63,
+        334,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 641,
+        "token": "In",
+        "text": "In",
+        "probability": 0.7990449666976929,
+        "log_probability": -0.2243380844593048
+      },
+      {
+        "token_id": 4498,
+        "token": "When",
+        "text": "When",
+        "probability": 0.09543231129646301,
+        "log_probability": -2.3493380546569824
+      },
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.08421871811151505,
+        "log_probability": -2.4743380546569824
+      },
+      {
+        "token_id": 10061,
+        "token": "Let",
+        "text": "Let",
+        "probability": 0.012915358878672123,
+        "log_probability": -4.349338054656982
+      },
+      {
+        "token_id": 63,
+        "token": "`",
+        "text": "`",
+        "probability": 0.00326551403850317,
+        "log_probability": -5.724338054656982
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.08440472200004479,
+      "greedy_generation": 1.3672090499999285,
+      "total_inference": 1.4516137719999733
+    },
+    "probability_sum": 1.0000001192092896,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 1.1920928955078125e-07,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "programming",
+    "prompt": "What Python keyword defines a function? Answer briefly.",
+    "formatted_prompt": "<|im_start|>user\nWhat Python keyword defines a function? Answer briefly.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      13027,
+      16174,
+      18653,
+      264,
+      729,
+      30,
+      21806,
+      26753,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "The Python keyword that defines a function is `def`.",
+      "token_ids": [
+        785,
+        13027,
+        16174,
+        429,
+        18653,
+        264,
+        729,
+        374,
+        1565,
+        750,
+        28587,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.535923957824707,
+        "log_probability": -0.6237629652023315
+      },
+      {
+        "token_id": 30280,
+        "token": "Python",
+        "text": "Python",
+        "probability": 0.4173780083656311,
+        "log_probability": -0.8737629652023315
+      },
+      {
+        "token_id": 63,
+        "token": "`",
+        "text": "`",
+        "probability": 0.0235468540340662,
+        "log_probability": -3.748763084411621
+      },
+      {
+        "token_id": 334,
+        "token": "**",
+        "text": "**",
+        "probability": 0.011122745461761951,
+        "log_probability": -4.498763084411621
+      },
+      {
+        "token_id": 12,
+        "token": "-",
+        "text": "-",
+        "probability": 0.0036110267974436283,
+        "log_probability": -5.623763084411621
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.06805322200011688,
+      "greedy_generation": 0.32578342800002247,
+      "total_inference": 0.39383665000013934
+    },
+    "probability_sum": 0.9999999403953552,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 5.960464477539063e-08,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "factual knowledge",
+    "prompt": "What is the capital of Japan?",
+    "formatted_prompt": "<|im_start|>user\nWhat is the capital of Japan?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      374,
+      279,
+      6722,
+      315,
+      6323,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "The capital of Japan is **Osaka City**.",
+      "token_ids": [
+        785,
+        6722,
+        315,
+        6323,
+        374,
+        3070,
+        28867,
+        13334,
+        4311,
+        334,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.9874922037124634,
+        "log_probability": -0.012586680240929127
+      },
+      {
+        "token_id": 48752,
+        "token": "Japan",
+        "text": "Japan",
+        "probability": 0.01243069302290678,
+        "log_probability": -4.38758659362793
+      },
+      {
+        "token_id": 2121,
+        "token": "As",
+        "text": "As",
+        "probability": 3.491525785648264e-05,
+        "log_probability": -10.26258659362793
+      },
+      {
+        "token_id": 52854,
+        "token": "Tok",
+        "text": "Tok",
+        "probability": 8.82796030055033e-06,
+        "log_probability": -11.63758659362793
+      },
+      {
+        "token_id": 63593,
+        "token": "Capital",
+        "text": "Capital",
+        "probability": 4.170033207628876e-06,
+        "log_probability": -12.38758659362793
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.056031018000112454,
+      "greedy_generation": 0.35319597300008354,
+      "total_inference": 0.409226991000196
+    },
+    "probability_sum": 1.0,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 0.0,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "factual knowledge",
+    "prompt": "Who wrote Pride and Prejudice?",
+    "formatted_prompt": "<|im_start|>user\nWho wrote Pride and Prejudice?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      15191,
+      6139,
+      42146,
+      323,
+      4968,
+      18138,
+      558,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "The book *Pride and Prejudice* was written by **Jane Austen**. It is one of her most famous works, published in 1813.",
+      "token_ids": [
+        785,
+        2311,
+        353,
+        47,
+        1399,
+        323,
+        4968,
+        18138,
+        558,
+        9,
+        572,
+        5326,
+        553,
+        3070,
+        62502,
+        12926,
+        268,
+        334,
+        13,
+        1084,
+        374,
+        825,
+        315,
+        1059,
+        1429,
+        11245,
+        4278,
+        11,
+        4652,
+        304,
+        220,
+        16,
+        23,
+        16,
+        18,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.7884817719459534,
+        "log_probability": -0.2376459836959839
+      },
+      {
+        "token_id": 47,
+        "token": "P",
+        "text": "P",
+        "probability": 0.10670942068099976,
+        "log_probability": -2.2376458644866943
+      },
+      {
+        "token_id": 9,
+        "token": "*",
+        "text": "*",
+        "probability": 0.04448310285806656,
+        "log_probability": -3.1126458644866943
+      },
+      {
+        "token_id": 50190,
+        "token": "Sir",
+        "text": "Sir",
+        "probability": 0.01444154605269432,
+        "log_probability": -4.237646102905273
+      },
+      {
+        "token_id": 334,
+        "token": "**",
+        "text": "**",
+        "probability": 0.012744619511067867,
+        "log_probability": -4.362646102905273
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.08652884100001756,
+      "greedy_generation": 1.0284291440000288,
+      "total_inference": 1.1149579850000464
+    },
+    "probability_sum": 0.9999998807907104,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 1.1920928955078125e-07,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "science",
+    "prompt": "What gas do plants absorb during photosynthesis?",
+    "formatted_prompt": "<|im_start|>user\nWhat gas do plants absorb during photosynthesis?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      6819,
+      653,
+      10779,
+      34306,
+      2337,
+      7249,
+      73667,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "During photosynthesis, **plants absorb carbon dioxide (CO₂)** from the air. This process is part of the carbon cycle, where CO₂ is used to produce glucose and oxygen. The overall equation is:\n\n$$\n6\\text{CO}_2 + 6\\text{H}_2\\text{O",
+      "token_ids": [
+        16014,
+        7249,
+        73667,
+        11,
+        3070,
+        63705,
+        34306,
+        12499,
+        39489,
+        320,
+        8281,
+        31807,
+        32295,
+        504,
+        279,
+        3720,
+        13,
+        1096,
+        1882,
+        374,
+        949,
+        315,
+        279,
+        12499,
+        10775,
+        11,
+        1380,
+        7284,
+        31807,
+        374,
+        1483,
+        311,
+        8193,
+        33223,
+        323,
+        23552,
+        13,
+        576,
+        8084,
+        23606,
+        374,
+        1447,
+        14085,
+        198,
+        21,
+        59,
+        1318,
+        90,
+        8281,
+        19444,
+        17,
+        488,
+        220,
+        21,
+        59,
+        1318,
+        90,
+        39,
+        19444,
+        17,
+        59,
+        1318,
+        90,
+        46
+      ],
+      "finish_reason": "length"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 16014,
+        "token": "During",
+        "text": "During",
+        "probability": 0.8996685743331909,
+        "log_probability": -0.10572881251573563
+      },
+      {
+        "token_id": 2120,
+        "token": "Pl",
+        "text": "Pl",
+        "probability": 0.09482436627149582,
+        "log_probability": -2.3557288646698
+      },
+      {
+        "token_id": 31772,
+        "token": "Photos",
+        "text": "Photos",
+        "probability": 0.003676740452647209,
+        "log_probability": -5.605728626251221
+      },
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.0010534038301557302,
+        "log_probability": -6.855728626251221
+      },
+      {
+        "token_id": 334,
+        "token": "**",
+        "text": "**",
+        "probability": 0.000266342336544767,
+        "log_probability": -8.230728149414062
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.04841385800000353,
+      "greedy_generation": 1.7638138570000592,
+      "total_inference": 1.8122277150000627
+    },
+    "probability_sum": 0.9999999403953552,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 5.960464477539063e-08,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "science",
+    "prompt": "What is the chemical formula for water?",
+    "formatted_prompt": "<|im_start|>user\nWhat is the chemical formula for water?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      374,
+      279,
+      11483,
+      14806,
+      369,
+      3015,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "The chemical formula for water is **H₂O**.",
+      "token_ids": [
+        785,
+        11483,
+        14806,
+        369,
+        3015,
+        374,
+        3070,
+        39,
+        31807,
+        46,
+        334,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.9984821677207947,
+        "log_probability": -0.0015190026024356484
+      },
+      {
+        "token_id": 28253,
+        "token": "Water",
+        "text": "Water",
+        "probability": 0.0015011569485068321,
+        "log_probability": -6.501519203186035
+      },
+      {
+        "token_id": 30816,
+        "token": "Hy",
+        "text": "Hy",
+        "probability": 7.87734825280495e-06,
+        "log_probability": -11.751519203186035
+      },
+      {
+        "token_id": 63838,
+        "token": "Chem",
+        "text": "Chem",
+        "probability": 2.256898142150021e-06,
+        "log_probability": -13.001519203186035
+      },
+      {
+        "token_id": 1782,
+        "token": "the",
+        "text": "the",
+        "probability": 1.0660832003850373e-06,
+        "log_probability": -13.751519203186035
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.061457249000113734,
+      "greedy_generation": 0.3754743489998873,
+      "total_inference": 0.43693159800000103
+    },
+    "probability_sum": 1.0,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 0.0,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "everyday",
+    "prompt": "Why should you wash your hands before eating? Answer briefly.",
+    "formatted_prompt": "<|im_start|>user\nWhy should you wash your hands before eating? Answer briefly.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      10234,
+      1265,
+      498,
+      11369,
+      697,
+      6078,
+      1573,
+      12182,
+      30,
+      21806,
+      26753,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "Washing your hands before eating helps prevent the spread of germs and reduces the risk of foodborne illnesses.",
+      "token_ids": [
+        54,
+        19049,
+        697,
+        6078,
+        1573,
+        12182,
+        8609,
+        5358,
+        279,
+        8865,
+        315,
+        17239,
+        1011,
+        323,
+        25271,
+        279,
+        5214,
+        315,
+        3607,
+        30996,
+        48809,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 54,
+        "token": "W",
+        "text": "W",
+        "probability": 0.6319594979286194,
+        "log_probability": -0.45893001556396484
+      },
+      {
+        "token_id": 2610,
+        "token": "You",
+        "text": "You",
+        "probability": 0.15978437662124634,
+        "log_probability": -1.8339300155639648
+      },
+      {
+        "token_id": 1249,
+        "token": "To",
+        "text": "To",
+        "probability": 0.12444020062685013,
+        "log_probability": -2.083930015563965
+      },
+      {
+        "token_id": 10227,
+        "token": "Before",
+        "text": "Before",
+        "probability": 0.07547679543495178,
+        "log_probability": -2.583930015563965
+      },
+      {
+        "token_id": 17949,
+        "token": "Because",
+        "text": "Because",
+        "probability": 0.0017750441329553723,
+        "log_probability": -6.333930015563965
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.057303565999973216,
+      "greedy_generation": 0.6389707739999722,
+      "total_inference": 0.6962743399999454
+    },
+    "probability_sum": 1.0000001192092896,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 1.1920928955078125e-07,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  },
+  {
+    "category": "everyday",
+    "prompt": "What should you use to measure the temperature of food?",
+    "formatted_prompt": "<|im_start|>user\nWhat should you use to measure the temperature of food?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      1265,
+      498,
+      990,
+      311,
+      6629,
+      279,
+      9315,
+      315,
+      3607,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "response": {
+      "text": "To measure the temperature of food, you can use a **thermometer**. This device is commonly used to determine the temperature of liquids, gases, or solids. It is especially useful for cooking, baking, and food preparation.",
+      "token_ids": [
+        1249,
+        6629,
+        279,
+        9315,
+        315,
+        3607,
+        11,
+        498,
+        646,
+        990,
+        264,
+        3070,
+        696,
+        76,
+        20408,
+        334,
+        13,
+        1096,
+        3671,
+        374,
+        16626,
+        1483,
+        311,
+        8253,
+        279,
+        9315,
+        315,
+        66749,
+        11,
+        44512,
+        11,
+        476,
+        81386,
+        13,
+        1084,
+        374,
+        5310,
+        5390,
+        369,
+        17233,
+        11,
+        27815,
+        11,
+        323,
+        3607,
+        17975,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "top_five_next_tokens": [
+      {
+        "token_id": 1249,
+        "token": "To",
+        "text": "To",
+        "probability": 0.97804194688797,
+        "log_probability": -0.02220272831618786
+      },
+      {
+        "token_id": 2610,
+        "token": "You",
+        "text": "You",
+        "probability": 0.0179134588688612,
+        "log_probability": -4.022202968597412
+      },
+      {
+        "token_id": 785,
+        "token": "The",
+        "text": "The",
+        "probability": 0.0024243230000138283,
+        "log_probability": -6.022202968597412
+      },
+      {
+        "token_id": 4498,
+        "token": "When",
+        "text": "When",
+        "probability": 0.0004773774999193847,
+        "log_probability": -7.647202968597412
+      },
+      {
+        "token_id": 3862,
+        "token": "There",
+        "text": "There",
+        "probability": 0.00022549726418219507,
+        "log_probability": -8.397202491760254
+      }
+    ],
+    "latency_seconds": {
+      "next_token": 0.04785485100001097,
+      "greedy_generation": 1.3248505120000118,
+      "total_inference": 1.3727053630000228
+    },
+    "probability_sum": 1.0000001192092896,
+    "checks": {
+      "all_finite": true,
+      "max_probability_sum_error": 1.1920928955078125e-07,
+      "normalized": true,
+      "full_vocabulary": true,
+      "greedy_repeat_equal": true,
+      "format_repeat_equal": true,
+      "tokenization_repeat_equal": true,
+      "thinking_disabled": true
+    }
+  }
+]
