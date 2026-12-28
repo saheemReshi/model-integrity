@@ -1,13 +1,17 @@
 """Local, revision-pinned reference inference for Qwen3-0.6B."""
 
 import json
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
 import torch
 from huggingface_hub import snapshot_download
-from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
+from transformers import (
+    AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
+    PreTrainedModel, PreTrainedTokenizerBase,
+)
 
 
 @dataclass
@@ -17,6 +21,8 @@ class ReferenceModel:
     device: torch.device
     dtype: torch.dtype
     revision: str
+    variant: str | None = None
+    quantization_config: dict | None = None
 
 
 @dataclass
@@ -61,8 +67,35 @@ def verify_environment(device: str = "cuda", dtype: torch.dtype = torch.bfloat16
     return info
 
 
-def load_reference(device: str = "cuda", dtype: torch.dtype = torch.bfloat16) -> ReferenceModel:
-    """Load exclusively from the verified local snapshot, preserving requested dtype."""
+def load_reference(
+    device: str = "cuda", dtype: torch.dtype = torch.bfloat16, *, variant: str | None = None
+) -> ReferenceModel:
+    """Load the pinned snapshot; named variants explicitly select their precision."""
+    quantization = None
+    if variant == "B0":
+        dtype = torch.bfloat16
+    elif variant in ("B1", "B2"):
+        dtype = torch.float16
+    elif variant == "B3":
+        dtype = torch.bfloat16
+    elif variant is not None:
+        raise ValueError(f"Unknown variant: {variant}")
+
+    if variant in ("B2", "B3") and torch.device(device).type != "cuda":
+        raise ValueError("Stage 2 bitsandbytes variants require CUDA.")
+    if variant == "B2":
+        quantization = BitsAndBytesConfig(
+            load_in_8bit=True, llm_int8_threshold=6.0, llm_int8_has_fp16_weight=False,
+            llm_int8_enable_fp32_cpu_offload=False,
+        )
+    elif variant == "B3":
+        # Native BF16 is verified below. Use a fixed compute dtype for the pilot.
+        quantization = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=dtype, bnb_4bit_use_double_quant=False,
+            bnb_4bit_quant_storage=torch.uint8,
+        )
+
     verify_environment(device, dtype)
     manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
     snapshot = snapshot_download(
@@ -73,12 +106,61 @@ def load_reference(device: str = "cuda", dtype: torch.dtype = torch.bfloat16) ->
     model = AutoModelForCausalLM.from_pretrained(
         snapshot, dtype=dtype, device_map={"": str(target)},
         local_files_only=True, attn_implementation="sdpa", use_kernels=False,
+        quantization_config=quantization,
     )
     model.eval()
+    if any(parameter.device.type != target.type for parameter in model.parameters()):
+        raise RuntimeError("Unexpected parameter placement in the loaded model.")
     actual_dtypes = {parameter.dtype for parameter in model.parameters()}
-    if actual_dtypes != {dtype}:
-        raise RuntimeError(f"Requested {dtype}, but model parameter dtypes are {actual_dtypes}")
-    return ReferenceModel(model, tokenizer, target, dtype, manifest["model_revision"])
+    if quantization is None:
+        if actual_dtypes != {dtype}:
+            raise RuntimeError(f"Requested {dtype}, but model parameter dtypes are {actual_dtypes}")
+    else:
+        import bitsandbytes as bnb
+
+        layer_type = bnb.nn.Linear8bitLt if variant == "B2" else bnb.nn.Linear4bit
+        weight_dtype = torch.int8 if variant == "B2" else torch.uint8
+        quantized_layers = [layer for layer in model.modules() if isinstance(layer, layer_type)]
+        if not quantized_layers or any(layer.weight.dtype != weight_dtype for layer in quantized_layers):
+            raise RuntimeError(f"{variant} did not load the requested quantized weight representation.")
+        quantized_weights = {id(layer.weight) for layer in quantized_layers}
+        if any(p.dtype != dtype for p in model.parameters() if id(p) not in quantized_weights):
+            raise RuntimeError(f"{variant} has unexpected non-quantized parameter precision.")
+    return ReferenceModel(
+        model, tokenizer, target, dtype, manifest["model_revision"], variant,
+        quantization.to_dict() if quantization is not None else None,
+    )
+
+
+def describe_reference(reference: ReferenceModel) -> dict:
+    """Record actual loaded parameter types and quantized computation settings."""
+    counts = Counter()
+    for parameter in reference.model.parameters():
+        counts[str(parameter.dtype)] += 1
+    info = {
+        "variant": reference.variant,
+        "model_revision": reference.revision,
+        "non_quantized_dtype": str(reference.dtype),
+        "parameter_tensor_dtypes": dict(counts),
+        "quantization_config": reference.quantization_config,
+        "quantized_linear_layers": 0,
+        "compute_dtype": str(reference.dtype),
+    }
+    if reference.quantization_config is not None:
+        import bitsandbytes as bnb
+
+        layers = [layer for layer in reference.model.modules() if isinstance(
+            layer, (bnb.nn.Linear8bitLt, bnb.nn.Linear4bit)
+        )]
+        info["quantized_linear_layers"] = len(layers)
+        if reference.variant == "B3":
+            compute_dtypes = sorted({str(layer.compute_dtype) for layer in layers})
+            info["compute_dtype"] = ", ".join(compute_dtypes)
+            if compute_dtypes != [str(reference.dtype)]:
+                raise RuntimeError(f"Unexpected NF4 computation dtypes: {compute_dtypes}")
+        elif reference.variant == "B2":
+            info["compute_dtype"] = "INT8 matmul with FP16 activation quantization and outlier path"
+    return info
 
 
 def format_chat(reference: ReferenceModel, messages: Sequence[dict[str, str]]) -> str:

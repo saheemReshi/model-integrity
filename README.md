@@ -15,18 +15,21 @@ model-integrity/
 ├── cache_assets.py           # Cache verification and initial download utility
 ├── inference.py              # Reusable reference model inference functions
 ├── smoke_test.py             # Stage 1 experiment entry point
+├── stage2_prompts.json        # 60 development prompts, balanced by category
+├── stage2_benign.py           # Stage 2 benign deployment drift experiment
 ├── results/stage1/            # Local generated outputs (ignored by Git)
 │   ├── metadata.json
 │   ├── outputs.json
 │   ├── additional_checks.json
 │   └── cpu_check/            # Abbreviated CPU BF16 verification
+├── results/stage2/            # Local Stage 2 arrays, metrics and plots
 ├── external/                 # Local Model Equality Testing source checkout
 └── .venv/                    # Local isolated Python environment
 ```
 
 The checkpoint and Dolly dataset live in the standard Hugging Face cache, typically `~/.cache/huggingface/`. The environment and downloaded assets can be reconstructed from the committed dependency lock and revision manifest. Generated result files, virtual environments, caches, and the external source checkout are excluded from version control.
 
-Stage 0 covers the development environment and reference assets. Stage 1 establishes an unedited reference model, checks generation and probability extraction, and records the local baseline. Dolly and the external Model Equality Testing source are available for later stages.
+Stage 0 covers the development environment and reference assets. Stage 1 establishes an unedited reference model and validates generation and probability extraction. Stage 2 measures benign deployment drift across numerical representations of the pinned model. Dolly and the external Model Equality Testing source are available for later stages.
 
 ## Setup status (2026-12-26)
 
@@ -234,3 +237,182 @@ The reference model gave an incorrect answer to the capital of Japan question (O
 | What should you use to measure the temperature of food? | Thermometer | 'To' | 0.978042 | 1.373 |
 
 The next-token probabilities describe the first token after the formatted prompt. They are distinct from the probability of the entire generated answer. Full prompt texts, token IDs, five-token distributions and checks are available in the local JSON results.
+
+
+## Stage 2 — benign deployment drift
+
+This development experiment compares four variants of the same official Qwen3-0.6B
+checkpoint and an independently loaded BF16 control. All models are loaded from
+the exact local snapshot in assets.json. The Stage 1 API still accepts
+`load_reference(device, dtype)`; select a Stage 2 configuration with
+`load_reference("cuda", variant="B0")` (or B1–B3).
+
+| Variant | Representation | Computation |
+| --- | --- | --- |
+| B0 | Original BF16 | BF16, native PyTorch SDPA |
+| B0_reload | Independent original BF16 load | Same configuration as B0 |
+| B1 | FP16 | FP16, native PyTorch SDPA |
+| B2 | bitsandbytes LLM.int8(), threshold 6.0 | INT8 matmul with FP16 activation quantization and outlier path; FP16 non-quantized parameters |
+| B3 | bitsandbytes NF4, no nested quantization | BF16 compute, packed uint8 weights, BF16 non-quantized parameters |
+
+The loader verifies the expected weight representations, enables evaluation
+mode and records actual parameter dtypes, quantized layer count and compute
+settings. It requires CUDA and native BF16 for the BF16 configurations.
+Quantized variants are loaded and quantized locally from the original
+checkpoint. One model is loaded per variant, and the model is released and
+the CUDA allocator cache emptied between variants.
+
+### Reproduce
+
+Run from the project root, with the checkpoint already cached.
+
+```bash
+HF_HUB_OFFLINE=1 .venv/bin/python stage2_benign.py --smoke
+HF_HUB_OFFLINE=1 .venv/bin/python stage2_benign.py
+```
+
+The smoke run uses ten prompts covering all six categories, while the full run
+uses 60 distinct development prompts, ten each from mathematics, programming,
+factual knowledge, science, cooking and everyday questions. The same official
+chat template, disabled thinking mode and exact reference prompt token IDs are
+used for all variants. Each greedy response is limited to 16 new tokens by
+default. The first up to six B0-generated token IDs, including EOS if it falls
+within that prefix, are the shared fixed continuation for teacher forcing.
+The run accepts `--max-new-tokens`, `--fixed-max-tokens`, and `--output-dir`.
+Use a different output directory for changed settings.
+
+### Metrics and cached outputs
+
+For full-vocabulary log-probability vectors, calculate the directional KL
+divergence in nats as
+
+```text
+D_KL(P_B0 || P_variant) = sum_t P_B0(t) [log P_B0(t) - log P_variant(t)]
+```
+
+Stored probabilities are FP32 log-probabilities; the KL calculation renormalizes
+and reduces in float64. We report the mean, median and maximum next-token KL
+across prompts, and the mean fixed-continuation KL pooled over the reference
+continuation positions. The per-prompt CSV includes position-level KL values and
+mean position KL. Top-1 agreement counts matching argmax token IDs. Top-5 overlap
+is intersection size divided by five, with ties broken by token ID. Exact greedy
+text and token sequence agreements are both recorded. Inference latency sums the
+synchronized next-token forward pass, greedy generation and teacher-forced forward
+pass. PyTorch peak allocated and reserved CUDA memory include model loading and
+inference; reserved memory includes the caching allocator. The first prompt's
+latency includes warm-up.
+
+```text
+results/stage2/
+├── run_manifest.json         # Immutable settings and prompt-set digest
+├── prompts.json              # Exact development prompts
+├── cache/
+│   ├── B0/
+│   │   ├── variant.json      # Loaded configuration and memory/load statistics
+│   │   └── <prompt-id>.npz   # Full next-token and fixed-position log probabilities
+│   ├── B0_reload/
+│   ├── B1/
+│   ├── B2/
+│   └── B3/
+├── summary.csv
+├── per_prompt_metrics.csv
+├── category_metrics.csv
+├── metadata.json
+├── kl_distributions.png
+├── category_kl.png
+└── smoke/                    # Same layout for the 10-prompt run
+```
+
+Every NPZ record stores `next_log_probs` (151,936 values), `continuation_log_probs`
+(one row per fixed token), and JSON metadata including exact token IDs, formatted
+prompt, decoded response, response token IDs, latency and revision. To inspect a record:
+
+```python
+import json
+import numpy as np
+
+with np.load("results/stage2/cache/B0/mathematics_01.npz", allow_pickle=False) as data:
+    metadata = json.loads(data["metadata"].item())
+    next_log_probs = data["next_log_probs"]
+    fixed_log_probs = data["continuation_log_probs"]
+```
+
+Records are written atomically. Rerunning with the same settings reuses existing
+valid prompt records, skips completed variants and recomputes only missing
+configurations/prompts. The aggregate tables and plots can be regenerated from
+the cache. A changed manifest requires an output directory for the new experiment.
+On a resumed run, individual latency values may come from different sessions.
+
+### Scope and limitations
+
+Full-vocabulary KL is a local diagnostic that requires full model probabilities.
+Many black-box APIs expose only sampled responses or a limited number of token
+log probabilities. The 60 prompts are development prompts and cannot establish
+a held-out false-positive rate, detector power or a universal benign threshold.
+The 16-token limit also means exact greedy agreement includes potentially
+truncated responses. Quantization and lower precision can cause differing
+effects on different prompts and devices. The quantized variants include changes
+to numerical kernels and non-quantized parameter precision. They measure the
+combined benign deployment effect for these configurations.
+
+### Recorded Stage 2 results
+
+The 10-prompt smoke run completed for all five configurations, with mean
+next-token KL of 0 for B0 and B0_reload, 0.002416 for B1, 0.020687 for B2,
+and 0.601123 for B3. Rerunning the smoke configuration reused all 50 cached
+records and skipped model loading for every variant. The subsequent full run completed 300
+model–prompt records and evaluated 352 fixed reference-token positions per
+configuration. All cached log-probability arrays passed the finiteness,
+normalization, shape and exact prompt-token alignment checks.
+
+| Variant | Mean next KL | Median next KL | Mean fixed KL | Top-1 agreement | Mean top-5 overlap | Exact greedy agreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 | 0.000000 | 0.000000 | 0.000000 | 100.0% | 100.0% | 100.0% |
+| B0_reload | 0.000000 | 0.000000 | 0.000000 | 100.0% | 100.0% | 100.0% |
+| B1 | 0.001154 | 0.000335 | 0.000537 | 98.3% | 98.3% | 90.0% |
+| B2 | 0.015376 | 0.003879 | 0.006476 | 93.3% | 96.0% | 66.7% |
+| B3 | 0.312040 | 0.155837 | 0.140639 | 76.7% | 78.7% | 28.3% |
+
+Text and token-sequence agreement rates were identical in this run.
+
+| Variant | Mean inference (s) | Load (s) | Peak allocated (MiB) | Peak reserved (MiB) | Length-limited responses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B0 | 0.288 | 0.742 | 1582.5 | 1596.0 | 29/60 |
+| B0_reload | 0.279 | 0.634 | 1590.6 | 1604.0 | 29/60 |
+| B1 | 0.285 | 0.774 | 1590.6 | 1606.0 | 29/60 |
+| B2 | 0.931 | 1.894 | 1198.3 | 1244.0 | 28/60 |
+| B3 | 0.331 | 0.756 | 987.5 | 1082.0 | 37/60 |
+
+Mean next-token KL by category (nats):
+
+| Category | FP16 (B1) | INT8 (B2) | NF4 (B3) |
+| --- | ---: | ---: | ---: |
+| cooking | 0.002178 | 0.022683 | 0.366150 |
+| everyday questions | 0.000752 | 0.039072 | 0.616527 |
+| factual knowledge | 0.000510 | 0.009093 | 0.105757 |
+| mathematics | 0.000692 | 0.007481 | 0.311516 |
+| programming | 0.000424 | 0.004232 | 0.099675 |
+| science | 0.002368 | 0.009691 | 0.372613 |
+
+**Observations.** The independent BF16 reload had zero measured KL, exactly
+equal next-token and fixed-position arrays for all 60 prompts, and 100% greedy
+and top-token agreement. The existing Stage 1 positional loader API also passed
+a CPU FP32 generation and probability sanity check. FP16 introduced small mean KL, while INT8
+and NF4 produced larger benign drift on average. The ordering B1 ≤ B2 ≤ B3
+held for 55 of 60 prompts. INT8 had lower KL than FP16 on two prompts, and
+NF4 had lower KL than INT8 on three prompts. For example, for the SQL
+WHERE clause prompt, NF4 KL was 0.002867 and INT8 KL was 0.008696.
+Thus a monotonic ordering cannot be assumed at the prompt level.
+
+The average NF4 drift was largest for everyday questions (0.616527 nats) and
+smallest for programming (0.099675 nats). The maximum observed NF4 next-token
+KL was 2.451484 nats on the closest-planet question. NF4 used the least GPU
+memory, at 987.5 MiB peak allocated. INT8 was the slowest variant in this
+single-prompt workload, despite reduced memory usage.
+
+The recorded INT8 and NF4 models contained 196 quantized linear layers each.
+NF4 computation was BF16 throughout those layers. The experiment produced
+approximately 1.4 GiB of local cache and result files including the smoke run.
+The measurements characterize this checkpoint, prompt set, device and
+software configuration. They do not establish an integrity-detection threshold
+or provide an estimate of malicious-edit detection power.

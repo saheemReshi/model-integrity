@@ -1,0 +1,74 @@
+{
+  "mathematics": [
+    "What is 23 + 47?",
+    "What is 15 percent of 80?",
+    "Solve 3x + 5 = 20 for x.",
+    "What is the area of a circle with radius 3?",
+    "Simplify the fraction 24/36.",
+    "What is the next term in 2, 4, 8, 16?",
+    "What is the mean of 4, 8, and 12?",
+    "Convert 0.375 to a fraction.",
+    "What is the derivative of x squared?",
+    "How many degrees are in the interior angles of a triangle?"
+  ],
+  "programming": [
+    "What does Python's len('hello') return?",
+    "What does a Python dictionary store?",
+    "How do you check whether a number n is even in Python?",
+    "What is the purpose of a return statement?",
+    "What does git status display?",
+    "What does a SQL WHERE clause do?",
+    "What is the difference between a list and a tuple in Python?",
+    "What does HTTP status code 404 mean?",
+    "What is the output of print(2 ** 3) in Python?",
+    "What does a for loop do?"
+  ],
+  "factual knowledge": [
+    "What is the capital of Australia?",
+    "Who wrote Hamlet?",
+    "Which continent is Brazil in?",
+    "What is the largest ocean on Earth?",
+    "Who painted the Mona Lisa?",
+    "Which country is the Taj Mahal located in?",
+    "What currency is used in Japan?",
+    "Who was the first person to walk on the Moon?",
+    "Which language is most widely spoken in Mexico?",
+    "What is the longest river in India?"
+  ],
+  "science": [
+    "Which planet is closest to the Sun?",
+    "What is the chemical symbol for oxygen?",
+    "What force keeps planets in orbit around the Sun?",
+    "What is the main gas in Earth's atmosphere?",
+    "What organ pumps blood around the body?",
+    "What unit is used to measure electric current?",
+    "Why does ice float on water?",
+    "What type of energy is stored in a battery?",
+    "What is the process by which liquid water becomes vapor?",
+    "What is the pH of pure water at room temperature?"
+  ],
+  "cooking": [
+    "What ingredient makes bread dough rise?",
+    "How can you keep cut apple slices from browning?",
+    "What is the purpose of whisking eggs?",
+    "What kitchen tool is used to drain cooked pasta?",
+    "Why should pasta water be salted?",
+    "What is the difference between simmering and boiling?",
+    "What can replace butter in a basic salad dressing?",
+    "What is the purpose of sifting flour?",
+    "How do you thicken a thin soup using cornstarch?",
+    "Why should you let bread cool before slicing it?"
+  ],
+  "everyday questions": [
+    "Why should you wear a seatbelt in a car?",
+    "What is a simple way to organize a busy day?",
+    "Why is it useful to back up important files?",
+    "What can you use to check the time?",
+    "Why should you separate recyclable paper from food waste?",
+    "What should you bring when rain is forecast?",
+    "How can you keep a small room tidy?",
+    "Why is it helpful to label storage boxes?",
+    "What is a simple way to conserve electricity at home?",
+    "Why should you check a shopping list before leaving home?"
+  ]
+}
