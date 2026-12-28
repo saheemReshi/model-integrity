@@ -418,27 +418,11 @@ software configuration. They do not establish an integrity-detection threshold
 or provide an estimate of malicious-edit detection power.
 
 
-## Download the published pilot results
+## Published pilot results
 
 The Stage 1 JSON outputs, Stage 2 aggregate and per-prompt CSVs, metadata,
-and plots from both the smoke and full runs are committed under results/.
-The full 350-record Stage 2 probability cache (including the smoke run)
-is published as a separate archive in the [pilot results release](https://github.com/saheemReshi/model-integrity/releases/tag/pilot-stage2-results).
-
-Download `model-integrity-stage2-cache.tar.zst` from the release and extract it
-from the repository root to restore the raw NPZ records and variant settings.
-
-```bash
-sha256sum model-integrity-stage2-cache.tar.zst
-tar --zstd -xf model-integrity-stage2-cache.tar.zst
-```
-
-Expected SHA-256:
-
-```text
-3f2dd1600c8aedc2c92c22a31781bc7b860a8f7218c7ffaf1e10d2197db75bbf
-```
-
-The archive contains results/stage2/cache/ and results/stage2/smoke/cache/.
-Together with the committed run manifests and prompts, these records support
-resuming the experiment and regenerating the metrics without rerunning inference.
+and plots from the smoke and full runs are committed under results/.
+The 350 raw Stage 2 probability records and variant configuration files
+remain in the local results/stage2/cache/ and results/stage2/smoke/cache/
+directories. Reproduce the experiment using the committed prompts, settings,
+pinned checkpoint and dependency lockfile to regenerate those arrays.
