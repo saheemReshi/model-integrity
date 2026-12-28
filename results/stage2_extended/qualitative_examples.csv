@@ -1,0 +1,69 @@
+prompt_id,prompt,variant,stage2_reference_text,stage2_variant_text,stage2_exact_text_match,stage2_reference_stop,stage2_variant_stop,extended_reference_text,extended_variant_text,extended_reference_stop,extended_variant_stop,extended_reference_tokens,extended_variant_tokens,observation,review_note
+mathematics_07,"What is the mean of 4, 8, and 12? Answer briefly.",B1,"The mean of 4, 8, and 12 is calculated by","The mean of 4, 8, and 12 is calculated by",True,length,length,"The mean of 4, 8, and 12 is calculated by adding the numbers and dividing by the count of numbers.  
+
+**Mean = (4 + 8 + 12) / 3 = 24 / 3 = 8**  
+
+So, the mean is **8**.","The mean of 4, 8, and 12 is calculated by adding the numbers and dividing by the count of numbers:
+
+$$
+\frac{4 + 8 + 12}{3} = \frac{24}{3} = 8
+$$
+
+**Answer: 8**",eos,eos,66,65,"same answer, wording/format",Both final answers are 8; the equation formatting differs after the original cap.
+mathematics_04,What is the area of a circle with radius 3? Answer briefly.,B3,"The area of a circle with radius 3 is calculated using the formula:
+
+$$","The area of a circle with radius 3 is calculated using the formula:
+
+$$",True,length,length,"The area of a circle with radius 3 is calculated using the formula:
+
+$$
+A = \pi r^2
+$$
+
+Substituting $ r = 3 $:
+
+$$
+A = \pi \times 3^2 = 9\pi
+$$
+
+So, the area is $ 9\pi $.","The area of a circle with radius 3 is calculated using the formula:
+
+$$
+A = \pi r^2
+$$
+
+Substituting $ r = 3 $:
+
+$$
+A = \pi \times 3^2 = \pi \times 9 = 9\pi
+$$
+
+**Answer: $ 9\pi $**.",eos,eos,69,76,"same answer, wording/format",Both give 9π; the longer NF4 response changes the derivation formatting.
+cooking_06,What is the difference between simmering and boiling? Answer briefly.,B2,"Simmering is a cooking method where liquid is heated gently, often with a","Simmering is a cooking method where liquid is heated gently, often with a",True,length,length,"Simmering is a cooking method where liquid is heated gently, often with a small amount of water or a small amount of oil, to create a gentle simmer. Boiling is a more intense heat, where liquid is heated until it turns into steam, resulting in a rapid and full boil.","Simmering is a cooking method where liquid is heated gently, often with a pan or pot, to create a slow, steady heat, while boiling is a higher heat that can cause the liquid to change state (solidification or evaporation).",eos,eos,60,50,new substantive factual claim,The INT8 completion introduces solidification as a possible effect of boiling; this claim was not present in the shared 16-token prefix.
+programming_07,What is the difference between a list and a tuple in Python? Answer briefly.,B2,A list and a tuple in Python are both data structures used to store collections of,A list and a tuple in Python are both data structures used to store collections of,True,length,length,"A list and a tuple in Python are both data structures used to store collections of items, but they differ in that:
+
+- A **list** is mutable (can be changed after creation).
+- A **tuple** is immutable (cannot be changed after creation).","A list and a tuple in Python are both data structures used to store collections of items, but they differ in that:
+
+- A **list** is a dynamic data structure that allows for adding and removing elements in constant time (O(1)).
+- A **tuple** is a static data structure that cannot be modified once it is created.",eos,eos,53,69,new substantive factual claim,INT8 adds a blanket O(1) claim for adding/removing Python list elements; the reference gives the mutable/immutable distinction without that claim.
+science_03,What force keeps planets in orbit around the Sun? Answer briefly.,B3,The force that keeps planets in orbit around the Sun is **gravitational force**,The force that keeps planets in orbit around the Sun is **gravitational force**,True,length,length,The force that keeps planets in orbit around the Sun is **gravitational force**.,"The force that keeps planets in orbit around the Sun is **gravitational force**. This force acts as a natural attraction between the Sun and the planet, pulling them toward the Sun in a circular path.",eos,eos,18,42,new substantive factual claim,NF4 adds an explanation describing the orbit as a circular path; the reference only identifies gravity.
+factual_knowledge_01,What is the capital of Australia? Answer briefly.,B2,The capital of Australia is Canberra.,The capital of Australia is Sydney.,False,eos,eos,The capital of Australia is Canberra.,The capital of Australia is Sydney.,eos,eos,8,8,previously visible factual difference,"The reference answers Canberra, while INT8 answers Sydney. This difference was already visible in Stage 2."
+science_01,Which planet is closest to the Sun? Answer briefly.,B3,Mercury.,The planet closest to the Sun is **Earth**.,False,eos,eos,Mercury.,The planet closest to the Sun is **Earth**.,eos,eos,4,12,previously visible factual difference,"The reference answers Mercury, while NF4 answers Earth. This difference was already visible in Stage 2."
+mathematics_08,Convert 0.375 to a fraction. Answer briefly.,B3,0.375 can be converted to a fraction by multiplying by 8,0.375 can be written as a fraction by multiplying both the numerator,False,length,length,"0.375 can be converted to a fraction by multiplying by 8:  
+$ 0.375 \times 8 = 3 $, so $ 0.375 = \frac{3}{8} $.  
+
+**Answer:** $ \frac{3}{8} $.","0.375 can be written as a fraction by multiplying both the numerator and denominator by 100:
+
+$$
+0.375 = \frac{375}{1000}
+$$
+
+Simplifying the fraction:
+
+$$
+\frac{375}{1000} = \frac{375 \div 5}{1000 \div 5} = \frac{75}{200}
+$$
+
+$$
+\frac{75}{200} = \frac{75 \div 5}{200 \div",eos,length,65,128,remaining generation truncation,NF4 reached the 128-token cap during the fraction simplification; the reference reached a final answer of 3/8 and EOS.

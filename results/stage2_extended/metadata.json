@@ -1,0 +1,241 @@
+{
+  "protocol_version": 1,
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "prompt_count": 60,
+  "prompts_sha256": "ef1b73257e41a5a1630412b5f10a0376ce5fd34d80e87d7c43100304a872a25b",
+  "smoke_prompt_ids": [
+    "everyday_questions_02",
+    "programming_05",
+    "programming_06",
+    "mathematics_01",
+    "mathematics_04",
+    "factual_knowledge_01",
+    "factual_knowledge_06",
+    "science_01",
+    "cooking_01",
+    "everyday_questions_01"
+  ],
+  "max_new_tokens": 128,
+  "fixed_max_tokens": 32,
+  "stochastic_samples": {
+    "B0": 10,
+    "B0_reload": 5,
+    "B1": 5,
+    "B2": 5,
+    "B3": 5
+  },
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "seed_base": 202612280,
+  "thinking_enabled": false,
+  "attention_implementation": "sdpa",
+  "variants": {
+    "B0": "BF16 reference",
+    "B0_reload": "BF16 reload",
+    "B1": "FP16",
+    "B2": "INT8",
+    "B3": "NF4"
+  },
+  "versions": {
+    "torch": "2.11.0+cu126",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  },
+  "gpu_name": "NVIDIA GeForce RTX 2050",
+  "compute_capability": [
+    8,
+    6
+  ],
+  "gpu_total_bytes": 3976790016,
+  "max_raw_probability_storage_bytes": 6016665600,
+  "evaluated_prompt_count": 60,
+  "complete": true,
+  "configurations": {
+    "B0": {
+      "variant": "B0",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 1.7595917349972297,
+          "peak_gpu_allocated_bytes": 1659389440,
+          "peak_gpu_reserved_bytes": 1667235840
+        },
+        {
+          "loading_seconds": 1.583085567002854,
+          "peak_gpu_allocated_bytes": 1668957696,
+          "peak_gpu_reserved_bytes": 1673527296
+        },
+        {
+          "loading_seconds": 1.2839123560006556,
+          "peak_gpu_allocated_bytes": 1659389440,
+          "peak_gpu_reserved_bytes": 1667235840
+        }
+      ]
+    },
+    "B0_reload": {
+      "variant": "B0",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 0.6478912470010982,
+          "peak_gpu_allocated_bytes": 1667909120,
+          "peak_gpu_reserved_bytes": 1675624448
+        },
+        {
+          "loading_seconds": 1.0560955239998293,
+          "peak_gpu_allocated_bytes": 1668957696,
+          "peak_gpu_reserved_bytes": 1673527296
+        },
+        {
+          "loading_seconds": 1.1103574480002862,
+          "peak_gpu_allocated_bytes": 1667909120,
+          "peak_gpu_reserved_bytes": 1675624448
+        }
+      ]
+    },
+    "B1": {
+      "variant": "B1",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.float16",
+      "load_sessions": [
+        {
+          "loading_seconds": 0.8747416559999692,
+          "peak_gpu_allocated_bytes": 1667909120,
+          "peak_gpu_reserved_bytes": 1675624448
+        },
+        {
+          "loading_seconds": 1.0211973929981468,
+          "peak_gpu_allocated_bytes": 1668957696,
+          "peak_gpu_reserved_bytes": 1673527296
+        },
+        {
+          "loading_seconds": 1.298761457001092,
+          "peak_gpu_allocated_bytes": 1667909120,
+          "peak_gpu_reserved_bytes": 1675624448
+        }
+      ]
+    },
+    "B2": {
+      "variant": "B2",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 114,
+        "torch.int8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": true,
+        "_load_in_4bit": false,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "fp4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "float32",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": false,
+        "load_in_8bit": true
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "INT8 matmul with FP16 activation quantization and outlier path",
+      "load_sessions": [
+        {
+          "loading_seconds": 2.172177175998513,
+          "peak_gpu_allocated_bytes": 1256539648,
+          "peak_gpu_reserved_bytes": 1291845632
+        },
+        {
+          "loading_seconds": 1.3857254989998182,
+          "peak_gpu_allocated_bytes": 1257588224,
+          "peak_gpu_reserved_bytes": 1291845632
+        },
+        {
+          "loading_seconds": 1.6152236390007602,
+          "peak_gpu_allocated_bytes": 1256539648,
+          "peak_gpu_reserved_bytes": 1291845632
+        }
+      ]
+    },
+    "B3": {
+      "variant": "B3",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 114,
+        "torch.uint8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 0.8367558249992726,
+          "peak_gpu_allocated_bytes": 1035456000,
+          "peak_gpu_reserved_bytes": 1126170624
+        },
+        {
+          "loading_seconds": 0.956413338000857,
+          "peak_gpu_allocated_bytes": 1035456000,
+          "peak_gpu_reserved_bytes": 1126170624
+        },
+        {
+          "loading_seconds": 1.0434789329992782,
+          "peak_gpu_allocated_bytes": 1035456000,
+          "peak_gpu_reserved_bytes": 1126170624
+        }
+      ]
+    }
+  },
+  "fixed_position_kl": "single-pass teacher forcing",
+  "mean_fixed_kl": "pooled over positions",
+  "top20_position_types": [
+    "standalone",
+    "teacher_forced"
+  ],
+  "prefix_top20": {
+    "completed": true,
+    "position_count": 5340,
+    "method": "Standalone first token, independent uncached prefix forwards for later positions",
+    "summary_file": "prefix_consistency_summary.csv",
+    "observations_file": "prefix_top20_probabilities.jsonl.gz"
+  }
+}

@@ -1,0 +1,6 @@
+variant,prompt_count,prompts_with_more_than_six_positions,prompts_later_mean_exceeds_first_six,prompts_max_kl_after_six,first_six_position_count,after_six_position_count,fraction_total_kl_after_six,fraction_total_kl_from_per_prompt_maxima
+B0,60,54,0,0,352,716,,
+B0_reload,60,54,0,0,352,716,,
+B1,60,54,33,37,352,716,0.7012672567275233,0.31798908879793336
+B2,60,54,35,35,352,716,0.709619814527771,0.3435426666128589
+B3,60,54,29,34,352,716,0.6695200444043604,0.3330865667665546

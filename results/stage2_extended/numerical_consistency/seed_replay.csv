@@ -1,0 +1,7 @@
+variant,prompt_id,group,sample_index,seed,original_token_count,replay_token_count,token_ids_equal,text_equal,replay_latency_seconds
+B0,science_01,B0a,0,202612580,4,4,True,True,0.09464551100245444
+B0,science_01,B0b,5,202612585,3,3,True,True,0.055989370001043426
+B0_reload,science_01,B0_reload,0,202712580,4,4,True,True,0.07426365699939197
+B1,science_01,B1,0,202812580,4,4,True,True,0.08140171299965004
+B2,science_01,B2,0,202912580,4,4,True,True,0.27428427300037583
+B3,science_01,B3,0,203012580,12,12,True,True,0.25366974899952766

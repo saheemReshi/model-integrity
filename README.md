@@ -17,17 +17,19 @@ model-integrity/
 ├── smoke_test.py             # Stage 1 experiment entry point
 ├── stage2_prompts.json        # 60 development prompts, balanced by category
 ├── stage2_benign.py           # Stage 2 benign deployment drift experiment
+├── stage2_extended.py         # Stage 2.5 generation and numerical consistency
 ├── results/stage1/            # Published Stage 1 result snapshots
 │   ├── metadata.json
 │   ├── outputs.json
 │   ├── additional_checks.json
 │   └── cpu_check/            # Abbreviated CPU BF16 verification
 ├── results/stage2/            # Published Stage 2 tables, plots and metadata
+├── results/stage2_extended/   # Extended pilot outputs and local raw caches
 ├── external/                 # Local Model Equality Testing source checkout
 └── .venv/                    # Local isolated Python environment
 ```
 
-The checkpoint and Dolly dataset live in the standard Hugging Face cache, typically `~/.cache/huggingface/`. The environment and downloaded assets can be reconstructed from the committed dependency lock and revision manifest. Published Stage 1 and Stage 2 result snapshots are tracked in Git. Other generated outputs, raw probability caches, virtual environments and the external source checkout are ignored by default.
+The checkpoint and Dolly dataset live in the standard Hugging Face cache, typically `~/.cache/huggingface/`. The environment and downloaded assets can be reconstructed from the committed dependency lock and revision manifest. Published Stage 1, Stage 2 and Stage 2.5 result snapshots are tracked in Git. Other generated outputs, raw probability caches, virtual environments and the external source checkout are ignored by default.
 
 Stage 0 covers the development environment and reference assets. Stage 1 establishes an unedited reference model and validates generation and probability extraction. Stage 2 measures benign deployment drift across numerical representations of the pinned model. Dolly and the external Model Equality Testing source are available for later stages.
 
@@ -426,3 +428,284 @@ The 350 raw Stage 2 probability records and variant configuration files
 remain in the local results/stage2/cache/ and results/stage2/smoke/cache/
 directories. Reproduce the experiment using the committed prompts, settings,
 pinned checkpoint and dependency lockfile to regenerate those arrays.
+
+## Stage 2.5 — extended benign deployment and numerical consistency
+
+Stage 2.5 reuses the original 60 development prompts, model revision, B0–B3
+representations, independent BF16 reload and chat template from Stage 2.
+Thinking is disabled. The generation limit is 128 new tokens; the fixed
+continuation is the first up to 32 B0 greedy tokens, including EOS if reached.
+Shorter continuations are retained at their actual length.
+
+For each configuration and prompt, the script collects one greedy response
+and five sequential samples at temperature 0.7 and top-p 1.0 (no top-k
+restriction). B0 additionally collects a second independent group of five,
+B0a and B0b, for later equality testing. Seeds are deterministically assigned
+by variant, original prompt index and sample index. Each generated record
+includes its seed/group when applicable, text, token IDs, actual output length,
+stop reason, synchronized latency and PyTorch peak allocated/reserved memory.
+
+### Reproduce
+
+Run from the project directory with the pinned assets cached.
+
+```bash
+HF_HUB_OFFLINE=1 .venv/bin/python stage2_extended.py --diagnostics-only
+HF_HUB_OFFLINE=1 .venv/bin/python stage2_extended.py --smoke
+HF_HUB_OFFLINE=1 .venv/bin/python stage2_extended.py
+```
+
+The diagnostic subset comprises ten development prompts across the six categories,
+including the busy-day, git status and SQL WHERE prompts. All three commands share
+one immutable 60-prompt manifest and local cache. Diagnostics run before
+stochastic collection. The smoke run uses the same ten prompts, and the full run
+reuses their cached results. Each probability record and each stochastic sample
+list is written atomically. Completed samples and variants are skipped when the
+same settings are resumed. Use `--prefix-export-only` to collect missing
+independent-prefix observations from existing greedy and probability records,
+or `--analyze-only` to regenerate comparison tables and the comparison plot
+from compact CSV files. Models are loaded and released individually.
+
+The upper bound for raw FP32 probability storage is 5.60 GiB (300 model–prompt
+records × at most 33 full-vocabulary distributions × 151,936 entries ×
+4 bytes). The smoke run shares the same records with the full run. Sequential
+diagnostic distributions are compared in memory and discarded after saving
+compact metrics; they are never stored as duplicate full-vocabulary arrays.
+
+### Numerical consistency protocol
+
+For each of the ten diagnostic prompts, the experiment compares the standalone
+next-token distribution with an independent sequential prefix forward pass
+for each fixed reference token and a single teacher-forced forward pass over
+the entire continuation. It records directional and reverse KL, selected-token
+log probabilities, maximum absolute log-probability differences, normalization,
+Top-1/5 agreement and exact array equality. The sequential and single-pass inputs
+use the same positions and token IDs. The standalone pass is repeated, with
+and without the KV-cache flag, and the first position is also extracted from
+the longer input using a one-logit projection. A six-token single pass provides
+a separate sequence-length control.
+
+The INT8 diagnostic traces actual bitsandbytes outlier column indices for
+all 196 quantized linear layers. A separately labeled threshold-zero control
+disables the outlier route for diagnostic purposes only; the main B2
+configuration always uses threshold 6.0. These diagnostic controls do not
+change the main experiment's cached distributions.
+
+The primary extended metrics retain standalone next-token KL and full
+single-pass teacher-forced KL using float64 reductions of the FP32
+log-probability arrays. Per-position results retain the selected reference
+token probabilities and Top-1/5 agreement. The report also compares the first
+six positions and later positions within the extended forward pass with the
+original Stage 2 six-token measurement. The latter uses a different forward
+sequence length and must be interpreted in light of the numerical checks.
+
+### Outputs
+
+```text
+results/stage2_extended/
+├── run_manifest.json, prompts.json
+├── cache/                     # Local raw NPZ probability arrays
+├── samples/                   # Local per-prompt resumable sample JSON
+├── diagnostics/               # Local per-prompt numerical checks
+├── prefix_cache/              # Local per-prompt independent-prefix exports
+├── numerical_consistency/
+│   ├── summary.csv
+│   ├── first_position_comparisons.csv
+│   ├── sequential_vs_single_pass.csv
+│   ├── int8_outlier_traces.json
+│   ├── int8_threshold_control.csv
+│   ├── seed_replay.csv
+│   └── numerical_consistency.png
+├── summary.csv, category_metrics.csv, per_prompt_metrics.csv
+├── position_metrics.csv, comparison_stage2.csv
+├── position_summary.csv, comparison_summary.csv, concentration.csv
+├── qualitative_examples.csv   # Selected manual observations
+├── generations.jsonl
+├── top20_probabilities.jsonl.gz         # Standalone and one-pass scores
+├── prefix_top20_probabilities.jsonl.gz  # Independent-prefix Top-20
+├── prefix_consistency_metrics.csv, prefix_consistency_summary.csv
+├── kl_distributions.png, position_kl.png, stage2_comparison.png
+├── metadata.json
+└── smoke/                     # Ten-prompt summary, generation and Top-20 exports
+```
+
+Each Top-20 compressed JSONL row identifies the variant, prompt and position
+type (standalone or teacher-forced), and stores token IDs, original log
+probabilities, probabilities and their total mass. The probabilities retain
+their original full-vocabulary normalization. Token IDs use the pinned
+tokenizer vocabulary. The independent-prefix export provides more direct Top-20 observations for
+future black-box detector experiments. For each position after the first,
+its entire reference prefix is evaluated independently without a KV cache.
+Position one reuses the standalone calculation. The independent-prefix
+cache contains compact Top-20 records and within-model consistency metrics,
+so it does not duplicate the full probability arrays. The full-vocabulary
+KL remains a local diagnostic. The prompts are development data, and the stochastic samples
+are collected for later testing. A separately loaded model replays short
+seeded responses from every configuration and both B0 sampling groups.
+
+### Numerical consistency findings (10-prompt subset)
+
+The subset has 175 fixed reference-token positions per configuration. Each
+standalone pass was exactly equal to the first independent sequential prefix,
+the repeated standalone pass after teacher forcing, and the standalone pass
+with the KV-cache flag enabled. All rows passed vocabulary-shape, finite-log
+and normalization checks.
+
+| Variant | Mean standalone → single-pass first-position KL | Mean sequential → single-pass KL across 175 positions | Max sequential → single-pass KL |
+| --- | ---: | ---: | ---: |
+| B0 | 0.000564053 | 0.000744 | 0.007148 |
+| B0_reload | 0.000564053 | 0.000744 | 0.007148 |
+| B1 | 0.000014448 | 0.000011 | 0.000111 |
+| B2 | 0.031485353 | 0.007222 | 0.192628 |
+| B3 | 0.001746412 | 0.000817 | 0.008795 |
+
+The one-logit projection on the same longer input agreed with the single-pass
+first-position distribution to mean KL below 3e-9 for every variant. This
+locates the main discrepancy in the longer input's forward computation.
+For INT8, the installed bitsandbytes CUDA path flattens token activations to
+rows, identifies outlier columns across any row above threshold, and zeros
+those columns in the quantized activation matrix before the mixed matmul.
+Thus additional continuation tokens can change the outlier route for earlier
+positions. The forward-hook traces confirmed outlier-set changes in 117–160
+of the 196 quantized layers, depending on the prompt, and the traced forwards
+reproduced the untraced distributions exactly.
+
+In the separate threshold control, mean first-position KL between standalone
+and full-input scoring was 0.031485353 at threshold 6 and 0.00000018243 at
+threshold 0. Mean selected-token absolute log-probability difference fell
+from 0.111863 to 0.000023758. The threshold-zero configuration changes the
+outlier routing and mixed-matmul path, so this is evidence that the INT8
+outlier path is the major contributor for the tested configuration. The
+smaller length-dependent differences observed for BF16, FP16 and NF4 may
+also reflect shape-dependent numerical kernels. The experiment does not
+assign those smaller differences to a specific kernel.
+
+For the three motivating INT8 prompts the cross-model KL values were:
+
+| Prompt | Standalone (both runs) | Stage 2 first fixed position | Extended first fixed position |
+| --- | ---: | ---: | ---: |
+| Busy day | 0.185294 | 0.021691 | 0.008059 |
+| git status | 0.001938 | 0.056873 | 0.056788 |
+| SQL WHERE | 0.008696 | 0.064050 | 0.007097 |
+
+Both standalone and teacher-forced measurements are retained. To compare
+deployments with variable input lengths, a prefix-conditioned diagnostic
+and a single-pass diagnostic must be treated as distinct measurements.
+
+
+### Recorded 60-prompt extended run
+
+The ten-prompt smoke test passed and its results were reused for the full
+60-prompt run. All 300 greedy and 1,800 stochastic responses completed, yielding
+43,473 stochastic output tokens. B0's two groups B0a and B0b contain 300
+responses each; B0_reload, B1, B2 and B3 each contain 300. All 1,800
+sampling seeds are distinct. The reference provided 1,068 actual fixed
+continuation positions per configuration, up from 352 in Stage 2. No
+reference greedy answer reached the 128-token limit.
+
+The 60 B0 reload next-token and teacher-forced distributions are exactly
+equal to the original B0 arrays. All 300 Stage 2 greedy token sequences
+match the corresponding prefix in the longer run. The maximum absolute
+change in a standalone per-prompt KL versus Stage 2 was 5.2e-14 nats,
+consistent with the equivalent float64 reduction used in this script.
+
+| Variant | Mean next KL | Mean first fixed KL | Mean fixed KL | Median fixed KL | Max fixed KL | Exact greedy agreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 100.0% |
+| B0_reload | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 100.0% |
+| B1 | 0.001154 | 0.000889 | 0.000526 | 0.000059 | 0.008633 | 76.7% |
+| B2 | 0.015376 | 0.011013 | 0.006706 | 0.000643 | 0.234813 | 55.0% |
+| B3 | 0.312040 | 0.303997 | 0.139164 | 0.015419 | 5.640144 | 20.0% |
+
+| Variant | Mean greedy tokens | Mean stochastic tokens | Greedy (s) | Stochastic (s/sample) | Peak allocated (MiB) | Peak reserved (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 | 22.37 | 22.96 | 0.406 | 0.424 | 1591.6 | 1612.0 |
+| B0_reload | 22.37 | 23.50 | 0.400 | 0.431 | 1591.6 | 1620.0 |
+| B1 | 22.60 | 22.58 | 0.403 | 0.411 | 1591.6 | 1620.0 |
+| B2 | 21.75 | 22.72 | 1.333 | 1.396 | 1199.3 | 1260.0 |
+| B3 | 29.42 | 30.20 | 0.607 | 0.617 | 987.5 | 1098.0 |
+
+Only one greedy response (NF4) reached the 128-token cap. Nine stochastic
+responses reached the cap (one each from B0, B0_reload and B1, four from
+INT8, and two from NF4). All remaining responses stopped at EOS.
+The measured peak memory includes loading, generation and the ten-prompt
+numerical diagnostics; the separate prefix export has its own memory statistics.
+
+#### Comparison with the six-token measurement
+
+| Variant | Stage 2 mean fixed KL | Extended positions 1–6 | Extended positions 7–32 | Extended all positions | Stage 2 greedy agreement | Extended greedy agreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B1 | 0.000537 | 0.000477 | 0.000550 | 0.000526 | 90.0% | 76.7% |
+| B2 | 0.006476 | 0.005908 | 0.007098 | 0.006706 | 66.7% | 55.0% |
+| B3 | 0.140639 | 0.139541 | 0.138979 | 0.139164 | 28.3% | 20.0% |
+
+Later positions have higher pooled divergence than the first six for FP16
+and INT8. NF4 has nearly the same pooled divergence in both parts. In the
+same extended forward pass, the maximum KL occurs after position six for
+37 FP16 prompts, 35 INT8 prompts and 34 NF4 prompts out of 60. The per-prompt
+maxima account for roughly 32%, 34% and 33% of total continuation KL,
+respectively. This indicates concentration at individual token positions.
+The largest observed NF4 KL was 5.640144 at position 16 of the decimal-to-fraction
+question. The per-prompt mean continuation KL is ordered B1 ≤ B2 ≤ B3 on all 60
+prompts in this run; the standalone per-prompt ordering still has the five
+reversals observed in Stage 2. Longer continuations do not imply a universal
+increase in mean KL. Tail positions also contain fewer prompts because
+continuations stop at EOS or at the 32-token limit.
+
+#### Qualitative comparison
+
+The longer run exposes eight new exact-response mismatches for FP16, seven
+for INT8 and five for NF4. A selected qualitative review is saved in
+qualitative_examples.csv. It distinguishes changes in wording, substantive
+claims and incomplete responses. For example:
+
+- FP16 and NF4 both change some mathematical solution formatting while preserving
+  the final result (mean of 4, 8 and 12 equals 8; circle area is 9π).
+- INT8's longer simmering-versus-boiling answer introduces solidification as
+  an effect of boiling. Its longer list-versus-tuple answer introduces a
+  blanket constant-time insertion/removal claim. Both examples shared the
+  reference's original 16-token output.
+- NF4's extended gravity explanation introduces a circular-orbit description;
+  the reference gives gravity as the answer without that additional claim.
+- The INT8 Sydney/Canberra and NF4 Earth/Mercury differences were already
+  visible in Stage 2. NF4's decimal-to-fraction response still hits the
+  longer generation cap before giving its final answer.
+
+These are selected observations, without a complete factual-accuracy annotation
+of the prompt set. Greedy mismatch measures exact output divergence and cannot
+be interpreted as a factual-error rate. Likewise, these benign experiments
+do not determine a held-out detector threshold or malicious-edit detection
+power.
+
+
+#### Independent-prefix Top-20 export and seed replay
+
+The full single-pass and standalone Top-20 export contains 5,640
+distributions (300 standalone and 5,340 continuation positions). The
+independent-prefix export contains an additional 5,340 Top-20 observations.
+All rows contain 20 unique ranked token IDs, finite log probabilities and
+probabilities with the original mass. The first independent-prefix
+observation for each prompt/configuration is exactly equal to the standalone
+Top-20 observation. Six short seed replays, one per sampling group including
+B0a and B0b, produced exactly identical token IDs and decoded text after
+fresh model loads.
+
+| Variant | Mean independent-prefix → single-pass KL (all 1,068 positions) | Maximum KL | Mean selected-token absolute log-probability difference |
+| --- | ---: | ---: | ---: |
+| B0 | 0.000643 | 0.013228 | 0.010269 |
+| B0_reload | 0.000643 | 0.013228 | 0.010269 |
+| B1 | 0.000010 | 0.000274 | 0.001216 |
+| B2 | 0.004504 | 0.235075 | 0.027940 |
+| B3 | 0.000646 | 0.020856 | 0.013413 |
+
+The expanded prefix comparison confirms the larger numerical sensitivity of
+INT8 relative to the other measured representations. For a later black-box
+experiment based on prefix queries, use the independent-prefix Top-20 export
+so that future continuation tokens never enter the evaluated input. The
+original full-vocabulary single-pass diagnostic is retained as a separate
+measurement of local distribution drift.
+
+The raw NPZ cache occupies approximately 3.2 GiB on disk. Compact CSV,
+JSON, JSONL, compressed Top-20 and PNG artifacts are version-controlled;
+the raw probability arrays and intermediate per-prompt caches remain local.
+All Stage 1 and Stage 2 files are intact.

@@ -255,10 +255,12 @@ def _normalized_log_probs(logits: torch.Tensor) -> torch.Tensor:
 
 
 @torch.inference_mode()
-def next_token_log_probs(reference: ReferenceModel, prompt_ids: Sequence[int]) -> torch.Tensor:
+def next_token_log_probs(
+    reference: ReferenceModel, prompt_ids: Sequence[int], *, use_cache: bool = False
+) -> torch.Tensor:
     """Return an FP32 CPU vector of log P(token | prompt) over the model vocabulary."""
     inputs = _input_ids(reference, prompt_ids)
-    logits = reference.model(input_ids=inputs, use_cache=False, logits_to_keep=1).logits
+    logits = reference.model(input_ids=inputs, use_cache=use_cache, logits_to_keep=1).logits
     return _normalized_log_probs(logits[0, -1]).cpu()
 
 
@@ -301,3 +303,16 @@ def continuation_log_probs(
         input_ids=inputs, use_cache=False, logits_to_keep=positions
     ).logits[0]
     return _normalized_log_probs(logits).cpu()
+
+
+@torch.inference_mode()
+def position_log_probs(
+    reference: ReferenceModel, token_ids: Sequence[int], position: int
+) -> torch.Tensor:
+    """Score the token after a specific input position with the full input present."""
+    inputs = _input_ids(reference, token_ids)
+    if not 0 <= position < inputs.shape[1]:
+        raise ValueError("Position must index an input token.")
+    positions = torch.tensor([position], device=reference.device)
+    logits = reference.model(input_ids=inputs, use_cache=False, logits_to_keep=positions).logits
+    return _normalized_log_probs(logits[0, 0]).cpu()
