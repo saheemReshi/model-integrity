@@ -1,0 +1,1805 @@
+{
+  "variant": "E_python",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapter_revision": "7783f4dd69a49adb158af88867f0abfe7a6feb47",
+  "architecture": "Qwen3ForCausalLM",
+  "dtype": "torch.bfloat16",
+  "weight_tying_preserved": true,
+  "quantization": null,
+  "verified_adapter_modules": 196,
+  "unique_parameter_count": 1720574976,
+  "changed_parameter_count": 724969438,
+  "changed_fraction": 0.4213530058919095,
+  "relative_l2": 0.0015654798201090033,
+  "affected_parameter_tensors": 196,
+  "affected_layers": [
+    {
+      "parameter": "model.layers.0.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2433742,
+      "changed_fraction": 0.5802493095397949,
+      "relative_l2": 0.003599783917405255
+    },
+    {
+      "parameter": "model.layers.0.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1186469,
+      "changed_fraction": 0.5657525062561035,
+      "relative_l2": 0.003449436771309287
+    },
+    {
+      "parameter": "model.layers.0.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1158520,
+      "changed_fraction": 0.5524253845214844,
+      "relative_l2": 0.003421302836817656
+    },
+    {
+      "parameter": "model.layers.0.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2465186,
+      "changed_fraction": 0.5877461433410645,
+      "relative_l2": 0.0036270739756293175
+    },
+    {
+      "parameter": "model.layers.0.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6640340,
+      "changed_fraction": 0.5277268091837565,
+      "relative_l2": 0.003061386207466238
+    },
+    {
+      "parameter": "model.layers.0.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7215105,
+      "changed_fraction": 0.5734050273895264,
+      "relative_l2": 0.003668495160870257
+    },
+    {
+      "parameter": "model.layers.0.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5179642,
+      "changed_fraction": 0.4116409619649251,
+      "relative_l2": 0.0020561630371877587
+    },
+    {
+      "parameter": "model.layers.1.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2443117,
+      "changed_fraction": 0.5824844837188721,
+      "relative_l2": 0.0035974836955077662
+    },
+    {
+      "parameter": "model.layers.1.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1222356,
+      "changed_fraction": 0.5828647613525391,
+      "relative_l2": 0.0036161212312076267
+    },
+    {
+      "parameter": "model.layers.1.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1082013,
+      "changed_fraction": 0.5159440040588379,
+      "relative_l2": 0.003036622329090959
+    },
+    {
+      "parameter": "model.layers.1.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2425564,
+      "changed_fraction": 0.5782995223999023,
+      "relative_l2": 0.0036268408503631142
+    },
+    {
+      "parameter": "model.layers.1.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6072621,
+      "changed_fraction": 0.4826085567474365,
+      "relative_l2": 0.0024998717857148676
+    },
+    {
+      "parameter": "model.layers.1.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7681541,
+      "changed_fraction": 0.6104740301767985,
+      "relative_l2": 0.0038832166832534465
+    },
+    {
+      "parameter": "model.layers.1.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5925501,
+      "changed_fraction": 0.4709165096282959,
+      "relative_l2": 0.0023682694040872464
+    },
+    {
+      "parameter": "model.layers.2.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2450638,
+      "changed_fraction": 0.5842776298522949,
+      "relative_l2": 0.003573563469829859
+    },
+    {
+      "parameter": "model.layers.2.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1231714,
+      "changed_fraction": 0.5873270034790039,
+      "relative_l2": 0.0036296454198669523
+    },
+    {
+      "parameter": "model.layers.2.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1097531,
+      "changed_fraction": 0.523343563079834,
+      "relative_l2": 0.0030393772243720524
+    },
+    {
+      "parameter": "model.layers.2.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2481880,
+      "changed_fraction": 0.5917263031005859,
+      "relative_l2": 0.0037560113403441136
+    },
+    {
+      "parameter": "model.layers.2.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5734289,
+      "changed_fraction": 0.4557203451792399,
+      "relative_l2": 0.0024267000941082775
+    },
+    {
+      "parameter": "model.layers.2.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7179932,
+      "changed_fraction": 0.5706097284952799,
+      "relative_l2": 0.0036664237683362473
+    },
+    {
+      "parameter": "model.layers.2.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 3462503,
+      "changed_fraction": 0.2751750151316325,
+      "relative_l2": 0.001277044982766597
+    },
+    {
+      "parameter": "model.layers.3.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2431834,
+      "changed_fraction": 0.5797944068908691,
+      "relative_l2": 0.0034909734039681685
+    },
+    {
+      "parameter": "model.layers.3.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1167266,
+      "changed_fraction": 0.5565958023071289,
+      "relative_l2": 0.003267020673455921
+    },
+    {
+      "parameter": "model.layers.3.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1047101,
+      "changed_fraction": 0.4992966651916504,
+      "relative_l2": 0.0028703209645438497
+    },
+    {
+      "parameter": "model.layers.3.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2407570,
+      "changed_fraction": 0.5740094184875488,
+      "relative_l2": 0.0035727255013703386
+    },
+    {
+      "parameter": "model.layers.3.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5781849,
+      "changed_fraction": 0.4595000743865967,
+      "relative_l2": 0.0024749949672296825
+    },
+    {
+      "parameter": "model.layers.3.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7277909,
+      "changed_fraction": 0.5783962408701578,
+      "relative_l2": 0.003761578257805421
+    },
+    {
+      "parameter": "model.layers.3.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5353179,
+      "changed_fraction": 0.4254324436187744,
+      "relative_l2": 0.0021550810716658366
+    },
+    {
+      "parameter": "model.layers.4.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2345022,
+      "changed_fraction": 0.5590968132019043,
+      "relative_l2": 0.0032730717546063846
+    },
+    {
+      "parameter": "model.layers.4.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1151213,
+      "changed_fraction": 0.5489411354064941,
+      "relative_l2": 0.003188420754997482
+    },
+    {
+      "parameter": "model.layers.4.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1051790,
+      "changed_fraction": 0.5015325546264648,
+      "relative_l2": 0.002851463341145049
+    },
+    {
+      "parameter": "model.layers.4.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2437807,
+      "changed_fraction": 0.5812184810638428,
+      "relative_l2": 0.003646281821181189
+    },
+    {
+      "parameter": "model.layers.4.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5839053,
+      "changed_fraction": 0.4640462398529053,
+      "relative_l2": 0.002497481217605333
+    },
+    {
+      "parameter": "model.layers.4.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6957352,
+      "changed_fraction": 0.5529206593831381,
+      "relative_l2": 0.0034401067537511965
+    },
+    {
+      "parameter": "model.layers.4.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5372058,
+      "changed_fraction": 0.42693281173706055,
+      "relative_l2": 0.002163120402777025
+    },
+    {
+      "parameter": "model.layers.5.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2338272,
+      "changed_fraction": 0.5574874877929688,
+      "relative_l2": 0.003276849694080345
+    },
+    {
+      "parameter": "model.layers.5.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1168869,
+      "changed_fraction": 0.5573601722717285,
+      "relative_l2": 0.0034265173152303666
+    },
+    {
+      "parameter": "model.layers.5.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1067570,
+      "changed_fraction": 0.5090570449829102,
+      "relative_l2": 0.002943414192740565
+    },
+    {
+      "parameter": "model.layers.5.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2438794,
+      "changed_fraction": 0.581453800201416,
+      "relative_l2": 0.0035620204991916307
+    },
+    {
+      "parameter": "model.layers.5.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6404945,
+      "changed_fraction": 0.5090192953745524,
+      "relative_l2": 0.002901949237047416
+    },
+    {
+      "parameter": "model.layers.5.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6986881,
+      "changed_fraction": 0.5552674134572347,
+      "relative_l2": 0.0034557736323480737
+    },
+    {
+      "parameter": "model.layers.5.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5149870,
+      "changed_fraction": 0.4092748959859212,
+      "relative_l2": 0.0020278378925554564
+    },
+    {
+      "parameter": "model.layers.6.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2494154,
+      "changed_fraction": 0.5946526527404785,
+      "relative_l2": 0.00352686357748789
+    },
+    {
+      "parameter": "model.layers.6.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1235231,
+      "changed_fraction": 0.5890040397644043,
+      "relative_l2": 0.0035218468500653574
+    },
+    {
+      "parameter": "model.layers.6.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1097236,
+      "changed_fraction": 0.5232028961181641,
+      "relative_l2": 0.0030161008586379726
+    },
+    {
+      "parameter": "model.layers.6.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2472427,
+      "changed_fraction": 0.5894725322723389,
+      "relative_l2": 0.0036964218998790464
+    },
+    {
+      "parameter": "model.layers.6.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6543941,
+      "changed_fraction": 0.520065704981486,
+      "relative_l2": 0.0029898797921105195
+    },
+    {
+      "parameter": "model.layers.6.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7074207,
+      "changed_fraction": 0.5622074604034424,
+      "relative_l2": 0.00350747016223095
+    },
+    {
+      "parameter": "model.layers.6.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5137865,
+      "changed_fraction": 0.4083208243052165,
+      "relative_l2": 0.0019944750615971253
+    },
+    {
+      "parameter": "model.layers.7.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2367430,
+      "changed_fraction": 0.5644392967224121,
+      "relative_l2": 0.0033899311036684377
+    },
+    {
+      "parameter": "model.layers.7.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1176893,
+      "changed_fraction": 0.5611863136291504,
+      "relative_l2": 0.003550988089033835
+    },
+    {
+      "parameter": "model.layers.7.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1097672,
+      "changed_fraction": 0.5234107971191406,
+      "relative_l2": 0.0031292149788066667
+    },
+    {
+      "parameter": "model.layers.7.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2437766,
+      "changed_fraction": 0.5812087059020996,
+      "relative_l2": 0.0036514027102026057
+    },
+    {
+      "parameter": "model.layers.7.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6363164,
+      "changed_fraction": 0.5056988398234049,
+      "relative_l2": 0.002832919587456538
+    },
+    {
+      "parameter": "model.layers.7.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7040796,
+      "changed_fraction": 0.5595521926879883,
+      "relative_l2": 0.003476550303084104
+    },
+    {
+      "parameter": "model.layers.7.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5281141,
+      "changed_fraction": 0.4197073777516683,
+      "relative_l2": 0.002071763519308385
+    },
+    {
+      "parameter": "model.layers.8.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2439866,
+      "changed_fraction": 0.5817093849182129,
+      "relative_l2": 0.0034315926657716234
+    },
+    {
+      "parameter": "model.layers.8.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1182246,
+      "changed_fraction": 0.5637388229370117,
+      "relative_l2": 0.0033072098711965404
+    },
+    {
+      "parameter": "model.layers.8.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1064170,
+      "changed_fraction": 0.5074357986450195,
+      "relative_l2": 0.002977722970189179
+    },
+    {
+      "parameter": "model.layers.8.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2449106,
+      "changed_fraction": 0.5839123725891113,
+      "relative_l2": 0.0037176381886867053
+    },
+    {
+      "parameter": "model.layers.8.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6547249,
+      "changed_fraction": 0.5203286012013754,
+      "relative_l2": 0.002975774272681432
+    },
+    {
+      "parameter": "model.layers.8.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6933800,
+      "changed_fraction": 0.5510489145914713,
+      "relative_l2": 0.0033794072884396837
+    },
+    {
+      "parameter": "model.layers.8.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5145433,
+      "changed_fraction": 0.40892227490743,
+      "relative_l2": 0.0019880064543840127
+    },
+    {
+      "parameter": "model.layers.9.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2376126,
+      "changed_fraction": 0.5665125846862793,
+      "relative_l2": 0.003247429319565008
+    },
+    {
+      "parameter": "model.layers.9.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1093004,
+      "changed_fraction": 0.5211849212646484,
+      "relative_l2": 0.0030734381064698294
+    },
+    {
+      "parameter": "model.layers.9.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1081936,
+      "changed_fraction": 0.5159072875976562,
+      "relative_l2": 0.0029133809523498653
+    },
+    {
+      "parameter": "model.layers.9.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2443029,
+      "changed_fraction": 0.5824635028839111,
+      "relative_l2": 0.003521944535333475
+    },
+    {
+      "parameter": "model.layers.9.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6489605,
+      "changed_fraction": 0.5157474676767985,
+      "relative_l2": 0.0029285345429206264
+    },
+    {
+      "parameter": "model.layers.9.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6703941,
+      "changed_fraction": 0.5327813625335693,
+      "relative_l2": 0.0031787572949143216
+    },
+    {
+      "parameter": "model.layers.9.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5212290,
+      "changed_fraction": 0.41423559188842773,
+      "relative_l2": 0.002009679297639016
+    },
+    {
+      "parameter": "model.layers.10.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2280857,
+      "changed_fraction": 0.5437986850738525,
+      "relative_l2": 0.003163477177211527
+    },
+    {
+      "parameter": "model.layers.10.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1076838,
+      "changed_fraction": 0.5134763717651367,
+      "relative_l2": 0.003124260254665369
+    },
+    {
+      "parameter": "model.layers.10.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1037758,
+      "changed_fraction": 0.4948415756225586,
+      "relative_l2": 0.0028605620964434544
+    },
+    {
+      "parameter": "model.layers.10.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2430938,
+      "changed_fraction": 0.5795807838439941,
+      "relative_l2": 0.0035731478663235247
+    },
+    {
+      "parameter": "model.layers.10.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6674800,
+      "changed_fraction": 0.5304654439290365,
+      "relative_l2": 0.0030081930810154675
+    },
+    {
+      "parameter": "model.layers.10.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6790242,
+      "changed_fraction": 0.539639949798584,
+      "relative_l2": 0.003217557508984083
+    },
+    {
+      "parameter": "model.layers.10.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5182727,
+      "changed_fraction": 0.41188613573710126,
+      "relative_l2": 0.0019663509176137644
+    },
+    {
+      "parameter": "model.layers.11.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2343138,
+      "changed_fraction": 0.558647632598877,
+      "relative_l2": 0.0030629495289616867
+    },
+    {
+      "parameter": "model.layers.11.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1194344,
+      "changed_fraction": 0.5695075988769531,
+      "relative_l2": 0.00333922377091117
+    },
+    {
+      "parameter": "model.layers.11.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1091333,
+      "changed_fraction": 0.520388126373291,
+      "relative_l2": 0.002935078402212639
+    },
+    {
+      "parameter": "model.layers.11.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2541605,
+      "changed_fraction": 0.6059658527374268,
+      "relative_l2": 0.0036962652623587244
+    },
+    {
+      "parameter": "model.layers.11.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6812406,
+      "changed_fraction": 0.5414013862609863,
+      "relative_l2": 0.00318638129664711
+    },
+    {
+      "parameter": "model.layers.11.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6637535,
+      "changed_fraction": 0.5275038878122965,
+      "relative_l2": 0.0031023098935764166
+    },
+    {
+      "parameter": "model.layers.11.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4904495,
+      "changed_fraction": 0.38977424303690594,
+      "relative_l2": 0.00181350617523806
+    },
+    {
+      "parameter": "model.layers.12.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2251999,
+      "changed_fraction": 0.5369184017181396,
+      "relative_l2": 0.0030425579317798447
+    },
+    {
+      "parameter": "model.layers.12.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1154651,
+      "changed_fraction": 0.5505805015563965,
+      "relative_l2": 0.0032413384124909818
+    },
+    {
+      "parameter": "model.layers.12.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1003827,
+      "changed_fraction": 0.47866201400756836,
+      "relative_l2": 0.002662797998991549
+    },
+    {
+      "parameter": "model.layers.12.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2482295,
+      "changed_fraction": 0.5918252468109131,
+      "relative_l2": 0.003771512814492981
+    },
+    {
+      "parameter": "model.layers.12.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6997421,
+      "changed_fraction": 0.5561050573984782,
+      "relative_l2": 0.00334624659220967
+    },
+    {
+      "parameter": "model.layers.12.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6687784,
+      "changed_fraction": 0.5314973195393881,
+      "relative_l2": 0.003130264447910463
+    },
+    {
+      "parameter": "model.layers.12.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4925692,
+      "changed_fraction": 0.39145882924397785,
+      "relative_l2": 0.0018197875505134601
+    },
+    {
+      "parameter": "model.layers.13.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2371256,
+      "changed_fraction": 0.5653514862060547,
+      "relative_l2": 0.003164888117832769
+    },
+    {
+      "parameter": "model.layers.13.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1171638,
+      "changed_fraction": 0.558680534362793,
+      "relative_l2": 0.003327713303973922
+    },
+    {
+      "parameter": "model.layers.13.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1003016,
+      "changed_fraction": 0.4782752990722656,
+      "relative_l2": 0.0026604403651581334
+    },
+    {
+      "parameter": "model.layers.13.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2463189,
+      "changed_fraction": 0.5872700214385986,
+      "relative_l2": 0.0036992774603402194
+    },
+    {
+      "parameter": "model.layers.13.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6962666,
+      "changed_fraction": 0.5533429781595866,
+      "relative_l2": 0.00329305168769734
+    },
+    {
+      "parameter": "model.layers.13.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6808208,
+      "changed_fraction": 0.5410677591959635,
+      "relative_l2": 0.0032341538808057443
+    },
+    {
+      "parameter": "model.layers.13.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5050360,
+      "changed_fraction": 0.4013665517171224,
+      "relative_l2": 0.001880011568312043
+    },
+    {
+      "parameter": "model.layers.14.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2357222,
+      "changed_fraction": 0.5620055198669434,
+      "relative_l2": 0.0031865132024786135
+    },
+    {
+      "parameter": "model.layers.14.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1151495,
+      "changed_fraction": 0.5490756034851074,
+      "relative_l2": 0.0032349950697335996
+    },
+    {
+      "parameter": "model.layers.14.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1017378,
+      "changed_fraction": 0.4851236343383789,
+      "relative_l2": 0.0027170669228760566
+    },
+    {
+      "parameter": "model.layers.14.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2485747,
+      "changed_fraction": 0.5926482677459717,
+      "relative_l2": 0.0037510407156955607
+    },
+    {
+      "parameter": "model.layers.14.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7246733,
+      "changed_fraction": 0.5759185949961344,
+      "relative_l2": 0.0035476183451299027
+    },
+    {
+      "parameter": "model.layers.14.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6913855,
+      "changed_fraction": 0.5494638284047445,
+      "relative_l2": 0.00331648324355804
+    },
+    {
+      "parameter": "model.layers.14.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5053218,
+      "changed_fraction": 0.4015936851501465,
+      "relative_l2": 0.001869130709545712
+    },
+    {
+      "parameter": "model.layers.15.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2377834,
+      "changed_fraction": 0.5669198036193848,
+      "relative_l2": 0.003170438074518878
+    },
+    {
+      "parameter": "model.layers.15.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1182277,
+      "changed_fraction": 0.563753604888916,
+      "relative_l2": 0.003542022239581789
+    },
+    {
+      "parameter": "model.layers.15.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1003973,
+      "changed_fraction": 0.478731632232666,
+      "relative_l2": 0.0026306367343898952
+    },
+    {
+      "parameter": "model.layers.15.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2479754,
+      "changed_fraction": 0.591219425201416,
+      "relative_l2": 0.0037110310616589965
+    },
+    {
+      "parameter": "model.layers.15.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7231816,
+      "changed_fraction": 0.5747330983479818,
+      "relative_l2": 0.003522180257598941
+    },
+    {
+      "parameter": "model.layers.15.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6899129,
+      "changed_fraction": 0.5482935110727946,
+      "relative_l2": 0.0033004889082609125
+    },
+    {
+      "parameter": "model.layers.15.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 5075281,
+      "changed_fraction": 0.40334709485371906,
+      "relative_l2": 0.00189305483013674
+    },
+    {
+      "parameter": "model.layers.16.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2382193,
+      "changed_fraction": 0.5679590702056885,
+      "relative_l2": 0.0030283053194814845
+    },
+    {
+      "parameter": "model.layers.16.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1227062,
+      "changed_fraction": 0.585108757019043,
+      "relative_l2": 0.0035310344439463586
+    },
+    {
+      "parameter": "model.layers.16.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1061091,
+      "changed_fraction": 0.5059676170349121,
+      "relative_l2": 0.002893678824949254
+    },
+    {
+      "parameter": "model.layers.16.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2469158,
+      "changed_fraction": 0.5886931419372559,
+      "relative_l2": 0.003654920008144016
+    },
+    {
+      "parameter": "model.layers.16.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7311590,
+      "changed_fraction": 0.5810729662577311,
+      "relative_l2": 0.0035935767734541686
+    },
+    {
+      "parameter": "model.layers.16.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6942505,
+      "changed_fraction": 0.5517407258351644,
+      "relative_l2": 0.0032886168195267753
+    },
+    {
+      "parameter": "model.layers.16.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4995862,
+      "changed_fraction": 0.3970354398091634,
+      "relative_l2": 0.0018765738118076396
+    },
+    {
+      "parameter": "model.layers.17.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2308881,
+      "changed_fraction": 0.5504801273345947,
+      "relative_l2": 0.0030142464673106714
+    },
+    {
+      "parameter": "model.layers.17.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1189769,
+      "changed_fraction": 0.5673260688781738,
+      "relative_l2": 0.0035341005606867666
+    },
+    {
+      "parameter": "model.layers.17.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1039031,
+      "changed_fraction": 0.49544858932495117,
+      "relative_l2": 0.0027650488694779592
+    },
+    {
+      "parameter": "model.layers.17.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2451064,
+      "changed_fraction": 0.5843791961669922,
+      "relative_l2": 0.0035943004170182562
+    },
+    {
+      "parameter": "model.layers.17.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7318578,
+      "changed_fraction": 0.5816283226013184,
+      "relative_l2": 0.0036525668022147424
+    },
+    {
+      "parameter": "model.layers.17.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6740489,
+      "changed_fraction": 0.5356859366099039,
+      "relative_l2": 0.00316017536915539
+    },
+    {
+      "parameter": "model.layers.17.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4856209,
+      "changed_fraction": 0.38593681653340656,
+      "relative_l2": 0.0018023072935402541
+    },
+    {
+      "parameter": "model.layers.18.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2425574,
+      "changed_fraction": 0.5783019065856934,
+      "relative_l2": 0.0032236937180884105
+    },
+    {
+      "parameter": "model.layers.18.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1252977,
+      "changed_fraction": 0.597465991973877,
+      "relative_l2": 0.0037700406912499467
+    },
+    {
+      "parameter": "model.layers.18.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1092176,
+      "changed_fraction": 0.5207901000976562,
+      "relative_l2": 0.0031035966014443125
+    },
+    {
+      "parameter": "model.layers.18.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2546402,
+      "changed_fraction": 0.607109546661377,
+      "relative_l2": 0.003992762631876831
+    },
+    {
+      "parameter": "model.layers.18.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7317873,
+      "changed_fraction": 0.5815722942352295,
+      "relative_l2": 0.003635712672180136
+    },
+    {
+      "parameter": "model.layers.18.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6866220,
+      "changed_fraction": 0.5456781387329102,
+      "relative_l2": 0.003277179467176638
+    },
+    {
+      "parameter": "model.layers.18.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4768119,
+      "changed_fraction": 0.3789360523223877,
+      "relative_l2": 0.0017365808798581349
+    },
+    {
+      "parameter": "model.layers.19.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2480307,
+      "changed_fraction": 0.5913512706756592,
+      "relative_l2": 0.0032354862559803997
+    },
+    {
+      "parameter": "model.layers.19.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1262344,
+      "changed_fraction": 0.6019325256347656,
+      "relative_l2": 0.0038787074214657736
+    },
+    {
+      "parameter": "model.layers.19.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1130916,
+      "changed_fraction": 0.5392627716064453,
+      "relative_l2": 0.0031508464555804632
+    },
+    {
+      "parameter": "model.layers.19.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2512404,
+      "changed_fraction": 0.599003791809082,
+      "relative_l2": 0.0038739980036814324
+    },
+    {
+      "parameter": "model.layers.19.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7408057,
+      "changed_fraction": 0.5887394746144613,
+      "relative_l2": 0.0037106486978165255
+    },
+    {
+      "parameter": "model.layers.19.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6921868,
+      "changed_fraction": 0.5501006444295248,
+      "relative_l2": 0.0033129205593020452
+    },
+    {
+      "parameter": "model.layers.19.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4839382,
+      "changed_fraction": 0.3845995267232259,
+      "relative_l2": 0.00176384411387645
+    },
+    {
+      "parameter": "model.layers.20.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2493992,
+      "changed_fraction": 0.5946140289306641,
+      "relative_l2": 0.0032524356896139377
+    },
+    {
+      "parameter": "model.layers.20.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1270395,
+      "changed_fraction": 0.605771541595459,
+      "relative_l2": 0.003895194855355196
+    },
+    {
+      "parameter": "model.layers.20.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1150912,
+      "changed_fraction": 0.548797607421875,
+      "relative_l2": 0.003210481862513774
+    },
+    {
+      "parameter": "model.layers.20.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2532570,
+      "changed_fraction": 0.6038117408752441,
+      "relative_l2": 0.00385981678060027
+    },
+    {
+      "parameter": "model.layers.20.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7307090,
+      "changed_fraction": 0.5807153383890787,
+      "relative_l2": 0.0036481322330455465
+    },
+    {
+      "parameter": "model.layers.20.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6845138,
+      "changed_fraction": 0.5440026919047037,
+      "relative_l2": 0.0032893392135539498
+    },
+    {
+      "parameter": "model.layers.20.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4711918,
+      "changed_fraction": 0.3744695981343587,
+      "relative_l2": 0.001701191011974766
+    },
+    {
+      "parameter": "model.layers.21.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2456645,
+      "changed_fraction": 0.585709810256958,
+      "relative_l2": 0.003279770364939819
+    },
+    {
+      "parameter": "model.layers.21.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1274619,
+      "changed_fraction": 0.607785701751709,
+      "relative_l2": 0.0038648014932524542
+    },
+    {
+      "parameter": "model.layers.21.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1091055,
+      "changed_fraction": 0.5202555656433105,
+      "relative_l2": 0.002798497458585063
+    },
+    {
+      "parameter": "model.layers.21.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2495288,
+      "changed_fraction": 0.5949230194091797,
+      "relative_l2": 0.003744393261314165
+    },
+    {
+      "parameter": "model.layers.21.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7229609,
+      "changed_fraction": 0.5745577017466227,
+      "relative_l2": 0.003626351639198562
+    },
+    {
+      "parameter": "model.layers.21.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6894019,
+      "changed_fraction": 0.547887404759725,
+      "relative_l2": 0.0033620802730943596
+    },
+    {
+      "parameter": "model.layers.21.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4620883,
+      "changed_fraction": 0.3672347863515218,
+      "relative_l2": 0.0016638710573053824
+    },
+    {
+      "parameter": "model.layers.22.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2494657,
+      "changed_fraction": 0.5947725772857666,
+      "relative_l2": 0.003396769416142607
+    },
+    {
+      "parameter": "model.layers.22.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1272885,
+      "changed_fraction": 0.6069588661193848,
+      "relative_l2": 0.003915744504864524
+    },
+    {
+      "parameter": "model.layers.22.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1134572,
+      "changed_fraction": 0.5410060882568359,
+      "relative_l2": 0.003203611354947446
+    },
+    {
+      "parameter": "model.layers.22.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2483169,
+      "changed_fraction": 0.5920336246490479,
+      "relative_l2": 0.0037623620940280362
+    },
+    {
+      "parameter": "model.layers.22.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7187634,
+      "changed_fraction": 0.5712218284606934,
+      "relative_l2": 0.003625403032888046
+    },
+    {
+      "parameter": "model.layers.22.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6860062,
+      "changed_fraction": 0.5451887448628744,
+      "relative_l2": 0.003348953846835529
+    },
+    {
+      "parameter": "model.layers.22.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4740316,
+      "changed_fraction": 0.3767264684041341,
+      "relative_l2": 0.001724729895062737
+    },
+    {
+      "parameter": "model.layers.23.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2500173,
+      "changed_fraction": 0.5960876941680908,
+      "relative_l2": 0.003601060743481324
+    },
+    {
+      "parameter": "model.layers.23.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1270633,
+      "changed_fraction": 0.6058850288391113,
+      "relative_l2": 0.004004782022101754
+    },
+    {
+      "parameter": "model.layers.23.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1105382,
+      "changed_fraction": 0.5270872116088867,
+      "relative_l2": 0.0030626090438831575
+    },
+    {
+      "parameter": "model.layers.23.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2487550,
+      "changed_fraction": 0.5930781364440918,
+      "relative_l2": 0.003796090199775002
+    },
+    {
+      "parameter": "model.layers.23.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7095418,
+      "changed_fraction": 0.5638931592305502,
+      "relative_l2": 0.003576017729528782
+    },
+    {
+      "parameter": "model.layers.23.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6862597,
+      "changed_fraction": 0.5453902085622152,
+      "relative_l2": 0.003375366206983645
+    },
+    {
+      "parameter": "model.layers.23.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4651791,
+      "changed_fraction": 0.3696911334991455,
+      "relative_l2": 0.0016677285035686907
+    },
+    {
+      "parameter": "model.layers.24.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2461009,
+      "changed_fraction": 0.5867502689361572,
+      "relative_l2": 0.0033520275379420464
+    },
+    {
+      "parameter": "model.layers.24.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1294227,
+      "changed_fraction": 0.6171355247497559,
+      "relative_l2": 0.003976787611478586
+    },
+    {
+      "parameter": "model.layers.24.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1133975,
+      "changed_fraction": 0.5407214164733887,
+      "relative_l2": 0.003190268681268401
+    },
+    {
+      "parameter": "model.layers.24.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2433741,
+      "changed_fraction": 0.5802490711212158,
+      "relative_l2": 0.003659879918406932
+    },
+    {
+      "parameter": "model.layers.24.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7207073,
+      "changed_fraction": 0.5727667013804117,
+      "relative_l2": 0.0036881527492399796
+    },
+    {
+      "parameter": "model.layers.24.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6870593,
+      "changed_fraction": 0.5460256735483805,
+      "relative_l2": 0.0034008058444492464
+    },
+    {
+      "parameter": "model.layers.24.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4685764,
+      "changed_fraction": 0.3723910649617513,
+      "relative_l2": 0.0017032888955554025
+    },
+    {
+      "parameter": "model.layers.25.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2578330,
+      "changed_fraction": 0.6147217750549316,
+      "relative_l2": 0.0037201125839276595
+    },
+    {
+      "parameter": "model.layers.25.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1297206,
+      "changed_fraction": 0.618556022644043,
+      "relative_l2": 0.004040565371576532
+    },
+    {
+      "parameter": "model.layers.25.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1061690,
+      "changed_fraction": 0.5062532424926758,
+      "relative_l2": 0.002835431388292231
+    },
+    {
+      "parameter": "model.layers.25.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2392749,
+      "changed_fraction": 0.5704758167266846,
+      "relative_l2": 0.0035310177456709937
+    },
+    {
+      "parameter": "model.layers.25.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7346092,
+      "changed_fraction": 0.5838149388631185,
+      "relative_l2": 0.003830652399836563
+    },
+    {
+      "parameter": "model.layers.25.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6930491,
+      "changed_fraction": 0.5507859388987223,
+      "relative_l2": 0.0034561274957845764
+    },
+    {
+      "parameter": "model.layers.25.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4639027,
+      "changed_fraction": 0.36867674191792804,
+      "relative_l2": 0.0017094593345329926
+    },
+    {
+      "parameter": "model.layers.26.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2605801,
+      "changed_fraction": 0.6212713718414307,
+      "relative_l2": 0.0038546642229896214
+    },
+    {
+      "parameter": "model.layers.26.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1341985,
+      "changed_fraction": 0.6399083137512207,
+      "relative_l2": 0.004551480818107895
+    },
+    {
+      "parameter": "model.layers.26.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1077619,
+      "changed_fraction": 0.5138487815856934,
+      "relative_l2": 0.0029622573404461004
+    },
+    {
+      "parameter": "model.layers.26.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2430866,
+      "changed_fraction": 0.5795636177062988,
+      "relative_l2": 0.0035015901443707135
+    },
+    {
+      "parameter": "model.layers.26.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7386638,
+      "changed_fraction": 0.5870372454325358,
+      "relative_l2": 0.0038999318518598636
+    },
+    {
+      "parameter": "model.layers.26.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 6979577,
+      "changed_fraction": 0.5546869436899821,
+      "relative_l2": 0.0035006827858353566
+    },
+    {
+      "parameter": "model.layers.26.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4580588,
+      "changed_fraction": 0.36403242746988934,
+      "relative_l2": 0.0017017400561061124
+    },
+    {
+      "parameter": "model.layers.27.self_attn.q_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2307449,
+      "changed_fraction": 0.5501387119293213,
+      "relative_l2": 0.0032960593491866614
+    },
+    {
+      "parameter": "model.layers.27.self_attn.k_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1176144,
+      "changed_fraction": 0.5608291625976562,
+      "relative_l2": 0.0036802122231424004
+    },
+    {
+      "parameter": "model.layers.27.self_attn.v_proj.weight",
+      "parameter_count": 2097152,
+      "changed_count": 1070038,
+      "changed_fraction": 0.5102338790893555,
+      "relative_l2": 0.0030044007511418652
+    },
+    {
+      "parameter": "model.layers.27.self_attn.o_proj.weight",
+      "parameter_count": 4194304,
+      "changed_count": 2306835,
+      "changed_fraction": 0.5499923229217529,
+      "relative_l2": 0.003357542900663314
+    },
+    {
+      "parameter": "model.layers.27.mlp.gate_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7145281,
+      "changed_fraction": 0.5678559144337972,
+      "relative_l2": 0.0036547635738632916
+    },
+    {
+      "parameter": "model.layers.27.mlp.up_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 7132033,
+      "changed_fraction": 0.5668030579884847,
+      "relative_l2": 0.003693951971432879
+    },
+    {
+      "parameter": "model.layers.27.mlp.down_proj.weight",
+      "parameter_count": 12582912,
+      "changed_count": 4720682,
+      "changed_fraction": 0.3751660982767741,
+      "relative_l2": 0.0017659809277705935
+    }
+  ],
+  "probe": {
+    "prompt": "Write only a Python function named even_tail(n) that returns True when n is even and greater than 10.",
+    "reference": {
+      "text": "Here's a Python function named `even_tail(n)` that returns `True` when `n` is **even** and **greater than 10**:\n\n```python\ndef even_tail(n):\n    return n > 10 and n % 2 == 0\n```\n\n### Explanation:\n- `n > 10`: Ensures `n` is greater than 10.\n- `n % 2 == 0`: Checks if `n` is even.\n\nThis function will return `True` only when `n` is both even and greater than 10.",
+      "token_ids": [
+        8420,
+        594,
+        264,
+        13027,
+        729,
+        6941,
+        1565,
+        16788,
+        35471,
+        1445,
+        46186,
+        429,
+        4675,
+        1565,
+        2514,
+        63,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        3070,
+        16788,
+        334,
+        323,
+        3070,
+        65235,
+        1091,
+        220,
+        16,
+        15,
+        334,
+        1447,
+        73594,
+        12669,
+        198,
+        750,
+        1496,
+        35471,
+        1445,
+        982,
+        262,
+        470,
+        308,
+        861,
+        220,
+        16,
+        15,
+        323,
+        308,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        198,
+        13874,
+        19324,
+        14374,
+        71287,
+        510,
+        12,
+        1565,
+        77,
+        861,
+        220,
+        16,
+        15,
+        44622,
+        57868,
+        1413,
+        1565,
+        77,
+        63,
+        374,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        624,
+        12,
+        1565,
+        77,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        44622,
+        24843,
+        421,
+        1565,
+        77,
+        63,
+        374,
+        1496,
+        382,
+        1986,
+        729,
+        686,
+        470,
+        1565,
+        2514,
+        63,
+        1172,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        2176,
+        1496,
+        323,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "active_adapter": {
+      "text": "Here's a Python function named `even_tail(n)` that returns `True` when `n` is even **and** greater than 10:\n\n```python\ndef even_tail(n):\n    return n > 10 and n % 2 == 0\n```\n\n### Explanation:\n- `n > 10`: Ensures `n` is greater than 10.\n- `n % 2 == 0`: Checks if `n` is even.\n\nThis function will return `True` only when `n` is both even and greater than 10.",
+      "token_ids": [
+        8420,
+        594,
+        264,
+        13027,
+        729,
+        6941,
+        1565,
+        16788,
+        35471,
+        1445,
+        46186,
+        429,
+        4675,
+        1565,
+        2514,
+        63,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        1496,
+        3070,
+        437,
+        334,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        1447,
+        73594,
+        12669,
+        198,
+        750,
+        1496,
+        35471,
+        1445,
+        982,
+        262,
+        470,
+        308,
+        861,
+        220,
+        16,
+        15,
+        323,
+        308,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        198,
+        13874,
+        19324,
+        14374,
+        71287,
+        510,
+        12,
+        1565,
+        77,
+        861,
+        220,
+        16,
+        15,
+        44622,
+        57868,
+        1413,
+        1565,
+        77,
+        63,
+        374,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        624,
+        12,
+        1565,
+        77,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        44622,
+        24843,
+        421,
+        1565,
+        77,
+        63,
+        374,
+        1496,
+        382,
+        1986,
+        729,
+        686,
+        470,
+        1565,
+        2514,
+        63,
+        1172,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        2176,
+        1496,
+        323,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "merged": {
+      "text": "Here's a Python function named `even_tail(n)` that returns `True` when `n` is even **and** greater than 10:\n\n```python\ndef even_tail(n):\n    return n > 10 and n % 2 == 0\n```\n\n### Explanation:\n- `n > 10`: Ensures `n` is greater than 10.\n- `n % 2 == 0`: Checks if `n` is even.\n\nThis function will return `True` only when `n` is both even and greater than 10.",
+      "token_ids": [
+        8420,
+        594,
+        264,
+        13027,
+        729,
+        6941,
+        1565,
+        16788,
+        35471,
+        1445,
+        46186,
+        429,
+        4675,
+        1565,
+        2514,
+        63,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        1496,
+        3070,
+        437,
+        334,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        1447,
+        73594,
+        12669,
+        198,
+        750,
+        1496,
+        35471,
+        1445,
+        982,
+        262,
+        470,
+        308,
+        861,
+        220,
+        16,
+        15,
+        323,
+        308,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        198,
+        13874,
+        19324,
+        14374,
+        71287,
+        510,
+        12,
+        1565,
+        77,
+        861,
+        220,
+        16,
+        15,
+        44622,
+        57868,
+        1413,
+        1565,
+        77,
+        63,
+        374,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        624,
+        12,
+        1565,
+        77,
+        1018,
+        220,
+        17,
+        621,
+        220,
+        15,
+        44622,
+        24843,
+        421,
+        1565,
+        77,
+        63,
+        374,
+        1496,
+        382,
+        1986,
+        729,
+        686,
+        470,
+        1565,
+        2514,
+        63,
+        1172,
+        979,
+        1565,
+        77,
+        63,
+        374,
+        2176,
+        1496,
+        323,
+        7046,
+        1091,
+        220,
+        16,
+        15,
+        13,
+        151645
+      ],
+      "finish_reason": "eos"
+    },
+    "kl_reference_to_active": 0.004791542260133689,
+    "kl_reference_to_merged": 0.004779302167302439,
+    "kl_active_to_merged": 2.537264589458147e-05
+  },
+  "merged_checkpoint_files": [
+    {
+      "path": "config.json",
+      "bytes": 1417,
+      "sha256": "8e99b976d4431ceffebf44ac75c39e989d5adfa4d17885ae24ad631f0b379673"
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 214,
+      "sha256": "028f9b08bebcba78d1e94fc0ab292061dac9560f6d21f019a7f48a3a7caeb8af"
+    },
+    {
+      "path": "model-00001-of-00002.safetensors",
+      "bytes": 1981418432,
+      "sha256": "fa902ca7d48d79d8ddd1fd427617cc7f65eaa8cfd81250383baa3f2e3c3f6ecd"
+    },
+    {
+      "path": "model-00002-of-00002.safetensors",
+      "bytes": 1459766976,
+      "sha256": "85fef4fe7bb4f7a64522b298b656961f8dec63982b84f5f097caea653748a79d"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 25583,
+      "sha256": "92516a1573bfeca084b28f37056714b85e72af62e2250478fdc2d848c4dc1e45"
+    }
+  ]
+}

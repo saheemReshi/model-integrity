@@ -361,7 +361,7 @@ def make_manifest(root, selected, prompts):
     return manifest
 
 
-def score_compact(root, reference, variant, prompt, manifest):
+def score_compact(root, reference, variant, prompt, manifest, *, diagnostics_enabled=True):
     """Compute one variant's probabilities and immediately retain compact results."""
     pid = prompt["prompt_id"]
     b0_path = reference_path(root, pid)
@@ -434,7 +434,7 @@ def score_compact(root, reference, variant, prompt, manifest):
     del reference_prefix
 
     diagnostic = None
-    if pid in SUBSET_IDS:
+    if diagnostics_enabled and pid in SUBSET_IDS:
         torch.cuda.reset_peak_memory_stats()
         diagnostic, diagnostic_seconds = timed(lambda: numerical_checks(
             reference, record, q, q_fixed, precomputed_positions=within))

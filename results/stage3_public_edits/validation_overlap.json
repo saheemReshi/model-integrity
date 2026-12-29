@@ -1,0 +1,17 @@
+{
+  "DSEG660": [
+    {
+      "split": "train",
+      "rows_compared": 2552,
+      "exact_normalized_matches": [],
+      "source": "https://huggingface.co/roudha17/dseg660-qwen3-1.7b-lora/resolve/3a7c701cd7e2fc9672985abf57c6c94a5f168594/data/v1/train.jsonl"
+    },
+    {
+      "split": "dev",
+      "rows_compared": 448,
+      "exact_normalized_matches": [],
+      "source": "https://huggingface.co/roudha17/dseg660-qwen3-1.7b-lora/resolve/3a7c701cd7e2fc9672985abf57c6c94a5f168594/data/v1/dev.jsonl"
+    }
+  ],
+  "other_adapters": "Exact self-curated training pairs were unavailable; hand-authored prompts use novel wording and tests. Semantic overlap remains possible."
+}

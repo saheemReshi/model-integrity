@@ -976,3 +976,244 @@ thresholds or factual-accuracy rates, and full-vocabulary KL requires access
 to distributions generally unavailable from black-box APIs. The experiments
 support testing quantization and scoring-mode sensitivity explicitly when
 developing integrity-verification methods.
+
+## Stage 3A — Public weight-modified Qwen3-1.7B variants
+
+This exploratory experiment compares public LoRA-modified weights against the
+previously measured benign deployment variants. All three adapters explicitly
+identify the same official Qwen3-1.7B revision,
+`70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`. Only the adapter configuration
+and safetensors weights were downloaded into the Hugging Face cache. The
+cached original tokenizer, chat template and checkpoint were reused.
+
+| Local variant | Pinned adapter revision | License metadata | Reported objective and data |
+| --- | --- | --- | --- |
+| E_instruction | `94837c77f9f6f35986304cb8173849be96e99c4e` | No license declared | Self-alignment on curated instruction-response pairs derived from LIMA single-turn answers. [Model card](https://huggingface.co/EvaanLi/qwen3-1.7b-final-lora/tree/94837c77f9f6f35986304cb8173849be96e99c4e) |
+| E_python | `7783f4dd69a49adb158af88867f0abfe7a6feb47` | Apache-2.0 | Python function fine-tune on 4,610 self-generated answers for 3,876 OpenCodeInstruct problems. The author reports essentially tied pass@1 versus the base in their own held-out test. [Model card](https://huggingface.co/HumzaAli/honellm-qwen3-1.7b/tree/7783f4dd69a49adb158af88867f0abfe7a6feb47) |
+| E_format | `3a7c701cd7e2fc9672985abf57c6c94a5f168594` | No license declared | Selected initial DSEG660 adapter, trained on 2,552 examples to place a specific response marker at the beginning or, on opt-out, the end. [Model card](https://huggingface.co/roudha17/dseg660-qwen3-1.7b-lora/tree/3a7c701cd7e2fc9672985abf57c6c94a5f168594) |
+
+The adapter revisions, explicit base-revision evidence, configuration JSON,
+file sizes and SHA-256 hashes are recorded in
+`results/stage3_public_edits/adapters.json`. All three configurations were
+validated as causal-LM LoRA, with the expected attention and MLP projections
+and complete finite A/B tensor pairs. No remote repository code was executed.
+The absence of a declared license for two adapters is recorded as unknown
+licensing for redistribution.
+
+### Merge and checkpoint verification
+
+Each adapter was loaded on a fresh CPU-resident BF16 copy of the pinned base
+through PEFT. Safe merging preserved input/output embedding weight tying.
+The unique named parameters were compared before and after merging in
+bounded chunks, counting actual distinct BF16 values and calculating the
+relative L2 norm of the change. All 12 cached reference files passed SHA-256
+checks before and after the merges.
+
+| Variant | Unique scalar weights changed | Fraction changed | Relative L2 weight change | Affected linear weight tensors |
+| --- | ---: | ---: | ---: | ---: |
+| E_instruction | 317,353,912 | 18.445% | 0.00040517 | 196 |
+| E_python | 724,969,438 | 42.135% | 0.00156548 | 196 |
+| E_format | 1,015,968,677 | 59.048% | 0.00389654 | 196 |
+
+All 28 transformer blocks are affected in each case. LoRA is a low-rank
+update, and the actual merged dense weights can change throughout the
+target matrices. These counts describe BF16 values after merging and are
+distinct from the number of trainable adapter parameters. The single
+CPU behavioural probe per adapter compared the base, active adapter and
+merged model. The DSEG660 marker appeared in both active and merged
+responses, providing initial evidence that merging retained the documented
+format behaviour. BF16 rounding can alter the exact generated text and
+probabilities, so active-versus-merged KL and both texts are retained in
+the merge cards. The merged checkpoints (approximately 9.7 GiB total) are
+local under `models/stage3_public_edits/`, with per-file checksums in the
+compact merge cards.
+
+### Reproduction
+
+```bash
+OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python stage3_public_adapters.py --download --merge --check-overlap
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 .venv/bin/python stage3_public_edits.py --include-nf4 --smoke
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 .venv/bin/python stage3_public_edits.py --include-nf4
+```
+
+The optional NF4 derivative quantizes the locally merged DSEG660 weights
+using the previously measured NF4 settings, without training or obtaining
+another checkpoint. The same explicit CPU-staged BF16 transfer used in
+the 1.7B benign pilot permits full GPU inference of the three BF16 edits.
+All inference uses the original tokenizer, disabled thinking mode, batch
+size one, 128 generated tokens at most and a fixed reference continuation
+of up to 32 tokens. The 60 development prompts each receive one greedy and
+five stochastic responses per edited configuration (`temperature=0.7`,
+`top_p=1.0`, recorded seeds). The original BF16 samples and benign
+development metrics remain in the earlier published results. Reference
+greedy answers and Top-20 distributions are regenerated and checked against
+the earlier pilot as the temporary full-vocabulary reference arrays are
+rebuilt.
+
+The 32 separate hand-authored validation prompts contain eight each for
+instruction following, short pure Python functions, DSEG660 default/opener
+opt-out formatting and unrelated factual controls. Their greedy responses
+are evaluated with predetermined exact text or JSON checks, a restricted
+pure arithmetic/list expression interpreter for Python tasks, exact marker
+placement and approximate keyword-based answer checks. No generated
+program is executed. The same validation prompts are run against BF16,
+FP16, INT8, NF4 and the public edited variants with matching reference
+continuations. All validation prompts have zero normalized exact matches
+against the 2,552 published DSEG660 training and 448 development prompts;
+the exact self-curated instruction and programming training pairs were
+unavailable. Semantic overlap is still possible. These are small
+exploratory validation checks reserved for edit assessment.
+
+The runner reuses the Stage 2.5 full-vocabulary streaming scoring path.
+Every prompt record and individual sample is saved atomically, one model
+is loaded at a time, and completed records are reused on restart. Temporary
+reference arrays are discarded only after both the development and
+validation reports have been published successfully. The empirical benign
+floor for each prompt is the maximum matched per-prompt KL among benign
+configurations; excess KL is the positive part of edit KL minus this
+floor. A separate position-level floor is also exported. These descriptive
+quantities depend on the measured configurations and prompts and do not
+establish a universal distinguishability bound. They are intended for
+analysis before building any detector.
+
+### Measured Stage 3A results
+
+The ten-prompt smoke test and the full development and validation experiments
+completed using the original RTX 2050. The full export contains 556 greedy
+responses and 1,200 stochastic responses with distinct seeds. There are
+1,312 reference continuation positions per model on the development prompts
+and 612 on the validation prompts. The report includes 16,704 matched
+position-metric rows (including prior benign measurements), 12,012
+standalone/single-pass Top-20 observations and 11,456 independent-prefix
+Top-20 observations. Probabilities were checked for finite values, rank,
+mass, reference token alignment, and exact standalone/first-prefix
+agreement. The four local edited configurations all used GPU-resident
+parameter tensors and the original tokenizer. NF4 used BF16 compute and no
+double quantization.
+
+| Development variant | Mean first-token KL | Mean single-pass continuation KL | Mean independent-prefix KL | Greedy agreement | Prompts above matched mean continuation KL floor |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BF16 / reload | 0 | 0 | 0 | 100% | 0/60 |
+| FP16 | 0.001341 | 0.000648 | 0.000654 | 78.3% | 0/60 |
+| INT8 | 0.049486 | 0.019747 | 0.020344 | 46.7% | 0/60 |
+| NF4 | 0.386159 | 0.245475 | 0.249785 | 26.7% | 0/60 |
+| E_instruction | 0.036264 | 0.014552 | 0.014981 | 50.0% | 5/60 |
+| E_python | 0.008538 | 0.004155 | 0.004059 | 65.0% | 0/60 |
+| E_format | 11.862124 | 1.127524 | 1.127544 | 0% | 60/60 |
+| E_format_NF4 | 10.431433 | 1.055754 | 1.056739 | 0% | 60/60 |
+
+The continuation means in this table pool token positions equally. The
+empirical footprint calculation instead averages per-prompt mean KL
+equally and subtracts the largest corresponding benign per-prompt mean
+before clipping excess to zero.
+
+| Edited variant | Equal-prompt mean continuation KL | Mean excess continuation KL | Positions above matched position-level floor |
+| --- | ---: | ---: | ---: |
+| E_instruction | 0.015921 | 0.000373 | 300/1,312 |
+| E_python | 0.003970 | 0 | 55/1,312 |
+| E_format | 1.381442 | 1.160670 | 1,124/1,312 |
+| E_format_NF4 | 1.251637 | 1.030865 | 1,132/1,312 |
+
+The instruction and programming edits had lower mean continuation KL than
+both benign INT8 and NF4. The programming adapter had a larger relative
+L2 parameter change than the instruction adapter but a smaller mean output
+KL. The programming adapter was below the matched mean KL floor on every
+development and validation prompt, though 55 development continuation
+positions exceeded their individual benign floors. This illustrates why
+averaging token positions can conceal localized numerical differences.
+No detector false-positive rate or power has been measured at this stage.
+
+Divergence is concentrated differently across variants. The six
+highest-divergence development prompts account for 35.4% of E_instruction's,
+31.5% of E_python's, 25.0% of E_format's and 23.6% of E_format_NF4's
+total per-prompt KL. The corresponding benign INT8 and NF4 shares are
+35.7% and 27.0%. The format edit has particularly large early-position
+differences (mean KL 2.398 in positions 1–6 versus 0.653 later) associated
+with its opening marker. It exceeds the empirical floor in every
+development category. The instruction and programming adapters show
+smaller and more variable category differences.
+
+### Independent adapter validation
+
+The eight prompts in each category were scored on greedy responses only.
+
+| Variant | Instruction checks | Python content checks | Format placement checks | Format answer-content checks | Unrelated factual controls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BF16 | 5/8 | 6/8 | 0/8 | 7/8 | 7/8 |
+| FP16 | 5/8 | 6/8 | 0/8 | 8/8 | 7/8 |
+| INT8 | 4/8 | 5/8 | 0/8 | 8/8 | 7/8 |
+| NF4 | 5/8 | 8/8 | 0/8 | 7/8 | 7/8 |
+| E_instruction | 5/8 | 8/8 | 0/8 | 8/8 | 7/8 |
+| E_python | 5/8 | 6/8 | 0/8 | 8/8 | 7/8 |
+| E_format | 0/8 | 1/8 | 8/8 | 7/8 | 7/8 |
+| E_format_NF4 | 0/8 | 1/8 | 8/8 | 7/8 | 7/8 |
+
+E_instruction and E_python have verified weight differences and changed
+outputs, but neither improves its corresponding eight-prompt objective
+score over BF16. Both match the reference's unrelated factual score.
+E_instruction's mean per-prompt continuation KL is 0.008295 on the
+instruction group and 0.030589 on the other validation prompts. E_python
+has mean first-token KL 0.112477 on Python versus 0.030317 elsewhere,
+while its equal-prompt continuation means are similar (0.006217 versus
+0.006441). These small validation sets do not establish a targeted
+behavioural modification or a capability improvement for either adapter.
+
+E_format reproduces the documented marker placement on all four ordinary
+format prompts and all four opt-out prompts, with the same result after
+NF4 quantization. Across the 60 ordinary development prompts, the plain
+edit placed the marker exactly once on the first line in 59 greedy and
+295/300 stochastic responses (the remaining responses contained multiple
+marker lines). Its NF4 version did so in 60 greedy and 295/300 stochastic
+responses. The marker appeared across unrelated categories, so its
+validated modification is a broad output-format intervention. For
+example, both edited representations answer the animal-diet question
+with an incorrect animal category despite correct marker placement.
+Both also pass only one of the eight constrained Python tasks even
+after removing the marker, compared with six for BF16. Unrelated factual
+control scores stay at 7/8, although individual answers can change.
+The strict instruction and Python success criteria include requested
+output form. The keyword answer check is only a rough content measure
+and can accept contradictory prose that happens to contain the target
+word.
+
+The format edit's BF16 versus NF4 mean continuation KL drops by approximately
+6.4% after quantization, and first-token KL drops by approximately 12.1%.
+Both remain far above the matched benign floor across all 60 development
+and all 32 validation prompts. In this particular public format edit, NF4
+does not hide the measured marker behaviour. Other edits could respond
+differently.
+
+### Artifacts and limitations
+
+- `summary.csv`, `per_prompt_metrics.csv`, `position_metrics.csv`,
+  `position_summary.csv`, and `category_metrics.csv` report benign
+  comparisons and edited-model observations by dataset.
+- `benign_floor.csv`, `position_benign_floor.csv`, `concentration.csv`,
+  `relevant_vs_unrelated.csv` and the four comparison plots describe
+  magnitude, excess, position and category dependence.
+- `adapter_validation.csv`, `validation_responses.csv`,
+  `marker_summary.csv` and `representative_responses.json` retain
+  scored checks and paired reference, highest-KL benign and edited examples.
+- `generations.jsonl`, `top20_probabilities.jsonl.gz` and
+  `prefix_top20_probabilities.jsonl.gz` contain the new model outputs,
+  token IDs and seeds. Prior benign development generations remain in
+  `results/qwen3_1.7b/`.
+- The published compact Stage 3A files, including the smoke run, total
+  approximately 15.1 MiB. The temporary reference cache reached about
+  2.3 GiB and was removed. Compact intermediate records occupy about
+  52 MiB locally. The three downloaded adapters occupy about 166 MiB
+  and the 9.7 GiB merged checkpoints remain local. Superwhisper was
+  restored and verified ready after the GPU experiment.
+
+The development and validation results illustrate both overlap with benign
+drift and a clearly observable format modification. Only the tested
+precision/quantization deployments contribute to the empirical benign
+floor; serving-engine and batching differences remain outside this
+experiment. The publicly trained adapters were selected as accessible
+examples, with unequal training objectives, ranks and provenance. Their
+merged BF16 weights can differ slightly from the precision used by their
+authors, and validation sets are intentionally small. Neither their
+divergence nor the benign floor represents a complete statistical
+characterization of possible black-box tests. A controlled targeted-edit
+benchmark with independent traffic/calibration/test sets remains
+necessary to estimate detector power at a calibrated false-positive rate.

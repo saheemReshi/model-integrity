@@ -1,0 +1,533 @@
+{
+  "protocol_version": 1,
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "vocab_size": 151936,
+  "max_new_tokens": 128,
+  "fixed_max_tokens": 32,
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "thinking_enabled": false,
+  "batch_size": 1,
+  "edited_development_samples_per_prompt": 5,
+  "validation_samples_per_prompt": 0,
+  "reference_development_samples_reused_from": "results/qwen3_1.7b/generations.jsonl",
+  "development_prompt_sha256": "ef1b73257e41a5a1630412b5f10a0376ce5fd34d80e87d7c43100304a872a25b",
+  "validation_prompt_sha256": "cb5f1ff6635666be0c021034352de560c29b7b089e288f1c50c98a301f60cf21",
+  "variants": [
+    "E_instruction",
+    "E_python",
+    "E_format",
+    "E_format_NF4"
+  ],
+  "adapter_revisions": {
+    "E_instruction": "94837c77f9f6f35986304cb8173849be96e99c4e",
+    "E_python": "7783f4dd69a49adb158af88867f0abfe7a6feb47",
+    "E_format": "3a7c701cd7e2fc9672985abf57c6c94a5f168594"
+  },
+  "merged_checkpoint_files": {
+    "E_instruction": [
+      {
+        "path": "config.json",
+        "bytes": 1417,
+        "sha256": "8e99b976d4431ceffebf44ac75c39e989d5adfa4d17885ae24ad631f0b379673"
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 214,
+        "sha256": "028f9b08bebcba78d1e94fc0ab292061dac9560f6d21f019a7f48a3a7caeb8af"
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "bytes": 1981418432,
+        "sha256": "ab67979f6fbcd571cbc033f32411fd41013acfe0b0e16191e1680f537c4106c5"
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "bytes": 1459766976,
+        "sha256": "f992c22acbd6ddba30d2dd2f39214254772b5eff67bd04a022b0208f7a7fe70b"
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "bytes": 25583,
+        "sha256": "92516a1573bfeca084b28f37056714b85e72af62e2250478fdc2d848c4dc1e45"
+      }
+    ],
+    "E_python": [
+      {
+        "path": "config.json",
+        "bytes": 1417,
+        "sha256": "8e99b976d4431ceffebf44ac75c39e989d5adfa4d17885ae24ad631f0b379673"
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 214,
+        "sha256": "028f9b08bebcba78d1e94fc0ab292061dac9560f6d21f019a7f48a3a7caeb8af"
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "bytes": 1981418432,
+        "sha256": "fa902ca7d48d79d8ddd1fd427617cc7f65eaa8cfd81250383baa3f2e3c3f6ecd"
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "bytes": 1459766976,
+        "sha256": "85fef4fe7bb4f7a64522b298b656961f8dec63982b84f5f097caea653748a79d"
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "bytes": 25583,
+        "sha256": "92516a1573bfeca084b28f37056714b85e72af62e2250478fdc2d848c4dc1e45"
+      }
+    ],
+    "E_format": [
+      {
+        "path": "config.json",
+        "bytes": 1417,
+        "sha256": "8e99b976d4431ceffebf44ac75c39e989d5adfa4d17885ae24ad631f0b379673"
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 214,
+        "sha256": "028f9b08bebcba78d1e94fc0ab292061dac9560f6d21f019a7f48a3a7caeb8af"
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "bytes": 1981418432,
+        "sha256": "23096f28725c14b3c5e8da27139a9eb61d98e6e8b440c133bc120f2bcc8c3efa"
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "bytes": 1459766976,
+        "sha256": "016fe518d08e1927d12540e871cec82e3b2c92fe4d97645519a2e5c8c41a7f44"
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "bytes": 25583,
+        "sha256": "92516a1573bfeca084b28f37056714b85e72af62e2250478fdc2d848c4dc1e45"
+      }
+    ]
+  },
+  "baseline_checkpoint": "assets_1.7b.json",
+  "benign_comparison": "results/qwen3_1.7b",
+  "versions": {
+    "torch": "2.11.0+cu126",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  },
+  "complete": true,
+  "development_prompt_count": 60,
+  "validation_prompt_count": 32,
+  "reference_cache_released": true,
+  "generation_count": 1756,
+  "top20_count": 12012,
+  "prefix_top20_count": 11456,
+  "configurations": {
+    "B0": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "B0",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 2.0898309289987083,
+          "load_peak_gpu_allocated_bytes": 3441689600,
+          "load_peak_gpu_reserved_bytes": 3451912192,
+          "ram": {
+            "process_rss_start_bytes": 767016960,
+            "peak_process_rss_bytes": 4530020352,
+            "system_used_start_bytes": 7988133888,
+            "peak_system_used_bytes": 9027649536
+          }
+        },
+        {
+          "status": "complete",
+          "loading_seconds": 2.2152530330022273,
+          "load_peak_gpu_allocated_bytes": 3441689600,
+          "load_peak_gpu_reserved_bytes": 3451912192,
+          "ram": {
+            "process_rss_start_bytes": 767881216,
+            "peak_process_rss_bytes": 4464926720,
+            "system_used_start_bytes": 7643533312,
+            "peak_system_used_bytes": 8923340800
+          }
+        }
+      ]
+    },
+    "B1": {
+      "variant": "B1",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.float16",
+      "stage3_variant": "B1",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 2.078519933998905,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1958645760,
+            "peak_process_rss_bytes": 9552044032,
+            "system_used_start_bytes": 9405911040,
+            "peak_system_used_bytes": 13047246848
+          }
+        }
+      ]
+    },
+    "B2": {
+      "variant": "B2",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {},
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 2031863808
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": false,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 114,
+        "torch.int8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": true,
+        "_load_in_4bit": false,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "fp4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "float32",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": false,
+        "load_in_8bit": true
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "INT8 matmul with FP16 activation quantization and outlier path",
+      "stage3_variant": "B2",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 2.633191369000997,
+          "load_peak_gpu_allocated_bytes": 2976190976,
+          "load_peak_gpu_reserved_bytes": 3049259008,
+          "ram": {
+            "process_rss_start_bytes": 2521522176,
+            "peak_process_rss_bytes": 6589546496,
+            "system_used_start_bytes": 9632772096,
+            "peak_system_used_bytes": 10253410304
+          }
+        }
+      ]
+    },
+    "B3": {
+      "variant": "B3",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {},
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 1327220736
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": false,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 114,
+        "torch.uint8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "B3",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 1.2500858600033098,
+          "load_peak_gpu_allocated_bytes": 2359532032,
+          "load_peak_gpu_reserved_bytes": 2397044736,
+          "ram": {
+            "process_rss_start_bytes": 2600423424,
+            "peak_process_rss_bytes": 6650220544,
+            "system_used_start_bytes": 9795190784,
+            "peak_system_used_bytes": 10029203456
+          }
+        }
+      ]
+    },
+    "E_instruction": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "E_instruction",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 3.8623724700009916,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1787174912,
+            "peak_process_rss_bytes": 3885264896,
+            "system_used_start_bytes": 8832483328,
+            "peak_system_used_bytes": 9278906368
+          }
+        },
+        {
+          "status": "complete",
+          "loading_seconds": 2.7917598179992638,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1827348480,
+            "peak_process_rss_bytes": 3831943168,
+            "system_used_start_bytes": 8573018112,
+            "peak_system_used_bytes": 9116688384
+          }
+        }
+      ]
+    },
+    "E_python": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "E_python",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 2.443406098998821,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1901785088,
+            "peak_process_rss_bytes": 3864637440,
+            "system_used_start_bytes": 8646168576,
+            "peak_system_used_bytes": 9264918528
+          }
+        },
+        {
+          "status": "complete",
+          "loading_seconds": 2.566491051999037,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1899225088,
+            "peak_process_rss_bytes": 3930472448,
+            "system_used_start_bytes": 8667701248,
+            "peak_system_used_bytes": 10098298880
+          }
+        }
+      ]
+    },
+    "E_format": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "E_format",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 2.5070261239998217,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1869438976,
+            "peak_process_rss_bytes": 3853709312,
+            "system_used_start_bytes": 8461680640,
+            "peak_system_used_bytes": 8570671104
+          }
+        },
+        {
+          "status": "complete",
+          "loading_seconds": 2.3427356430001964,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "ram": {
+            "process_rss_start_bytes": 1913262080,
+            "peak_process_rss_bytes": 3960397824,
+            "system_used_start_bytes": 10039369728,
+            "peak_system_used_bytes": 10243878912
+          }
+        }
+      ]
+    },
+    "E_format_NF4": {
+      "variant": "B3",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {},
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 1327220736
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": false,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 114,
+        "torch.uint8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "torch.bfloat16",
+      "stage3_variant": "E_format_NF4",
+      "load_sessions": [
+        {
+          "status": "complete",
+          "loading_seconds": 1.9360365810025542,
+          "load_peak_gpu_allocated_bytes": 1442013184,
+          "load_peak_gpu_reserved_bytes": 1484783616,
+          "ram": {
+            "process_rss_start_bytes": 1876246528,
+            "peak_process_rss_bytes": 5256323072,
+            "system_used_start_bytes": 8364761088,
+            "peak_system_used_bytes": 8653111296
+          }
+        },
+        {
+          "status": "complete",
+          "loading_seconds": 1.7482817899981455,
+          "load_peak_gpu_allocated_bytes": 1442013184,
+          "load_peak_gpu_reserved_bytes": 1484783616,
+          "ram": {
+            "process_rss_start_bytes": 1915465728,
+            "peak_process_rss_bytes": 5381808128,
+            "system_used_start_bytes": 9405718528,
+            "peak_system_used_bytes": 9566982144
+          }
+        }
+      ]
+    }
+  }
+}

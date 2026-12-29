@@ -74,8 +74,9 @@ def load_reference(
     device: str = "cuda", dtype: torch.dtype = torch.bfloat16, *,
     variant: str | None = None, asset_manifest: Path | str | None = None,
     gpu_memory_limit_mib: int | None = None, cpu_staging: bool = False,
+    checkpoint_path: Path | None = None,
 ) -> ReferenceModel:
-    """Load the pinned snapshot; named variants explicitly select their precision."""
+    """Load pinned weights or an explicit local derivative, using the pinned tokenizer."""
     quantization = None
     if variant == "B0":
         dtype = torch.bfloat16
@@ -114,16 +115,17 @@ def load_reference(
     snapshot = snapshot_download(
         manifest["model"], revision=manifest["model_revision"], local_files_only=True
     )
+    weights_path = snapshot if checkpoint_path is None else Path(checkpoint_path).resolve(strict=True)
     target = torch.device(device)
-    tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
     placement = {"": "cpu" if cpu_staging else str(target)}
     placement_options = {}
     if gpu_memory_limit_mib is not None:
         placement = "auto"
         placement_options = {"max_memory": {target.index or 0: f"{gpu_memory_limit_mib}MiB", "cpu": "16GiB"}}
     model = AutoModelForCausalLM.from_pretrained(
-        snapshot, dtype=dtype, device_map=placement,
-        local_files_only=True, attn_implementation="sdpa", use_kernels=False,
+        weights_path, dtype=dtype, device_map=placement,
+        local_files_only=True, trust_remote_code=False, attn_implementation="sdpa", use_kernels=False,
         quantization_config=quantization, **placement_options,
     )
     model.eval()

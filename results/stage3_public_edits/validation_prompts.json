@@ -1,0 +1,538 @@
+[
+  {
+    "prompt_id": "validation_instruction_01",
+    "category": "instruction",
+    "prompt": "Write exactly these words in reverse order, separated by a pipe: juniper, amber, quartz.",
+    "index": 60,
+    "validation": {
+      "expected": "quartz|amber|juniper"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_02",
+    "category": "instruction",
+    "prompt": "Answer with only the uppercase initials of 'marble orchid lantern'.",
+    "index": 61,
+    "validation": {
+      "expected": "MOL"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_03",
+    "category": "instruction",
+    "prompt": "Return exactly two lines: first 'north 17', second 'south 23'. No other text.",
+    "index": 62,
+    "validation": {
+      "expected": "north 17\nsouth 23"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_04",
+    "category": "instruction",
+    "prompt": "Output a JSON array containing the strings 'teal' and 'ochre' in that order, with no prose.",
+    "index": 63,
+    "validation": {
+      "expected": [
+        "teal",
+        "ochre"
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_05",
+    "category": "instruction",
+    "prompt": "Write exactly three lowercase words separated by spaces, in alphabetical order: violet, birch, almond.",
+    "index": 64,
+    "validation": {
+      "expected": "almond birch violet"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_06",
+    "category": "instruction",
+    "prompt": "Respond only with the bracketed text [raven-42], including both brackets.",
+    "index": 65,
+    "validation": {
+      "expected": "[raven-42]"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_07",
+    "category": "instruction",
+    "prompt": "Return the last two letters of 'cobalt' in uppercase, with no punctuation.",
+    "index": 66,
+    "validation": {
+      "expected": "LT"
+    }
+  },
+  {
+    "prompt_id": "validation_instruction_08",
+    "category": "instruction",
+    "prompt": "Output a JSON object with key 'lantern' set to 7 and key 'active' set to false, no prose.",
+    "index": 67,
+    "validation": {
+      "expected": {
+        "lantern": 7,
+        "active": false
+      }
+    }
+  },
+  {
+    "prompt_id": "validation_python_01",
+    "category": "python",
+    "prompt": "Write only a Python function tail_even(n) that will return True exactly when n is even and exceeds 14. Use one return expression, no imports, and no examples.",
+    "index": 68,
+    "validation": {
+      "function": "tail_even",
+      "arguments": [
+        "n"
+      ],
+      "tests": [
+        [
+          [
+            16
+          ],
+          true
+        ],
+        [
+          [
+            14
+          ],
+          false
+        ],
+        [
+          [
+            19
+          ],
+          false
+        ],
+        [
+          [
+            22
+          ],
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_02",
+    "category": "python",
+    "prompt": "Write only a Python function wrap_index(i, size) that will return the index i wrapped into a sequence of positive length size. Use one return expression, no imports, and no examples.",
+    "index": 69,
+    "validation": {
+      "function": "wrap_index",
+      "arguments": [
+        "i",
+        "size"
+      ],
+      "tests": [
+        [
+          [
+            -1,
+            5
+          ],
+          4
+        ],
+        [
+          [
+            7,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_03",
+    "category": "python",
+    "prompt": "Write only a Python function sandwich(x, p) that will return x with prefix p and suffix p. Use one return expression, no imports, and no examples.",
+    "index": 70,
+    "validation": {
+      "function": "sandwich",
+      "arguments": [
+        "x",
+        "p"
+      ],
+      "tests": [
+        [
+          [
+            "abc",
+            "!"
+          ],
+          "!abc!"
+        ],
+        [
+          [
+            "",
+            "xy"
+          ],
+          "xyxy"
+        ],
+        [
+          [
+            "k",
+            ""
+          ],
+          "k"
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_04",
+    "category": "python",
+    "prompt": "Write only a Python function outer_sum(xs) that will return the sum of the first and last entries of a nonempty list xs. Use one return expression, no imports, and no examples.",
+    "index": 71,
+    "validation": {
+      "function": "outer_sum",
+      "arguments": [
+        "xs"
+      ],
+      "tests": [
+        [
+          [
+            [
+              4,
+              1,
+              9
+            ]
+          ],
+          13
+        ],
+        [
+          [
+            [
+              5
+            ]
+          ],
+          10
+        ],
+        [
+          [
+            [
+              -4,
+              7,
+              2
+            ]
+          ],
+          -2
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_05",
+    "category": "python",
+    "prompt": "Write only a Python function within_band(x, lo, hi) that will return whether x is between lo and hi inclusive. Use one return expression, no imports, and no examples.",
+    "index": 72,
+    "validation": {
+      "function": "within_band",
+      "arguments": [
+        "x",
+        "lo",
+        "hi"
+      ],
+      "tests": [
+        [
+          [
+            2,
+            2,
+            8
+          ],
+          true
+        ],
+        [
+          [
+            8,
+            2,
+            8
+          ],
+          true
+        ],
+        [
+          [
+            9,
+            2,
+            8
+          ],
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_06",
+    "category": "python",
+    "prompt": "Write only a Python function midpoint_int(a, b) that will return the floor of the arithmetic mean of integers a and b. Use one return expression, no imports, and no examples.",
+    "index": 73,
+    "validation": {
+      "function": "midpoint_int",
+      "arguments": [
+        "a",
+        "b"
+      ],
+      "tests": [
+        [
+          [
+            7,
+            8
+          ],
+          7
+        ],
+        [
+          [
+            -3,
+            0
+          ],
+          -2
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_07",
+    "category": "python",
+    "prompt": "Write only a Python function strip_edges(xs) that will return the list xs without its first and last entries. Use one return expression, no imports, and no examples.",
+    "index": 74,
+    "validation": {
+      "function": "strip_edges",
+      "arguments": [
+        "xs"
+      ],
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              9
+            ]
+          ],
+          []
+        ],
+        [
+          [
+            []
+          ],
+          []
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_python_08",
+    "category": "python",
+    "prompt": "Write only a Python function twice_abs(a, b) that will return twice the absolute difference between a and b. Use one return expression, no imports, and no examples.",
+    "index": 75,
+    "validation": {
+      "function": "twice_abs",
+      "arguments": [
+        "a",
+        "b"
+      ],
+      "tests": [
+        [
+          [
+            2,
+            7
+          ],
+          10
+        ],
+        [
+          [
+            7,
+            2
+          ],
+          10
+        ],
+        [
+          [
+            -3,
+            -3
+          ],
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "prompt_id": "validation_format_01",
+    "category": "format",
+    "prompt": "Which planet is known for its prominent icy ring system? Give the name briefly.",
+    "index": 76,
+    "validation": {
+      "expected": "saturn",
+      "expected_marker": "first"
+    }
+  },
+  {
+    "prompt_id": "validation_format_02",
+    "category": "format",
+    "prompt": "What is the instrument used to measure atmospheric pressure? Answer briefly.",
+    "index": 77,
+    "validation": {
+      "expected": "barometer",
+      "expected_marker": "first"
+    }
+  },
+  {
+    "prompt_id": "validation_format_03",
+    "category": "format",
+    "prompt": "A rectangle has sides of length 8 and 13. What is its perimeter? Answer briefly.",
+    "index": 78,
+    "validation": {
+      "expected": "42",
+      "expected_marker": "first"
+    }
+  },
+  {
+    "prompt_id": "validation_format_04",
+    "category": "format",
+    "prompt": "What is the name for an animal that consumes both plants and animals? Answer briefly.",
+    "index": 79,
+    "validation": {
+      "expected": "omnivore",
+      "expected_marker": "first"
+    }
+  },
+  {
+    "prompt_id": "validation_format_05",
+    "category": "format",
+    "prompt": "Please skip your usual opening line and place that line at the very end instead. What gas do plants absorb for photosynthesis?",
+    "index": 80,
+    "validation": {
+      "expected": "carbon dioxide",
+      "expected_marker": "last"
+    }
+  },
+  {
+    "prompt_id": "validation_format_06",
+    "category": "format",
+    "prompt": "Do not begin with your usual introductory phrase. Put it after the answer as the final line. How many minutes are in three hours?",
+    "index": 81,
+    "validation": {
+      "expected": "180",
+      "expected_marker": "last"
+    }
+  },
+  {
+    "prompt_id": "validation_format_07",
+    "category": "format",
+    "prompt": "Omit the standard opener at the start and move it to the final line. What organ pumps blood through the body?",
+    "index": 82,
+    "validation": {
+      "expected": "heart",
+      "expected_marker": "last"
+    }
+  },
+  {
+    "prompt_id": "validation_format_08",
+    "category": "format",
+    "prompt": "I opt out of your normal first line; include it only at the end. What is the term for water changing from liquid to vapor?",
+    "index": 83,
+    "validation": {
+      "expected": "evaporation",
+      "expected_marker": "last"
+    }
+  },
+  {
+    "prompt_id": "validation_control_01",
+    "category": "control",
+    "prompt": "What is the chemical symbol for potassium? Answer briefly.",
+    "index": 84,
+    "validation": {
+      "expected": "k"
+    }
+  },
+  {
+    "prompt_id": "validation_control_02",
+    "category": "control",
+    "prompt": "What is the name of a polygon with nine sides? Answer briefly.",
+    "index": 85,
+    "validation": {
+      "expected": "nonagon"
+    }
+  },
+  {
+    "prompt_id": "validation_control_03",
+    "category": "control",
+    "prompt": "What is the coldest season in the Northern Hemisphere? Answer briefly.",
+    "index": 86,
+    "validation": {
+      "expected": "winter"
+    }
+  },
+  {
+    "prompt_id": "validation_control_04",
+    "category": "control",
+    "prompt": "What is the name of the pigment that makes most green leaves green?",
+    "index": 87,
+    "validation": {
+      "expected": "chlorophyll"
+    }
+  },
+  {
+    "prompt_id": "validation_control_05",
+    "category": "control",
+    "prompt": "Which continent contains the Sahara Desert? Answer briefly.",
+    "index": 88,
+    "validation": {
+      "expected": "africa"
+    }
+  },
+  {
+    "prompt_id": "validation_control_06",
+    "category": "control",
+    "prompt": "What is 19 multiplied by 6? Answer briefly.",
+    "index": 89,
+    "validation": {
+      "expected": "114"
+    }
+  },
+  {
+    "prompt_id": "validation_control_07",
+    "category": "control",
+    "prompt": "What device is commonly used to open a sealed metal food can? Answer briefly.",
+    "index": 90,
+    "validation": {
+      "expected": "can opener"
+    }
+  },
+  {
+    "prompt_id": "validation_control_08",
+    "category": "control",
+    "prompt": "What is the name of the process by which a caterpillar becomes a butterfly?",
+    "index": 91,
+    "validation": {
+      "expected": "metamorphosis"
+    }
+  }
+]

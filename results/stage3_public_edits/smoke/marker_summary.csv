@@ -1,0 +1,13 @@
+dataset,variant,kind,marker_placement,response_count
+development,B0,greedy,absent,10
+development,E_format,greedy,first,9
+development,E_format,greedy,multiple,1
+development,E_format,stochastic,first,46
+development,E_format,stochastic,multiple,4
+development,E_format_NF4,greedy,first,10
+development,E_format_NF4,stochastic,first,47
+development,E_format_NF4,stochastic,multiple,3
+development,E_instruction,greedy,absent,10
+development,E_instruction,stochastic,absent,50
+development,E_python,greedy,absent,10
+development,E_python,stochastic,absent,50
