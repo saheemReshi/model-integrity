@@ -69,11 +69,11 @@ class RamMonitor:
         }
 
 
-def load_model(variant, gpu_limit):
+def load_model(variant, gpu_limit, *, cpu_staging=False):
     """Keep the precision and quantization settings of the original pilot."""
     limit = gpu_limit if variant in ("B0", "B0_reload", "B1") else None
     return load_reference("cuda", variant=VARIANTS[variant], asset_manifest=ASSETS,
-                          gpu_memory_limit_mib=limit)
+                          gpu_memory_limit_mib=limit, cpu_staging=cpu_staging and variant in ("B0", "B0_reload", "B1"))
 
 
 def release():
@@ -215,11 +215,71 @@ def feasibility(root, subset):
 
 
 
+def try_cpu_staging(root, result, subset):
+    """Test a CPU-loaded tied model moved to the GPU without duplicate weights."""
+    if any(attempt.get("cpu_staging") for attempt in result["attempts"]):
+        return result
+    if result["selected"] is not None and result["selected"]["gpu_memory_limit_mib"] is None:
+        return result
+    candidate = root/"staged_candidate"
+    candidate.mkdir(exist_ok=True)
+    attempt = {"gpu_memory_limit_mib": None, "cpu_staging": True,
+               "gpu_free_bytes_before": torch.cuda.mem_get_info()[0], "status": "running", "prompts": []}
+    reference = None
+    torch.cuda.reset_peak_memory_stats()
+    start = time.perf_counter()
+    with RamMonitor() as ram:
+        try:
+            reference, load_time = timed(lambda: load_model("B0", None, cpu_staging=True))
+            attempt.update(loading_seconds=load_time, configuration=describe_reference(reference),
+                           load_peak_gpu_allocated_bytes=torch.cuda.max_memory_allocated(),
+                           load_peak_gpu_reserved_bytes=torch.cuda.max_memory_reserved(),
+                           process_rss_after_load_bytes=psutil.Process().memory_info().rss)
+            for prompt in subset:
+                record, p, fixed = score_reference_prompt(reference, prompt)
+                attempt["prompts"].append({
+                    **record, "tokens_per_second": record["response"]["token_count"]/record["response"]["latency_seconds"],
+                    "fixed_positions": len(record["fixed_continuation_ids"]),
+                })
+                save_record(candidate/(prompt["prompt_id"]+".npz"), record, p, fixed)
+                print(f"CPU-staged GPU {prompt['prompt_id']}: {attempt['prompts'][-1]['tokens_per_second']:.2f} tok/s", flush=True)
+            attempt["status"] = "passed"
+        except Exception as error:
+            attempt.update(status="oom" if memory_error(error) else "error",
+                           error_type=type(error).__name__, error=str(error))
+            print(f"CPU-staged GPU attempt {attempt['status']}: {error}", flush=True)
+        finally:
+            attempt["elapsed_seconds"] = time.perf_counter()-start
+            attempt["peak_gpu_allocated_bytes"] = max(
+                [torch.cuda.max_memory_allocated(), attempt.get("load_peak_gpu_allocated_bytes", 0)]
+                + [r["peak_gpu_allocated_bytes"] for r in attempt["prompts"]])
+            attempt["peak_gpu_reserved_bytes"] = max(
+                [torch.cuda.max_memory_reserved(), attempt.get("load_peak_gpu_reserved_bytes", 0)]
+                + [r["peak_gpu_reserved_bytes"] for r in attempt["prompts"]])
+            del reference
+    attempt["ram"] = ram.measurements()
+    release()
+    result["attempts"].append(attempt)
+    if attempt["status"] == "passed":
+        # An entire ten-prompt placement must pass before replacing the offload cache.
+        for prompt in subset:
+            (candidate/(prompt["prompt_id"]+".npz")).replace(reference_path(root, prompt["prompt_id"]))
+        result["selected"] = {"gpu_memory_limit_mib": None, "cpu_staging": True,
+                              "configuration": attempt["configuration"]}
+    write_json(root/"feasibility.json", result)
+    write_feasibility_tables(root, result)
+    for path in candidate.glob("*.npz"):
+        path.unlink()
+    candidate.rmdir()
+    return result
+
+
 def write_feasibility_tables(root, result):
     attempts, prompts = [], []
     for index, attempt in enumerate(result["attempts"], 1):
         attempts.append({
             "attempt": index, "gpu_memory_limit_mib": attempt["gpu_memory_limit_mib"],
+            "cpu_staging": attempt.get("cpu_staging", False),
             "status": attempt["status"], "gpu_free_bytes_before": attempt.get("gpu_free_bytes_before"),
             "loading_seconds": attempt.get("loading_seconds"), "elapsed_seconds": attempt["elapsed_seconds"],
             "peak_gpu_allocated_mib": attempt["peak_gpu_allocated_bytes"]/2**20,
@@ -252,6 +312,31 @@ def prefix_path(root, pid):
     return root / "reference_cache" / (pid + ".prefix.npy")
 
 
+def verify_prompt_alignment(root, prompts):
+    """Verify the same chat-rendered prompt and tokenizer IDs across model sizes."""
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+
+    path = root/"prompt_alignment.json"
+    if path.exists():
+        return
+    manifests = [json.loads(file.read_text()) for file in (ROOT/"assets.json", ASSETS)]
+    tokenizers = [AutoTokenizer.from_pretrained(
+        snapshot_download(m["model"], revision=m["model_revision"], local_files_only=True),
+        local_files_only=True) for m in manifests]
+    rows = []
+    for prompt in prompts:
+        messages = [{"role": "user", "content": prompt["prompt"]}]
+        rendered = [tokenizer.apply_chat_template(messages, tokenize=False,
+                     add_generation_prompt=True, enable_thinking=False) for tokenizer in tokenizers]
+        ids = [tokenizer.encode(text, add_special_tokens=False) for tokenizer, text in zip(tokenizers, rendered)]
+        rows.append({"prompt_id": prompt["prompt_id"], "formatted_equal": rendered[0]==rendered[1],
+                     "token_ids_equal": ids[0]==ids[1], "token_count_0_6b": len(ids[0]), "token_count_1_7b": len(ids[1])})
+    write_json(path, {"model_revisions": [m["model_revision"] for m in manifests],
+                      "prompt_count": len(rows), "formatted_equal_count": sum(r["formatted_equal"] for r in rows),
+                      "token_ids_equal_count": sum(r["token_ids_equal"] for r in rows), "rows": rows})
+
+
 def make_manifest(root, selected, prompts):
     assets = json.loads(ASSETS.read_text())
     manifest = {
@@ -264,6 +349,7 @@ def make_manifest(root, selected, prompts):
         "temperature": TEMPERATURE, "top_p": TOP_P, "thinking_enabled": False,
         "variants": LABELS, "bf16_fp16_gpu_memory_limit_mib": selected["gpu_memory_limit_mib"],
         "quantized_gpu_memory_limit_mib": None,
+        "bf16_fp16_cpu_staging": selected.get("cpu_staging", False),
         "versions": {name: version(name) for name in ("torch", "transformers", "bitsandbytes", "accelerate", "numpy")},
         "max_temporary_reference_bytes": len(prompts)*(1+2*FIXED_MAX_TOKENS)*assets["vocab_size"]*4,
     }
@@ -405,12 +491,18 @@ def collect_variant(root, variant, prompts, manifest):
     print(f"{variant}: loading once for {len(work)} pending prompts", flush=True)
     info_path = directory/"variant.json"
     sessions = json.loads(info_path.read_text()).get("load_sessions", []) if info_path.exists() else []
+    for previous_session in sessions:
+        if previous_session["status"] == "in_progress":
+            previous_session["status"] = "interrupted"
+            previous_session["ram_monitor_finalized"] = False
     reference = None
     configuration, session = None, None
     try:
         with RamMonitor() as ram:
             torch.cuda.reset_peak_memory_stats()
-            reference, seconds = timed(lambda: load_model(variant, manifest["bf16_fp16_gpu_memory_limit_mib"]))
+            reference, seconds = timed(lambda: load_model(
+                variant, manifest["bf16_fp16_gpu_memory_limit_mib"],
+                cpu_staging=manifest.get("bf16_fp16_cpu_staging", False)))
             configuration = describe_reference(reference)
             session = {"loading_seconds": seconds,
                        "load_peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(),
@@ -573,11 +665,40 @@ def compare_model_sizes(report, summary, frame, positions):
     cols = keys+["next_token_kl_nats", "fixed_mean_kl_nats", "fixed_positions", "greedy_text_agreement"]
     joined = old_prompt[cols].merge(frame[cols], on=keys, suffixes=("_0_6b", "_1_7b"), validate="one_to_one")
     joined.to_csv(report/"per_prompt_model_size_comparison.csv", index=False)
+    sensitivity = []
+    for variant, group in joined.groupby("variant", sort=False):
+        sensitivity.append({
+            "variant": variant, "prompt_count": len(group),
+            "prompts_lower_next_kl_1_7b": int((group.next_token_kl_nats_1_7b < group.next_token_kl_nats_0_6b).sum()),
+            "prompts_lower_fixed_kl_1_7b": int((group.fixed_mean_kl_nats_1_7b < group.fixed_mean_kl_nats_0_6b).sum()),
+            "mean_next_kl_difference": (group.next_token_kl_nats_1_7b-group.next_token_kl_nats_0_6b).mean(),
+            "mean_prompt_fixed_kl_difference": (group.fixed_mean_kl_nats_1_7b-group.fixed_mean_kl_nats_0_6b).mean(),
+        })
+    pd.DataFrame(sensitivity).to_csv(report/"prompt_sensitivity_comparison.csv", index=False)
+    old_category = pd.read_csv(old_root/"category_metrics.csv")
+    new_category = pd.read_csv(report/"category_metrics.csv")
+    old_category = old_category.rename(columns={"greedy_text_agreement":"greedy_agreement"})
+    category_columns = ["variant","category","mean_next_kl_nats","mean_fixed_kl_nats","greedy_agreement","prompt_count"]
+    old_category[category_columns].merge(new_category[category_columns], on=["variant","category"],
+        suffixes=("_0_6b","_1_7b"), validate="one_to_one").to_csv(report/"category_model_size_comparison.csv", index=False)
     old_pos = pd.read_csv(old_root/"position_metrics.csv")
-    combined = pd.concat([old_pos.assign(model="0.6B"),positions.assign(model="1.7B")])
+    combined = pd.concat([old_pos.assign(model="0.6B"),positions.assign(model="1.7B")],ignore_index=True)
     pos_summary = combined.groupby(["model","variant","position"]).agg(
         mean_kl_nats=("kl_nats","mean"), prompt_count=("prompt_id","count")).reset_index()
     pos_summary.to_csv(report/"position_model_size_comparison.csv", index=False)
+    concentration = []
+    for (model, variant), group in combined.groupby(["model", "variant"], sort=False):
+        per_prompt = group.groupby("prompt_id").kl_nats
+        maxima = group.loc[per_prompt.idxmax()]
+        total = group.kl_nats.sum()
+        concentration.append({
+            "model": model, "variant": variant, "positions": len(group),
+            "positions_after_six": int(group.position.gt(6).sum()),
+            "prompts_maximum_after_six": int(maxima.position.gt(6).sum()),
+            "fraction_kl_after_six": group.loc[group.position.gt(6),"kl_nats"].sum()/total if total else None,
+            "fraction_kl_from_prompt_maxima": per_prompt.max().sum()/total if total else None,
+        })
+    pd.DataFrame(concentration).to_csv(report/"concentration_comparison.csv", index=False)
 
     old_numerics = pd.read_csv(old_root/"prefix_consistency_summary.csv")
     new_numerics = positions.groupby("variant").within_model_prefix_vs_single_kl_nats.agg(["mean","max"]).reset_index()
@@ -612,9 +733,26 @@ def compare_model_sizes(report, summary, frame, positions):
     figure.savefig(report/"position_model_size_comparison.png",dpi=150)
     plt.close(figure)
 
+    figure,axis=plt.subplots(figsize=(6.5,6.5),layout="constrained")
+    for variant in ("B1","B2","B3"):
+        subset=joined[joined.variant==variant]
+        axis.scatter(subset.next_token_kl_nats_0_6b,subset.next_token_kl_nats_1_7b,
+                     label=variant,alpha=0.65,s=25)
+    maximum=max(joined.next_token_kl_nats_0_6b.max(),joined.next_token_kl_nats_1_7b.max())
+    axis.plot([0,maximum],[0,maximum],"--",color="gray",label="Equal KL")
+    axis.set_xscale("symlog",linthresh=1e-7)
+    axis.set_yscale("symlog",linthresh=1e-7)
+    axis.set_xlabel("0.6B standalone KL (nats)")
+    axis.set_ylabel("1.7B standalone KL (nats)")
+    axis.legend()
+    axis.grid(alpha=0.25)
+    figure.savefig(report/"prompt_sensitivity_comparison.png",dpi=150)
+    plt.close(figure)
+
 
 def experiment(root, selected, prompts, smoke):
     manifest = make_manifest(root, selected, prompts)
+    verify_prompt_alignment(root, prompts)
     subset = smoke_prompts(prompts)
     # Both full and smoke runs share all completed compact observations.
     if not (root/"smoke"/"metadata.json").exists():
@@ -688,8 +826,10 @@ def cpu_probe(root, prompts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feasibility", action="store_true")
+    parser.add_argument("--try-cpu-staging", action="store_true", help="Test tied CPU-staged GPU loading before selecting the pilot placement.")
     parser.add_argument("--cpu-probe", action="store_true", help="Explicit BF16 CPU-only feasibility probe on ten prompts.")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--report-only", action="store_true", help="Regenerate reports from completed compact records without inference.")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_ROOT)
     args = parser.parse_args()
     root = args.output_dir
@@ -702,7 +842,20 @@ def main():
     if args.cpu_probe:
         cpu_probe(root, smoke_prompts(prompts))
         return
+    if args.report_only:
+        manifest=json.loads((root/"run_manifest.json").read_text())
+        selected=smoke_prompts(prompts) if args.smoke else prompts
+        report=root/"smoke" if args.smoke else root
+        already_released = (report/"metadata.json").exists() and json.loads((report/"metadata.json").read_text()).get("reference_cache_released",False)
+        export_report(root, report, selected, manifest)
+        if already_released:
+            metadata=json.loads((report/"metadata.json").read_text())
+            metadata["reference_cache_released"]=True
+            write_json(report/"metadata.json",metadata)
+        return
     result = feasibility(root, smoke_prompts(prompts))
+    if args.try_cpu_staging:
+        result = try_cpu_staging(root, result, smoke_prompts(prompts))
     if not args.feasibility:
         experiment(root, result["selected"], prompts, args.smoke)
 

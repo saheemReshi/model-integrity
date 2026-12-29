@@ -1,0 +1,6 @@
+variant,prompt_count,prompts_lower_next_kl_1_7b,prompts_lower_fixed_kl_1_7b,mean_next_kl_difference,mean_prompt_fixed_kl_difference
+B0,60,0,0,0.0,0.0
+B0_reload,60,0,0,0.0,0.0
+B1,60,40,34,0.00018669367203338628,2.3641977202515883e-05
+B2,60,32,15,0.03411074037334842,0.012126613193147017
+B3,60,42,24,0.07411953711979175,0.06897008452077014

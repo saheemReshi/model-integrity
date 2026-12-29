@@ -25,6 +25,7 @@ class ReferenceModel:
     quantization_config: dict | None = None
     model_id: str | None = None
     gpu_memory_limit_mib: int | None = None
+    cpu_staging: bool = False
 
 
 @dataclass
@@ -72,7 +73,7 @@ def verify_environment(device: str = "cuda", dtype: torch.dtype = torch.bfloat16
 def load_reference(
     device: str = "cuda", dtype: torch.dtype = torch.bfloat16, *,
     variant: str | None = None, asset_manifest: Path | str | None = None,
-    gpu_memory_limit_mib: int | None = None,
+    gpu_memory_limit_mib: int | None = None, cpu_staging: bool = False,
 ) -> ReferenceModel:
     """Load the pinned snapshot; named variants explicitly select their precision."""
     quantization = None
@@ -85,6 +86,8 @@ def load_reference(
     elif variant is not None:
         raise ValueError(f"Unknown variant: {variant}")
 
+    if cpu_staging and (torch.device(device).type != "cuda" or gpu_memory_limit_mib is not None or quantization is not None or variant in ("B2", "B3")):
+        raise ValueError("CPU staging is only available for a fully GPU-resident floating-point model.")
     if gpu_memory_limit_mib is not None:
         if torch.device(device).type != "cuda" or gpu_memory_limit_mib <= 0:
             raise ValueError("A positive GPU memory limit requires a CUDA device.")
@@ -113,7 +116,7 @@ def load_reference(
     )
     target = torch.device(device)
     tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
-    placement = {"": str(target)}
+    placement = {"": "cpu" if cpu_staging else str(target)}
     placement_options = {}
     if gpu_memory_limit_mib is not None:
         placement = "auto"
@@ -124,6 +127,22 @@ def load_reference(
         quantization_config=quantization, **placement_options,
     )
     model.eval()
+    if cpu_staging:
+        # The checkpoint stores input and output embeddings separately, but
+        # from_pretrained has already verified and tied their equal weights.
+        # Transferring both Python aliases can allocate the same huge matrix
+        # twice. Temporarily detach the output alias and restore it unchanged.
+        input_embedding = model.get_input_embeddings()
+        output_embedding = model.get_output_embeddings()
+        tied = output_embedding.weight is input_embedding.weight
+        if tied:
+            output_embedding.weight = None
+        model.to(target)
+        if tied:
+            output_embedding.weight = input_embedding.weight
+            if output_embedding.weight is not input_embedding.weight:
+                raise RuntimeError("Failed to preserve tied embeddings during CPU staging.")
+        model.hf_device_map = {"": str(target)}
     if gpu_memory_limit_mib is None:
         if any(parameter.device.type != target.type for parameter in model.parameters()):
             raise RuntimeError("Unexpected parameter placement in the loaded model.")
@@ -153,7 +172,7 @@ def load_reference(
     return ReferenceModel(
         model, tokenizer, target, dtype, manifest["model_revision"], variant,
         quantization.to_dict() if quantization is not None else None,
-        manifest["model"], gpu_memory_limit_mib,
+        manifest["model"], gpu_memory_limit_mib, cpu_staging,
     )
 
 
@@ -173,6 +192,7 @@ def describe_reference(reference: ReferenceModel) -> dict:
         "parameter_tensor_devices": dict(devices),
         "parameter_bytes_by_current_device": dict(parameter_bytes),
         "gpu_memory_limit_mib": reference.gpu_memory_limit_mib,
+        "cpu_staging": reference.cpu_staging,
         "model_revision": reference.revision,
         "non_quantized_dtype": str(reference.dtype),
         "parameter_tensor_dtypes": dict(counts),

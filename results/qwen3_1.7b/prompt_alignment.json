@@ -1,0 +1,431 @@
+{
+  "model_revisions": [
+    "c1899de289a04d12100db370d81485cdf75e47ca",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  ],
+  "prompt_count": 60,
+  "formatted_equal_count": 60,
+  "token_ids_equal_count": 60,
+  "rows": [
+    {
+      "prompt_id": "mathematics_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "programming_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "factual_knowledge_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "science_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "cooking_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "everyday_questions_01",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "mathematics_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "programming_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "factual_knowledge_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 20,
+      "token_count_1_7b": 20
+    },
+    {
+      "prompt_id": "science_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "cooking_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "everyday_questions_02",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "mathematics_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 30,
+      "token_count_1_7b": 30
+    },
+    {
+      "prompt_id": "programming_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 28,
+      "token_count_1_7b": 28
+    },
+    {
+      "prompt_id": "factual_knowledge_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 21,
+      "token_count_1_7b": 21
+    },
+    {
+      "prompt_id": "science_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "cooking_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "everyday_questions_03",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "mathematics_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 27,
+      "token_count_1_7b": 27
+    },
+    {
+      "prompt_id": "programming_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "factual_knowledge_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "science_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "cooking_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "everyday_questions_04",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "mathematics_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "programming_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 21,
+      "token_count_1_7b": 21
+    },
+    {
+      "prompt_id": "factual_knowledge_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 21,
+      "token_count_1_7b": 21
+    },
+    {
+      "prompt_id": "science_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "cooking_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "everyday_questions_05",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "mathematics_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 34,
+      "token_count_1_7b": 34
+    },
+    {
+      "prompt_id": "programming_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "factual_knowledge_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "science_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "cooking_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "everyday_questions_06",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "mathematics_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 31,
+      "token_count_1_7b": 31
+    },
+    {
+      "prompt_id": "programming_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 28,
+      "token_count_1_7b": 28
+    },
+    {
+      "prompt_id": "factual_knowledge_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "science_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "cooking_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "everyday_questions_07",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "mathematics_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "programming_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "factual_knowledge_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "science_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "cooking_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "everyday_questions_08",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "mathematics_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "programming_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 30,
+      "token_count_1_7b": 30
+    },
+    {
+      "prompt_id": "factual_knowledge_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 24,
+      "token_count_1_7b": 24
+    },
+    {
+      "prompt_id": "science_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "cooking_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 28,
+      "token_count_1_7b": 28
+    },
+    {
+      "prompt_id": "everyday_questions_09",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "mathematics_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 27,
+      "token_count_1_7b": 27
+    },
+    {
+      "prompt_id": "programming_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 22,
+      "token_count_1_7b": 22
+    },
+    {
+      "prompt_id": "factual_knowledge_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 23,
+      "token_count_1_7b": 23
+    },
+    {
+      "prompt_id": "science_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    },
+    {
+      "prompt_id": "cooking_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 25,
+      "token_count_1_7b": 25
+    },
+    {
+      "prompt_id": "everyday_questions_10",
+      "formatted_equal": true,
+      "token_ids_equal": true,
+      "token_count_0_6b": 26,
+      "token_count_1_7b": 26
+    }
+  ]
+}

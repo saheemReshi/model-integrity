@@ -1,0 +1,45 @@
+attempt,prompt_id,prompt,greedy_text,greedy_token_count,greedy_seconds,tokens_per_second,fixed_positions,teacher_seconds,peak_gpu_allocated_mib,peak_gpu_reserved_mib,process_rss_gib,system_used_gib
+7,everyday_questions_02,What is a simple way to organize a busy day? Answer briefly.,"A simple way to organize a busy day is to prioritize tasks, set clear goals, and use a planner or calendar to manage time effectively.",29,5.339690867000172,5.4310260129894266,29,0.19873120999909588,2563.8251953125,3136.0,4.8946075439453125,7.8790283203125
+7,programming_05,What does git status display? Answer briefly.,"`git status` displays the current status of your working directory and uncommitted changes. It shows which files are modified, untracked, or ignored.",31,5.629851084999245,5.5063623410217,31,0.19472438199954922,2566.72314453125,3136.0,4.912281036376953,7.95947265625
+7,programming_06,What does a SQL WHERE clause do? Answer briefly.,The **WHERE** clause in SQL is used to **filter records** based on a **condition**. It specifies which rows meet a particular criteria and are included in the result set.,38,7.084884320000128,5.363531468358444,32,0.20854640600009589,2568.171875,3136.0,4.930400848388672,8.012081146240234
+7,mathematics_01,What is 23 + 47? Answer briefly.,23 + 47 = 70.,12,2.1860249880010088,5.489415750445421,12,0.20703106600194587,2550.36474609375,3134.0,4.930522918701172,8.08660888671875
+7,mathematics_04,What is the area of a circle with radius 3? Answer briefly.,"The area of a circle is given by the formula:
+
+$$
+A = \pi r^2
+$$
+
+For a radius of 3:
+
+$$
+A = \pi \times 3^2 = 9\pi
+$$
+
+**Answer:** $ 9\pi $",60,11.046984271997644,5.43134655781945,32,0.2020465499990678,2568.171875,3140.0,4.903919219970703,8.147171020507812
+7,factual_knowledge_01,What is the capital of Australia? Answer briefly.,The capital of Australia is Canberra.,8,1.4588860549993115,5.4836359375604395,8,0.18841586700000335,2549.59912109375,3132.0,4.919551849365234,8.177734375
+7,factual_knowledge_06,Which country is the Taj Mahal located in? Answer briefly.,The Taj Mahal is located in India.,10,1.8149167410010705,5.509894627168521,10,0.18959976000041934,2550.14599609375,3132.0,4.922046661376953,8.178409576416016
+7,science_01,Which planet is closest to the Sun? Answer briefly.,Mercury.,4,0.8313210209998942,4.811618976251665,4,0.18583087899969541,2549.27099609375,3132.0,4.922077178955078,8.16973876953125
+7,cooking_01,What ingredient makes bread dough rise? Answer briefly.,"The ingredient that makes bread dough rise is **baking powder** or **baking soda**. These are chemical leavening agents that produce carbon dioxide gas when mixed with liquid and heat, causing the dough to rise.",46,8.36977924600069,5.495963351958185,32,0.2031113400007598,2568.171875,3138.0,4.922100067138672,8.314197540283203
+7,everyday_questions_01,Why should you wear a seatbelt in a car? Answer briefly.,You should wear a seatbelt in a car to protect yourself and others in the event of a crash. It reduces the risk of injury or death by keeping you securely in your seat during a collision.,41,7.419710804002534,5.525821839024064,32,0.21058558000004268,2568.171875,3138.0,4.922100067138672,8.27365493774414
+8,everyday_questions_02,What is a simple way to organize a busy day? Answer briefly.,"A simple way to organize a busy day is to prioritize tasks, set clear goals, and use a planner or calendar to manage time effectively.",29,1.2473252329982643,23.2497501315604,29,0.05613381700095488,3332.3994140625,3356.0,1.678436279296875,7.463298797607422
+8,programming_05,What does git status display? Answer briefly.,"`git status` displays the current status of your working directory and uncommitted changes. It shows which files are modified, untracked, or ignored.",31,1.3043497030012077,23.766632467252762,31,0.053424811998411315,3335.36279296875,3356.0,1.6961097717285156,7.5046234130859375
+8,programming_06,What does a SQL WHERE clause do? Answer briefly.,The **WHERE** clause in SQL is used to **filter records** based on a **condition**. It specifies which rows meet a particular criteria and are included in the result set.,38,1.5991293339975527,23.762930985079507,32,0.05624348100172938,3336.74609375,3396.0,1.7142219543457031,7.510616302490234
+8,mathematics_01,What is 23 + 47? Answer briefly.,23 + 47 = 70.,12,0.5075463960019988,23.643158723075125,12,0.048352162000810495,3307.7666015625,3396.0,1.7143478393554688,7.527927398681641
+8,mathematics_04,What is the area of a circle with radius 3? Answer briefly.,"The area of a circle is given by the formula:
+
+$$
+A = \pi r^2
+$$
+
+For a radius of 3:
+
+$$
+A = \pi \times 3^2 = 9\pi
+$$
+
+**Answer:** $ 9\pi $",60,2.5294931050011655,23.72016744436722,32,0.05650135999894701,3336.74609375,3400.0,1.6877479553222656,7.495090484619141
+8,factual_knowledge_01,What is the capital of Australia? Answer briefly.,The capital of Australia is Canberra.,8,0.33992067299914197,23.534902803690887,8,0.0481684270016558,3301.970703125,3400.0,1.7033767700195312,7.516410827636719
+8,factual_knowledge_06,Which country is the Taj Mahal located in? Answer briefly.,The Taj Mahal is located in India.,10,0.4240629900014028,23.58140237601711,10,0.047483575999649474,3305.15185546875,3400.0,1.70587158203125,7.524074554443359
+8,science_01,Which planet is closest to the Sun? Answer briefly.,Mercury.,4,0.1723917609997443,23.202965018762892,4,0.046754497998335864,3296.1748046875,3400.0,1.7058753967285156,7.523918151855469
+8,cooking_01,What ingredient makes bread dough rise? Answer briefly.,"The ingredient that makes bread dough rise is **baking powder** or **baking soda**. These are chemical leavening agents that produce carbon dioxide gas when mixed with liquid and heat, causing the dough to rise.",46,1.9352689020015532,23.76930665936112,32,0.057121941001241794,3336.74609375,3400.0,1.6843681335449219,7.502414703369141
+8,everyday_questions_01,Why should you wear a seatbelt in a car? Answer briefly.,You should wear a seatbelt in a car to protect yourself and others in the event of a crash. It reduces the risk of injury or death by keeping you securely in your seat during a collision.,41,1.7262671550015511,23.75066911353194,32,0.054296571001032135,3336.74609375,3400.0,1.702484130859375,7.574859619140625

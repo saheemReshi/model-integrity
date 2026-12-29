@@ -1,0 +1,275 @@
+{
+  "protocol_version": 1,
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "vocab_size": 151936,
+  "prompt_count": 60,
+  "smoke_prompt_ids": [
+    "everyday_questions_02",
+    "programming_05",
+    "programming_06",
+    "mathematics_01",
+    "mathematics_04",
+    "factual_knowledge_01",
+    "factual_knowledge_06",
+    "science_01",
+    "cooking_01",
+    "everyday_questions_01"
+  ],
+  "prompts_sha256": "ef1b73257e41a5a1630412b5f10a0376ce5fd34d80e87d7c43100304a872a25b",
+  "max_new_tokens": 128,
+  "fixed_max_tokens": 32,
+  "stochastic_samples": {
+    "B0": 10,
+    "B0_reload": 5,
+    "B1": 5,
+    "B2": 5,
+    "B3": 5
+  },
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "thinking_enabled": false,
+  "variants": {
+    "B0": "BF16 reference",
+    "B0_reload": "BF16 reload",
+    "B1": "FP16",
+    "B2": "INT8",
+    "B3": "NF4"
+  },
+  "bf16_fp16_gpu_memory_limit_mib": null,
+  "quantized_gpu_memory_limit_mib": null,
+  "bf16_fp16_cpu_staging": true,
+  "versions": {
+    "torch": "2.11.0+cu126",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  },
+  "max_temporary_reference_bytes": 2370201600,
+  "evaluated_prompt_count": 10,
+  "complete": true,
+  "generation_count": 350,
+  "top20_count": 1160,
+  "prefix_top20_count": 1110,
+  "configurations": {
+    "B0": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 1.1092001290016924,
+          "load_peak_gpu_allocated_bytes": 3441689600,
+          "load_peak_gpu_reserved_bytes": 3451912192,
+          "status": "complete",
+          "ram": {
+            "process_rss_start_bytes": 741740544,
+            "peak_process_rss_bytes": 4510564352,
+            "system_used_start_bytes": 7243628544,
+            "peak_system_used_bytes": 8454864896
+          }
+        },
+        {
+          "loading_seconds": 1.1086348870012444,
+          "load_peak_gpu_allocated_bytes": 3441689600,
+          "load_peak_gpu_reserved_bytes": 3451912192,
+          "status": "in_progress"
+        }
+      ]
+    },
+    "B0_reload": {
+      "variant": "B0",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 1.0558038559975103,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "status": "complete",
+          "ram": {
+            "process_rss_start_bytes": 1839185920,
+            "peak_process_rss_bytes": 5322362880,
+            "system_used_start_bytes": 8008495104,
+            "peak_system_used_bytes": 8322125824
+          }
+        }
+      ]
+    },
+    "B1": {
+      "variant": "B1",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {
+        "": "cuda"
+      },
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 3441149952
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 310
+      },
+      "quantization_config": null,
+      "quantized_linear_layers": 0,
+      "compute_dtype": "torch.float16",
+      "load_sessions": [
+        {
+          "loading_seconds": 1.7787458810016687,
+          "load_peak_gpu_allocated_bytes": 3450209280,
+          "load_peak_gpu_reserved_bytes": 3472883712,
+          "status": "complete",
+          "ram": {
+            "process_rss_start_bytes": 1870622720,
+            "peak_process_rss_bytes": 9918173184,
+            "system_used_start_bytes": 8032481280,
+            "peak_system_used_bytes": 11540430848
+          }
+        }
+      ]
+    },
+    "B2": {
+      "variant": "B2",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {},
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 2031863808
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": false,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.float16",
+      "parameter_tensor_dtypes": {
+        "torch.float16": 114,
+        "torch.int8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": true,
+        "_load_in_4bit": false,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "fp4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "float32",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": false,
+        "load_in_8bit": true
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "INT8 matmul with FP16 activation quantization and outlier path",
+      "load_sessions": [
+        {
+          "loading_seconds": 3.1739109740010463,
+          "load_peak_gpu_allocated_bytes": 2976190976,
+          "load_peak_gpu_reserved_bytes": 3049259008,
+          "status": "complete",
+          "ram": {
+            "process_rss_start_bytes": 2264834048,
+            "peak_process_rss_bytes": 6325538816,
+            "system_used_start_bytes": 8290275328,
+            "peak_system_used_bytes": 8941826048
+          }
+        }
+      ]
+    },
+    "B3": {
+      "variant": "B3",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "device_map": {},
+      "parameter_tensor_devices": {
+        "cuda:0": 310
+      },
+      "parameter_bytes_by_current_device": {
+        "cuda:0": 1327220736
+      },
+      "gpu_memory_limit_mib": null,
+      "cpu_staging": false,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "non_quantized_dtype": "torch.bfloat16",
+      "parameter_tensor_dtypes": {
+        "torch.bfloat16": 114,
+        "torch.uint8": 196
+      },
+      "quantization_config": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": false,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "quantized_linear_layers": 196,
+      "compute_dtype": "torch.bfloat16",
+      "load_sessions": [
+        {
+          "loading_seconds": 1.2249541509991104,
+          "load_peak_gpu_allocated_bytes": 2359532032,
+          "load_peak_gpu_reserved_bytes": 2397044736,
+          "status": "complete",
+          "ram": {
+            "process_rss_start_bytes": 2353418240,
+            "peak_process_rss_bytes": 6461890560,
+            "system_used_start_bytes": 8407601152,
+            "peak_system_used_bytes": 8547434496
+          }
+        }
+      ]
+    }
+  },
+  "reference_cache_released": false
+}

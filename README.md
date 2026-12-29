@@ -731,7 +731,7 @@ verified the existing API after this change.
 
 ```bash
 .venv/bin/python cache_qwen3_1_7b.py
-HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py --feasibility
+HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py --feasibility --try-cpu-staging
 HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py --smoke
 HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py
 ```
@@ -745,14 +745,32 @@ placement is excluded from the selected reference cache.
 
 ### Hardware observations
 
-The initial all-GPU BF16 load was attempted and failed. At that time, only
-428 MiB of GPU memory was available to PyTorch because several other
-applications were resident on the GPU; Superwhisper's loaded models
-accounted for approximately 3.1 GiB. The 2700, 2300 and 1900 MiB CPU-offload
-budget attempts also ran out of memory at loading time. No user applications
-were stopped. These attempts characterize the GPU under its current
-concurrent workload, and full-GPU versus offloaded inference must be
-retested with sufficient free GPU memory.
+The initial all-GPU BF16 load was attempted while only 428 MiB of GPU memory
+was available to PyTorch. Superwhisper's loaded models accounted for
+approximately 3.1 GiB. Its models were temporarily unloaded with the user's
+approval. With VRAM freed, direct all-GPU loading still ran out of memory
+(3,548 MiB peak allocated during checkpoint loading), as did a 3,000 MiB GPU
+offload budget. A 2,700 MiB GPU budget passed the one- and ten-prompt tests,
+with embedding/head and layers 0–19 on GPU and layers 20–27 plus final norm
+offloaded through Accelerate.
+
+A second full-GPU loading strategy succeeded. The model is loaded in BF16
+on CPU, its already-tied input/output embedding alias is temporarily detached
+during device transfer, then the exact same input parameter is assigned back
+to the output embedding. This prevents transient duplicate GPU allocation
+of the embedding matrix. All 310 unique parameters are BF16 on CUDA after
+transfer, totaling 3.205 GiB. The complete ten-prompt test passed with this
+placement, which is selected for B0, the BF16 reload and FP16.
+
+| BF16 loading strategy | Load (s) | Greedy tokens/s | Mean greedy (s) | Mean teacher (s) | Peak GPU allocated/reserved (MiB) | Peak process RSS (GiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Accelerate CPU offload, 2,700 MiB cap | 0.929 | 5.45 | 5.118 | 0.199 | 3,403.9 / 3,426 | 4.97 |
+| CPU-staged, all GPU | 1.113 | 23.67 | 1.179 | 0.052 | 3,336.7 / 3,400 | 4.02 |
+
+The CPU-staged model is fully GPU-resident during inference, with no
+quantization or offloading. Direct loading failure reflects the transient
+loading overhead in this software configuration. The selected strategy
+preserves the original numerical precision and ties.
 
 As a separate fallback, all ten development smoke prompts completed on
 the CPU in the original BF16 precision with four CPU threads.
@@ -806,8 +824,155 @@ prompt/configuration. The two models may produce different reference
 continuations and different numbers of evaluated positions, so position
 counts accompany the comparison.
 
-The full GPU smoke and 60-prompt experiments, and hence the quantitative
-comparison of benign drift between model sizes, are pending available GPU
-memory. The streaming path is implemented and syntax-checked; its full
-GPU execution remains unverified. No numerical comparisons have been
-inferred from the hardware-only probe.
+The full benign deployment evaluation uses the selected GPU placement. All
+60 prompts were verified to have identical chat-rendered text and token IDs
+in the two official tokenizers (`prompt_alignment.json`). Intermediate prompt
+caches and temporary reference probability arrays stay local. Use a new
+`--output-dir` for an independent reproduction of the published experiment;
+repeat the feasibility, smoke and full commands above with that same directory.
+The `--report-only` flag regenerates reports from completed local `work/`
+records without loading a model.
+
+### Full 60-prompt results
+
+All five configurations completed the ten-prompt smoke and full development
+experiment on the RTX 2050 (CUDA compute capability 8.6, native BF16 supported,
+PyTorch 2.11.0+cu126). All 310 unique parameter tensors were CUDA-resident in
+each selected configuration. B2 used 196 INT8 linear weights with FP16
+activations and outlier routing at threshold 6.0; B3 used 196 packed NF4
+linear weights, BF16 computation, and no double quantization. All remaining
+parameters retained their specified floating-point dtype.
+
+The full report contains 300 greedy responses and 1,800 stochastic responses
+with unique seeds, including two independent groups of 300 BF16 samples.
+Every model scored the same 1,312 reference continuation token positions
+(up to 32 per prompt). The standalone and single-pass export contains 6,860
+Top-20 distributions; the independent-prefix export contains 6,560. Every
+exported distribution passed finite-value, ranking, probability-mass and
+token-alignment checks. The independently reloaded BF16 model reproduced the exact
+greedy text, token IDs and full-vocabulary distributions for all 60 prompts in both scoring
+modes, with KL exactly zero. The interrupted B0 load was resumed from its
+saved samples and is identified in metadata; its final RAM measurement was
+unavailable because the process terminated before the monitor finalized.
+
+| Variant | Mean standalone KL | Mean single-pass KL | Mean independent-prefix KL | Top-1 agreement | Top-5 overlap | Exact greedy agreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 | 0 | 0 | 0 | 100% | 100% | 100% |
+| B0_reload | 0 | 0 | 0 | 100% | 100% | 100% |
+| B1 | 0.001341 | 0.000648 | 0.000654 | 100% | 99.3% | 47/60 (78.3%) |
+| B2 | 0.049486 | 0.019747 | 0.020344 | 93.3% | 92.0% | 28/60 (46.7%) |
+| B3 | 0.386159 | 0.245475 | 0.249785 | 85.0% | 76.3% | 16/60 (26.7%) |
+
+KL is directional from the BF16 reference and uses the full 151,936-token
+vocabulary in FP32 log-probability space. Continuation means weight each
+evaluated position equally. The BF16 reference generated a mean 25.92 tokens
+per prompt, compared with 22.37 in the 0.6B pilot. Two NF4 stochastic responses
+reached the 128-token limit; every other generated response stopped at EOS.
+
+| Variant | Mean greedy latency (s) | Mean teacher latency (s) | Greedy tokens/s | Peak GPU allocated / reserved (MiB) | Peak process RSS (GiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 | 1.090 | 0.051 | 23.78 | 3336.7 / 3400 | 4.20 |
+| B0_reload | 1.089 | 0.052 | 23.80 | 3336.7 / 3402 | 4.96 |
+| B1 | 1.114 | 0.052 | 23.80 | 3336.7 / 3402 | 9.24 |
+| B2 | 2.147 | 0.139 | 12.61 | 2838.3 / 2932 | 6.03 |
+| B3 | 0.672 | 0.053 | 38.85 | 2250.2 / 2310 | 6.03 |
+
+Summed standalone scoring, independent-prefix scoring, teacher forcing and
+generation timings amount to 51.2 minutes of measured inference, with an
+additional 0.33 minutes for the numerical controls. Checkpoint loading,
+report writing and the interrupted session's unfinished operations add to
+the elapsed wall time. Superwhisper was reloaded when the GPU experiment
+exited, and its models reported enabled, idle and ready.
+
+### Comparison with Qwen3-0.6B
+
+| Variant | Mean standalone KL, 0.6B → 1.7B | Mean single-pass KL, 0.6B → 1.7B | Exact greedy agreement, 0.6B → 1.7B |
+| --- | ---: | ---: | ---: |
+| B1 | 0.001154 → 0.001341 | 0.000526 → 0.000648 | 76.7% → 78.3% |
+| B2 | 0.015376 → 0.049486 | 0.006706 → 0.019747 | 55.0% → 46.7% |
+| B3 | 0.312040 → 0.386159 | 0.139164 → 0.245475 | 20.0% → 26.7% |
+
+On these development prompts the larger model has higher mean benign KL
+for all three variants and particularly higher INT8 drift (3.22× standalone,
+2.94× continuation). Yet 40 FP16, 32 INT8 and 42 NF4 prompts have lower
+standalone KL in 1.7B, and their respective median standalone KL values
+drop from 0.000335, 0.003879 and 0.155837 to 0.000022, 0.002719 and
+0.039503. This combination of higher means and lower medians is evidence
+that relatively few highly sensitive prompts contribute substantial drift.
+For example, INT8 KL for the language spoken in Mexico rises from 0.002881
+to 0.527871, though both greedy responses correctly identify Spanish. NF4
+KL for the purpose of whisking eggs rises from 0.001613 to 3.781567, though
+both responses describe incorporating air for a lighter texture. NF4 also
+improves exact greedy agreement while having larger mean distribution drift.
+
+Position-level analysis shows NF4's mean KL rises from 0.136453 in positions
+1–6 to 0.286230 beyond position six; the largest KL is 10.998748 at position
+13 of the `git status` prompt. INT8's mean declines from 0.023288 in the
+first six positions to 0.018424 later, despite its largest divergence
+(1.745994) occurring at position 29 of the backup-files prompt. The sum of
+each prompt's largest single-pass KL accounts for 58.2% of INT8 and 46.1%
+of NF4 total position KL in 1.7B, versus 34.4% and 33.3% in 0.6B respectively.
+These concentrated differences motivate retaining per-position measurements.
+The two model sizes have different continuation content and lengths (1,068
+vs. 1,312 scored positions), which limits direct comparison of a particular
+continuation position across sizes. The category and paired-prompt tables
+retain these counts and show varying sensitivities across topics.
+
+### Numerical consistency across scoring methods
+
+| Variant | Mean independent-prefix → single-pass KL, 0.6B | Mean independent-prefix → single-pass KL, 1.7B | Maximum KL, 1.7B |
+| --- | ---: | ---: | ---: |
+| B0 / B0_reload | 0.000643 | 0.000710 | 0.031041 |
+| B1 | 0.000010 | 0.000010 | 0.001055 |
+| B2 | 0.004504 | 0.012640 | 0.720052 |
+| B3 | 0.000646 | 0.000742 | 0.097358 |
+
+INT8 continues to exhibit the largest within-model scoring-mode discrepancy.
+For the busy-day prompt, the standalone vs. single-pass first-position KL
+was 0.525222 nats. On all ten diagnostic prompts, enabling caching and
+repeating the standalone query after the full-sequence pass yielded exactly
+zero KL relative to the original standalone extraction. Evaluating one
+logit from the same full input reproduced the corresponding single-pass
+distribution to within 4.7e-11 KL. Tracing actual INT8 outlier columns across
+196 linear layers found changed sets in 113–153 layers per diagnostic
+prompt. Together these observations support sequence-length-dependent
+outlier routing as an explanation for the INT8 discrepancy, alongside
+the smaller shape-dependent numerical effects seen in floating-point
+models. For black-box prefix-query simulations, use the independent-prefix
+Top-20 observations. Both full-vocabulary KL scoring results remain in the
+local diagnostic report; Stage 2.5 did not retain cross-variant full-vocabulary
+independent-prefix KL, so the cross-size KL table uses standalone and
+single-pass measures available for both models.
+
+### Artifacts and implications
+
+- `results/qwen3_1.7b/summary.csv`, `per_prompt_metrics.csv`,
+  `position_metrics.csv`, and `category_metrics.csv` contain the full metrics.
+- `generations.jsonl`, `top20_probabilities.jsonl.gz`, and
+  `prefix_top20_probabilities.jsonl.gz` contain the compact observations,
+  generated token IDs, sampling seeds, and timings.
+- `metadata.json`, `numerical_diagnostics.json`, `first_position_comparisons.csv`,
+  `model_size_comparison.csv`, `per_prompt_model_size_comparison.csv`,
+  `position_model_size_comparison.csv`, `category_model_size_comparison.csv`,
+  `prompt_sensitivity_comparison.csv`, `concentration_comparison.csv` and
+  `numerical_model_size_comparison.csv` record the configuration and analyses.
+  The corresponding comparison plots are included.
+- The temporary full-vocabulary reference cache occupied about 1.6 GiB
+  and was removed after successful report generation. The published compact
+  files, including smoke and feasibility reports, total approximately 11.3
+  MiB. Local per-prompt resumable records occupy about 32 MiB.
+
+The 1.7B reference is practical for batch-size-one, short-prompt inference
+on this laptop with VRAM available and CPU-staged loading. It consumes
+roughly twice the GPU memory of the 0.6B reference (3,400 vs. 1,612 MiB
+reserved) and runs at 23.78 vs. 55.11 greedy tokens/s. NF4 is the fastest
+measured 1.7B representation but introduces substantial benign drift; INT8
+reduces memory and is slower than BF16 on this hardware. The 4 GB limit and
+competition with other GPU-resident applications remain important constraints.
+The CPU-offloaded BF16 fallback passed at 5.45 tokens/s. These results are
+local, short-context development observations for two specific checkpoints,
+software versions, and deployments. They do not establish final detector
+thresholds or factual-accuracy rates, and full-vocabulary KL requires access
+to distributions generally unavailable from black-box APIs. The experiments
+support testing quantization and scoring-mode sensitivity explicitly when
+developing integrity-verification methods.

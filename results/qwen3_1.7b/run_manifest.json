@@ -1,0 +1,50 @@
+{
+  "protocol_version": 1,
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "vocab_size": 151936,
+  "prompt_count": 60,
+  "smoke_prompt_ids": [
+    "everyday_questions_02",
+    "programming_05",
+    "programming_06",
+    "mathematics_01",
+    "mathematics_04",
+    "factual_knowledge_01",
+    "factual_knowledge_06",
+    "science_01",
+    "cooking_01",
+    "everyday_questions_01"
+  ],
+  "prompts_sha256": "ef1b73257e41a5a1630412b5f10a0376ce5fd34d80e87d7c43100304a872a25b",
+  "max_new_tokens": 128,
+  "fixed_max_tokens": 32,
+  "stochastic_samples": {
+    "B0": 10,
+    "B0_reload": 5,
+    "B1": 5,
+    "B2": 5,
+    "B3": 5
+  },
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "thinking_enabled": false,
+  "variants": {
+    "B0": "BF16 reference",
+    "B0_reload": "BF16 reload",
+    "B1": "FP16",
+    "B2": "INT8",
+    "B3": "NF4"
+  },
+  "bf16_fp16_gpu_memory_limit_mib": null,
+  "quantized_gpu_memory_limit_mib": null,
+  "bf16_fp16_cpu_staging": true,
+  "versions": {
+    "torch": "2.11.0+cu126",
+    "transformers": "5.27.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  },
+  "max_temporary_reference_bytes": 2370201600
+}
