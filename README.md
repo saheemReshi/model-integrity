@@ -709,3 +709,105 @@ The raw NPZ cache occupies approximately 3.2 GiB on disk. Compact CSV,
 JSON, JSONL, compressed Top-20 and PNG artifacts are version-controlled;
 the raw probability arrays and intermediate per-prompt caches remain local.
 All Stage 1 and Stage 2 files are intact.
+
+## Qwen3-1.7B — larger pilot and hardware feasibility
+
+The official post-trained Qwen/Qwen3-1.7B snapshot was downloaded and
+verified from the Qwen Hugging Face repository. The original 0.6B asset
+manifest and all Stage 1–2.5 results are unchanged.
+
+- Model card: [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B)
+- Revision: `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`
+- Asset manifest: `assets_1.7b.json` (12 files, per-file SHA-256, 311 weight tensors)
+- Weight shards on disk: 3.784 GiB; the loaded BF16 parameters occupy 3.205 GiB after weight tying.
+- Model files reside in the standard Hugging Face cache.
+
+The reference loader accepts an alternative asset manifest and an optional
+explicit GPU memory budget for Accelerate CPU offloading. Existing calls
+retain the original 0.6B loader, device and dtype. A CPU FP32 sanity check
+verified the existing API after this change.
+
+### Reproduce
+
+```bash
+.venv/bin/python cache_qwen3_1_7b.py
+HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py --feasibility
+HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py --smoke
+HF_HUB_OFFLINE=1 .venv/bin/python qwen3_1_7b.py
+```
+
+The software first attempts all-GPU BF16, checks one prompt before the
+ten-prompt subset, and retries explicit CPU offload budgets if CUDA runs
+out of memory. Parameter tensor dtypes and device maps are recorded. The
+BF16 reload and FP16 model use the selected reference placement policy.
+INT8 and NF4 use the existing CUDA quantization configurations. A failed
+placement is excluded from the selected reference cache.
+
+### Hardware observations
+
+The initial all-GPU BF16 load was attempted and failed. At that time, only
+428 MiB of GPU memory was available to PyTorch because several other
+applications were resident on the GPU; Superwhisper's loaded models
+accounted for approximately 3.1 GiB. The 2700, 2300 and 1900 MiB CPU-offload
+budget attempts also ran out of memory at loading time. No user applications
+were stopped. These attempts characterize the GPU under its current
+concurrent workload, and full-GPU versus offloaded inference must be
+retested with sufficient free GPU memory.
+
+As a separate fallback, all ten development smoke prompts completed on
+the CPU in the original BF16 precision with four CPU threads.
+
+| CPU BF16 measurement | Result |
+| --- | ---: |
+| Model loading | 0.694 s, 0.633 s (two local-cache loads) |
+| Greedy responses completed | 10/10 |
+| Generated tokens (including EOS) | 282 |
+| Greedy throughput (pooled) | 5.12 tokens/s |
+| Mean greedy latency | 5.506 s |
+| Mean standalone next-token latency | 1.292 s |
+| Mean teacher-forcing latency | 2.741 s |
+| Peak process RSS | 4.12 GiB |
+| Peak system used RAM (all processes) | 7.86 GiB |
+
+Reproduce the explicit CPU-only probe with:
+
+```bash
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python qwen3_1_7b.py --cpu-probe
+```
+
+Initial measured results are in `results/qwen3_1.7b/feasibility.json`,
+`feasibility_attempts.csv`, `cpu_feasibility.json`, and
+`cpu_feasibility_prompts.csv`. The CPU probe preserves BF16 and reports
+actual responses; it is separate from the GPU benign deployment evaluation.
+
+### Streaming benign experiment implementation
+
+The entry point reuses the 60 Stage 2.5 development prompts, ten numerical
+diagnostic prompts, 128-token greedy and stochastic length limit, 32-token
+reference continuation, temperature 0.7, top-p 1.0 and the same deterministic
+seed/group allocation. It runs a ten-prompt smoke configuration before the
+full experiment and reuses complete prompt and sample records when resumed.
+
+Only B0 standalone, single-pass and independent-prefix probability arrays
+are temporarily retained across configurations. The worst-case temporary
+reference cache is approximately 2.21 GiB. Each variant's current prompt
+arrays are used in memory to calculate directional full-vocabulary KL,
+Top-1/5 agreement, selected-token log probabilities and the compact Top-20
+exports. The variant arrays are discarded after their metrics are saved.
+The B0 arrays are removed only after the complete 60-prompt report has
+been written successfully. One model is loaded at a time; completed
+variants are skipped on resume. Every sample list is updated atomically.
+
+The reports preserve both single-pass and independent-prefix cross-model
+KL and Top-20 observations, plus within-model prefix consistency checks
+and the quantized outlier traces on the ten-prompt subset. Model-size
+comparison CSVs and plots join the Stage 2.5 0.6B compact results by
+prompt/configuration. The two models may produce different reference
+continuations and different numbers of evaluated positions, so position
+counts accompany the comparison.
+
+The full GPU smoke and 60-prompt experiments, and hence the quantitative
+comparison of benign drift between model sizes, are pending available GPU
+memory. The streaming path is implemented and syntax-checked; its full
+GPU execution remains unverified. No numerical comparisons have been
+inferred from the hardware-only probe.

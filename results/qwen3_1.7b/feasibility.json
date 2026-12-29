@@ -1,0 +1,162 @@
+{
+  "model": {
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "model_type": "qwen3",
+    "vocab_size": 151936,
+    "num_hidden_layers": 28,
+    "weight_tensor_count": 311,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1570,
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      {
+        "path": "README.md",
+        "bytes": 13963,
+        "sha256": "257e52c419dac2258852643f18af6c974f21f8c6c1b6f371b6cca6201cf29091"
+      },
+      {
+        "path": "config.json",
+        "bytes": 726,
+        "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 239,
+        "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+      },
+      {
+        "path": "merges.txt",
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "bytes": 3441185608,
+        "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "bytes": 622329984,
+        "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "bytes": 25605,
+        "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      {
+        "path": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ]
+  },
+  "environment": {
+    "device": "cuda",
+    "requested_precision": "torch.bfloat16",
+    "torch_version": "2.11.0+cu126",
+    "cuda_build": "12.6",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "gpu_free_bytes": 448921600,
+    "gpu_total_bytes": 3976790016,
+    "native_bf16_supported": true
+  },
+  "attempts": [
+    {
+      "gpu_memory_limit_mib": null,
+      "status": "oom",
+      "prompts": [],
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 2.50 GiB. GPU 0 has a total capacity of 3.70 GiB of which 428.12 MiB is free. Process 3171 has 348.84 MiB memory in use. Process 3240 has 131.22 MiB memory in use. Process 3835 has 1.13 GiB memory in use. Process 3834 has 1.59 GiB memory in use. Including non-PyTorch memory, this process has 70.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "elapsed_seconds": 0.47017279699866776,
+      "final_gpu_allocated_bytes": 0,
+      "final_gpu_reserved_bytes": 0,
+      "peak_gpu_allocated_bytes": 0,
+      "peak_gpu_reserved_bytes": 0,
+      "ram": {
+        "process_rss_start_bytes": 954347520,
+        "peak_process_rss_bytes": 1080176640,
+        "system_used_start_bytes": 9229975552,
+        "peak_system_used_bytes": 9354072064
+      }
+    },
+    {
+      "gpu_memory_limit_mib": 2700,
+      "status": "oom",
+      "prompts": [],
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 2.46 GiB. GPU 0 has a total capacity of 3.70 GiB of which 428.12 MiB is free. Process 3171 has 348.84 MiB memory in use. Process 3240 has 131.22 MiB memory in use. Process 3835 has 1.13 GiB memory in use. Process 3834 has 1.59 GiB memory in use. Including non-PyTorch memory, this process has 70.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "elapsed_seconds": 0.3574364269989019,
+      "final_gpu_allocated_bytes": 0,
+      "final_gpu_reserved_bytes": 0,
+      "peak_gpu_allocated_bytes": 0,
+      "peak_gpu_reserved_bytes": 0,
+      "ram": {
+        "process_rss_start_bytes": 1048879104,
+        "peak_process_rss_bytes": 1086226432,
+        "system_used_start_bytes": 9354072064,
+        "peak_system_used_bytes": 9411895296
+      }
+    },
+    {
+      "gpu_memory_limit_mib": 2300,
+      "status": "oom",
+      "prompts": [],
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 2.08 GiB. GPU 0 has a total capacity of 3.70 GiB of which 428.12 MiB is free. Process 3171 has 348.84 MiB memory in use. Process 3240 has 131.22 MiB memory in use. Process 3835 has 1.13 GiB memory in use. Process 3834 has 1.59 GiB memory in use. Including non-PyTorch memory, this process has 70.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "elapsed_seconds": 0.35601131200019154,
+      "final_gpu_allocated_bytes": 0,
+      "final_gpu_reserved_bytes": 0,
+      "peak_gpu_allocated_bytes": 0,
+      "peak_gpu_reserved_bytes": 0,
+      "ram": {
+        "process_rss_start_bytes": 1054388224,
+        "peak_process_rss_bytes": 1090433024,
+        "system_used_start_bytes": 9409204224,
+        "peak_system_used_bytes": 9441542144
+      }
+    },
+    {
+      "gpu_memory_limit_mib": 1900,
+      "status": "oom",
+      "prompts": [],
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 3.70 GiB of which 428.12 MiB is free. Process 3171 has 348.84 MiB memory in use. Process 3240 has 131.22 MiB memory in use. Process 3835 has 1.13 GiB memory in use. Process 3834 has 1.59 GiB memory in use. Including non-PyTorch memory, this process has 70.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "elapsed_seconds": 0.3593506930010335,
+      "final_gpu_allocated_bytes": 0,
+      "final_gpu_reserved_bytes": 0,
+      "peak_gpu_allocated_bytes": 0,
+      "peak_gpu_reserved_bytes": 0,
+      "ram": {
+        "process_rss_start_bytes": 1058598912,
+        "peak_process_rss_bytes": 1092943872,
+        "system_used_start_bytes": 9440079872,
+        "peak_system_used_bytes": 9440337920
+      }
+    }
+  ],
+  "selected": null
+}

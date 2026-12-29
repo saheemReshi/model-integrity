@@ -1,0 +1,23 @@
+prompt_id,category,prompt,index,greedy_token_count,fixed_positions,next_seconds,greedy_seconds,teacher_seconds,tokens_per_second,greedy_text,finish_reason
+everyday_questions_02,everyday questions,What is a simple way to organize a busy day? Answer briefly.,11,30,30,1.3548048509983346,5.772439896998549,3.258773489000305,5.197109114223757,"A simple way to organize a busy day is to plan ahead, prioritize tasks, and use a to-do list or calendar to stay on track.",eos
+programming_05,programming,What does git status display? Answer briefly.,25,31,31,1.2469417810025334,5.6050566759986395,2.9427191369977663,5.5307201678699895,"`git status` displays the current status of your working directory and uncommitted changes. It shows which files are modified, untracked, or ignored.",eos
+programming_06,programming,What does a SQL WHERE clause do? Answer briefly.,31,38,32,1.1395352670006105,6.866292601000168,3.2989199540024856,5.534282065763522,The **WHERE** clause in SQL is used to **filter records** based on a **condition**. It specifies which rows meet a particular criteria and are included in the result set.,eos
+mathematics_01,mathematics,What is 23 + 47? Answer briefly.,0,12,12,1.4551468960016791,3.18683327799954,2.0522666280012345,3.7654935019169624,23 + 47 = 70.,eos
+mathematics_04,mathematics,What is the area of a circle with radius 3? Answer briefly.,18,60,32,1.456330684999557,10.951229854003032,3.6964358699988225,5.4788366968727304,"The area of a circle is given by the formula:
+
+$$
+A = \pi r^2
+$$
+
+For a radius of 3:
+
+$$
+A = \pi \times 3^2 = 9\pi
+$$
+
+**Answer:** $ 9\pi $",eos
+factual_knowledge_01,factual knowledge,What is the capital of Australia? Answer briefly.,2,8,8,1.141411528999015,2.2192223489983007,1.5801617780016386,3.604866363936445,The capital of Australia is Canberra.,eos
+factual_knowledge_06,factual knowledge,Which country is the Taj Mahal located in? Answer briefly.,32,10,10,1.2976347280018672,2.8371800579989213,2.0225724279989663,3.5246264937633374,The Taj Mahal is located in India.,eos
+science_01,science,Which planet is closest to the Sun? Answer briefly.,3,4,4,1.2187665660021594,1.737186128000758,1.384040497996466,2.3025742236402746,Mercury.,eos
+cooking_01,cooking,What ingredient makes bread dough rise? Answer briefly.,4,48,32,1.1840742179992958,8.256237990000955,3.391539356998692,5.813785898387657,"The ingredient that makes bread dough rise is **baking powder** or **baking soda**. These are chemical leavening agents that produce carbon dioxide gas when mixed with liquid and heat, causing the dough to expand and rise.",eos
+everyday_questions_01,everyday questions,Why should you wear a seatbelt in a car? Answer briefly.,5,41,32,1.421133154999552,7.629087372002687,3.7817039380024653,5.374168363893993,You should wear a seatbelt in a car to protect yourself and others in the event of a crash. It reduces the risk of injury or death by keeping you securely in your seat during a collision.,eos

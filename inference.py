@@ -1,4 +1,4 @@
-"""Local, revision-pinned reference inference for Qwen3-0.6B."""
+"""Local, revision-pinned reference inference for Qwen3 checkpoints."""
 
 import json
 from collections import Counter
@@ -23,6 +23,8 @@ class ReferenceModel:
     revision: str
     variant: str | None = None
     quantization_config: dict | None = None
+    model_id: str | None = None
+    gpu_memory_limit_mib: int | None = None
 
 
 @dataclass
@@ -68,7 +70,9 @@ def verify_environment(device: str = "cuda", dtype: torch.dtype = torch.bfloat16
 
 
 def load_reference(
-    device: str = "cuda", dtype: torch.dtype = torch.bfloat16, *, variant: str | None = None
+    device: str = "cuda", dtype: torch.dtype = torch.bfloat16, *,
+    variant: str | None = None, asset_manifest: Path | str | None = None,
+    gpu_memory_limit_mib: int | None = None,
 ) -> ReferenceModel:
     """Load the pinned snapshot; named variants explicitly select their precision."""
     quantization = None
@@ -81,6 +85,11 @@ def load_reference(
     elif variant is not None:
         raise ValueError(f"Unknown variant: {variant}")
 
+    if gpu_memory_limit_mib is not None:
+        if torch.device(device).type != "cuda" or gpu_memory_limit_mib <= 0:
+            raise ValueError("A positive GPU memory limit requires a CUDA device.")
+        if variant in ("B2", "B3"):
+            raise ValueError("Quantized CPU offloading requires a separate explicitly defined configuration.")
     if variant in ("B2", "B3") and torch.device(device).type != "cuda":
         raise ValueError("Stage 2 bitsandbytes variants require CUDA.")
     if variant == "B2":
@@ -97,20 +106,35 @@ def load_reference(
         )
 
     verify_environment(device, dtype)
-    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
+    manifest_path = Path(asset_manifest) if asset_manifest is not None else Path(__file__).with_name("assets.json")
+    manifest = json.loads(manifest_path.read_text())
     snapshot = snapshot_download(
         manifest["model"], revision=manifest["model_revision"], local_files_only=True
     )
     target = torch.device(device)
     tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    placement = {"": str(target)}
+    placement_options = {}
+    if gpu_memory_limit_mib is not None:
+        placement = "auto"
+        placement_options = {"max_memory": {target.index or 0: f"{gpu_memory_limit_mib}MiB", "cpu": "16GiB"}}
     model = AutoModelForCausalLM.from_pretrained(
-        snapshot, dtype=dtype, device_map={"": str(target)},
+        snapshot, dtype=dtype, device_map=placement,
         local_files_only=True, attn_implementation="sdpa", use_kernels=False,
-        quantization_config=quantization,
+        quantization_config=quantization, **placement_options,
     )
     model.eval()
-    if any(parameter.device.type != target.type for parameter in model.parameters()):
-        raise RuntimeError("Unexpected parameter placement in the loaded model.")
+    if gpu_memory_limit_mib is None:
+        if any(parameter.device.type != target.type for parameter in model.parameters()):
+            raise RuntimeError("Unexpected parameter placement in the loaded model.")
+    else:
+        device_map = model.hf_device_map
+        if any(str(value) == "disk" for value in device_map.values()):
+            raise RuntimeError("Unexpected disk offloading; only CPU offloading is permitted.")
+        if not any(str(value).startswith("cuda") or isinstance(value, int) for value in device_map.values()):
+            raise RuntimeError("The requested heterogeneous placement did not use the GPU.")
+        if any(parameter.device.type not in ("cuda", "cpu", "meta") for parameter in model.parameters()):
+            raise RuntimeError("Unexpected offloaded parameter placement.")
     actual_dtypes = {parameter.dtype for parameter in model.parameters()}
     if quantization is None:
         if actual_dtypes != {dtype}:
@@ -129,16 +153,26 @@ def load_reference(
     return ReferenceModel(
         model, tokenizer, target, dtype, manifest["model_revision"], variant,
         quantization.to_dict() if quantization is not None else None,
+        manifest["model"], gpu_memory_limit_mib,
     )
 
 
 def describe_reference(reference: ReferenceModel) -> dict:
     """Record actual loaded parameter types and quantized computation settings."""
     counts = Counter()
+    devices = Counter()
+    parameter_bytes = Counter()
     for parameter in reference.model.parameters():
         counts[str(parameter.dtype)] += 1
+        devices[str(parameter.device)] += 1
+        parameter_bytes[str(parameter.device)] += parameter.numel() * parameter.element_size()
     info = {
         "variant": reference.variant,
+        "model_id": reference.model_id,
+        "device_map": getattr(reference.model, "hf_device_map", {}),
+        "parameter_tensor_devices": dict(devices),
+        "parameter_bytes_by_current_device": dict(parameter_bytes),
+        "gpu_memory_limit_mib": reference.gpu_memory_limit_mib,
         "model_revision": reference.revision,
         "non_quantized_dtype": str(reference.dtype),
         "parameter_tensor_dtypes": dict(counts),

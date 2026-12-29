@@ -101,21 +101,29 @@ def trace_int8_outliers(reference, operation):
     return logs, sets
 
 
-def numerical_checks(reference, record, standalone, fixed):
-    """Compare independently evaluated prefixes against the same single pass."""
+def numerical_checks(reference, record, standalone, fixed, *, precomputed_positions=None):
+    """Compare independent prefixes against the same single pass."""
     ids = record["prompt_token_ids"]
     fixed_ids = record["fixed_continuation_ids"]
-    rows = []
-    for index, token in enumerate(fixed_ids):
-        prefix = [*ids, *fixed_ids[:index]]
-        sequential = normalized(next_token_log_probs(reference, prefix).numpy())
-        rows.append({
-            "position": index + 1, "reference_token_id": token,
-            "input_token_count": len(prefix),
-            **compare_distributions(sequential, fixed[index], token),
-        })
-        if index == 0:
-            standalone_repeat = compare_distributions(standalone, sequential, token)
+    if precomputed_positions is None:
+        rows = []
+        for index, token in enumerate(fixed_ids):
+            prefix = [*ids, *fixed_ids[:index]]
+            sequential = normalized(next_token_log_probs(reference, prefix).numpy())
+            rows.append({
+                "position": index + 1, "reference_token_id": token,
+                "input_token_count": len(prefix),
+                **compare_distributions(sequential, fixed[index], token),
+            })
+            if index == 0:
+                standalone_repeat = compare_distributions(standalone, sequential, token)
+    else:
+        # The streaming experiment already evaluated every independent prefix.
+        rows = precomputed_positions
+        if len(rows) != len(fixed_ids):
+            raise ValueError("Unexpected precomputed position count.")
+        sequential = normalized(next_token_log_probs(reference, ids).numpy())
+        standalone_repeat = compare_distributions(standalone, sequential, fixed_ids[0])
     full_input = [*ids, *fixed_ids[:-1]]
     first_token = fixed_ids[0]
     same_input = normalized(position_log_probs(reference, full_input, len(ids)-1).numpy())
